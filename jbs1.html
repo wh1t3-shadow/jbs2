@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>JBS REAL ESTATE BANGLADESH — Skyline Rise & 3D Projects Book</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -25,19 +25,34 @@
       --text-muted: #64748b;
       --bg-light: #f8fafc;
       --white: #ffffff;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
     }
 
-    * { margin: 0; padding: 0; box-sizing: border-box; }
+    *, *::before, *::after {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
     html {
       scroll-behavior: smooth;
       font-family: 'Plus Jakarta Sans', sans-serif;
       color: var(--text-dark);
       background: var(--white);
-      overflow-x: hidden;
+      overflow-x: clip;
     }
-    body { overflow-x: hidden; background: var(--white); }
 
-    /* Top Scroll Bar */
+    body {
+      overflow-x: clip;
+      background: var(--white);
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Scroll Progress Bar */
     .scroll-bar {
       position: fixed;
       top: 0;
@@ -45,61 +60,180 @@
       height: 3px;
       width: 0%;
       background: linear-gradient(90deg, var(--rose), var(--gold));
-      z-index: 9999;
+      z-index: 1300;
+      pointer-events: none;
     }
 
-    /* Floating Glass Topbar */
-    .topbar {
+    /* ================= SLIDE-DOWN TOP NAVBAR (HIDDEN BY DEFAULT) ================= */
+    .nav-backdrop {
       position: fixed;
-      top: 16px;
-      left: 50%;
-      transform: translateX(-50%);
-      width: min(94%, 1240px);
-      padding: 11px 22px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.92);
-      backdrop-filter: blur(14px);
-      border: 1px solid rgba(15, 23, 42, 0.08);
+      inset: 0;
+      background: rgba(4, 19, 43, 0.36);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+    .nav-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .slide-top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1150;
+      padding: calc(14px + var(--safe-top)) max(16px, 4vw) 18px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 20px 50px rgba(4, 19, 43, 0.16);
+      border-radius: 0 0 24px 24px;
+      transform: translateY(-115%);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .slide-top-nav.is-open {
+      transform: translateY(0%);
+    }
+
+    .slide-nav-inner {
+      width: min(1240px, 100%);
+      margin: 0 auto;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      z-index: 1000;
-      box-shadow: 0 12px 32px rgba(4, 19, 43, 0.08);
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .slide-nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
     }
     .brand {
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: 1.12rem;
+      font-size: clamp(0.98rem, 2vw, 1.15rem);
       letter-spacing: 0.14em;
       color: var(--navy);
       text-decoration: none;
+      white-space: nowrap;
     }
     .nav-links {
       display: flex;
-      gap: 20px;
+      align-items: center;
+      gap: 8px;
       list-style: none;
+      flex-wrap: wrap;
     }
     .nav-links a {
+      display: inline-flex;
+      align-items: center;
       text-decoration: none;
       font-size: 0.84rem;
       font-weight: 600;
       color: #334155;
-      transition: color 0.2s;
+      padding: 8px 13px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background 0.2s ease;
     }
-    .nav-links a:hover { color: var(--rose); }
+    .nav-links a:hover,
+    .nav-links a:active {
+      color: var(--navy);
+      background: #f1f5f9;
+    }
     .nav-cta {
       background: var(--navy);
       color: #fff;
       border: none;
-      padding: 9px 18px;
+      padding: 10px 20px;
       border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-size: 0.82rem;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(4, 19, 43, 0.16);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      background: var(--navy-mid);
     }
 
-    /* ================= 1 & 2. UNIFIED PINNED STAGE: HERO RISE -> BOTTOM-RIGHT BOOK PAGE CURL -> DUBAI -> 3D BOOK ================= */
-    .hero-rise-outer { position: relative; width: 100%; }
+    /* ================= BOTTOM-LEFT 3-LINE TOGGLE BUTTON ================= */
+    .menu-toggle-fab {
+      position: fixed;
+      left: calc(18px + var(--safe-left));
+      bottom: calc(20px + var(--safe-bottom));
+      z-index: 1200;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(4, 19, 43, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 34px rgba(4, 19, 43, 0.32);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .menu-toggle-fab:hover {
+      transform: scale(1.06);
+      background: var(--navy-mid);
+    }
+    .menu-toggle-fab:active {
+      transform: scale(0.95);
+    }
+    .menu-toggle-fab.is-open {
+      background: var(--rose);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 14px 34px rgba(209, 124, 152, 0.42);
+    }
+
+    .hamburger-lines {
+      width: 22px;
+      height: 15px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hamburger-lines span {
+      display: block;
+      width: 100%;
+      height: 2.2px;
+      background: #ffffff;
+      border-radius: 999px;
+      transform-origin: center center;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .menu-toggle-fab.is-open .hamburger-lines span:nth-child(1) {
+      transform: translateY(6.4px) rotate(45deg);
+    }
+    .menu-toggle-fab.is-open .hamburger-lines span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    .menu-toggle-fab.is-open .hamburger-lines span:nth-child(3) {
+      transform: translateY(-6.4px) rotate(-45deg);
+    }
+
+    /* ================= 1 & 2. UNIFIED PINNED STAGE: HERO RISE -> PAGE CURL -> DUBAI -> 3D BOOK ================= */
+    .hero-rise-outer {
+      position: relative;
+      width: 100%;
+    }
     .hero-dubai-stage-pin {
       position: relative;
       height: 100vh;
@@ -115,14 +249,13 @@
       height: 100%;
       width: 100%;
       overflow: hidden;
-      /* Deep twilight-to-warm horizon background visible right away on reload */
       background: linear-gradient(180deg, #0b162c 0%, #1d2f52 44%, #5c577a 74%, #c9927a 100%);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      padding: clamp(80px, 10.5vh, 108px) 4% clamp(20px, 4.2vh, 46px);
-      gap: clamp(12px, 2.2vh, 24px);
+      padding: calc(clamp(32px, 6.5vh, 68px) + var(--safe-top)) 5% clamp(24px, 5vh, 52px);
+      gap: clamp(14px, 2.5vh, 28px);
       z-index: 25;
       will-change: clip-path;
     }
@@ -137,7 +270,6 @@
       visibility: hidden;
     }
 
-    /* Atmospheric horizon glow in background */
     .hero-horizon-glow {
       position: absolute;
       inset: 0;
@@ -162,7 +294,7 @@
       pointer-events: none;
     }
     .hero-top-copy h1 {
-      font-size: clamp(3.3rem, min(8.6vw, 17.2vh), 7.2rem);
+      font-size: clamp(2.65rem, min(8.6vw, 15.5vh), 7.4rem);
       font-weight: 800;
       letter-spacing: -0.04em;
       line-height: 0.94;
@@ -171,75 +303,72 @@
     }
     .hero-top-copy .script-line {
       font-family: 'Alex Brush', cursive;
-      font-size: clamp(4.2rem, min(11vw, 21.5vh), 9.2rem);
+      font-size: clamp(3.3rem, min(11vw, 19vh), 9.4rem);
       color: #f49bb8;
-      line-height: 0.78;
-      margin-top: -4px;
+      line-height: 0.8;
+      margin-top: -2px;
       text-shadow: 0 10px 30px rgba(0, 0, 0, 0.32);
     }
     .hero-top-copy p {
       max-width: 640px;
       margin: clamp(10px, 1.8vh, 18px) auto 0;
-      font-size: clamp(0.88rem, min(1.25vw, 2.3vh), 1.06rem);
+      font-size: clamp(0.86rem, min(1.3vw, 2.2vh), 1.06rem);
       color: rgba(255, 255, 255, 0.92);
-      line-height: 1.5;
+      line-height: 1.55;
+      padding: 0 6px;
       text-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
     }
 
-    /* Minimal Editorial Hero Cards for JBS Real Estate Bangladesh (slide apart left & right on scroll) */
+    /* Minimal Editorial Hero Cards */
     .jbs-hero-cards-wrap {
       position: relative;
       z-index: 12;
-      width: min(840px, 90vw);
-      margin: 0;
+      width: min(860px, 100%);
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: clamp(16px, 2.4vw, 28px);
+      gap: clamp(12px, 2.4vw, 28px);
     }
     .jbs-hero-card {
       background: rgba(255, 255, 255, 0.13);
       backdrop-filter: blur(20px);
       -webkit-backdrop-filter: blur(20px);
       border: 1px solid rgba(255, 255, 255, 0.26);
-      border-radius: 16px;
-      padding: clamp(16px, 2.6vh, 26px) clamp(18px, 2.3vw, 28px);
+      border-radius: 18px;
+      padding: clamp(14px, 2.4vh, 26px) clamp(16px, 2.3vw, 28px);
       color: #ffffff;
       box-shadow: 0 18px 42px rgba(4, 12, 28, 0.22);
       will-change: transform, opacity;
     }
     .jbs-card-overline {
       display: block;
-      font-size: 0.66rem;
+      font-size: clamp(0.6rem, 1.1vw, 0.67rem);
       font-weight: 700;
-      letter-spacing: 0.18em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: #f6d5a7;
-      margin-bottom: 8px;
+      margin-bottom: 6px;
     }
     .jbs-hero-card h3 {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
-      font-size: clamp(1rem, min(1.65vw, 2.5vh), 1.24rem);
+      font-size: clamp(0.95rem, min(1.65vw, 2.5vh), 1.24rem);
       letter-spacing: -0.02em;
       line-height: 1.25;
       color: #ffffff;
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
     .jbs-hero-card p {
-      font-size: clamp(0.76rem, 1.5vh, 0.85rem);
-      line-height: 1.55;
-      color: rgba(255, 255, 255, 0.82);
+      font-size: clamp(0.75rem, 1.45vh, 0.85rem);
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.84);
     }
 
-    /* Full-section real building + road layer: fits 100% inside visible viewport (top below navbar to bottom road edge) */
+    /* Full-bleed skyline building rising layer (no top navbar gap) */
     .buildings-slide-zoom-wrap {
       position: absolute;
-      top: 72px;
-      left: 0;
-      right: 0;
-      bottom: 0;
+      inset: 0;
       width: 100%;
-      height: calc(100% - 72px);
+      height: 100%;
       z-index: 6;
       display: flex;
       align-items: flex-end;
@@ -252,12 +381,12 @@
     #heroRealBuilding {
       width: 100%;
       height: 100%;
-      object-fit: fill;
+      object-fit: cover;
       object-position: center bottom;
       display: block;
     }
 
-    /* ================= 2. DUBAI SECTION (REVEALED UNDER HERO PAGE CURL) -> SHRINKS TO DOT -> DOT OPENS BOOK SECTION ================= */
+    /* ================= 2. DUBAI SECTION -> SHRINKS TO DOT -> OPENS BOOK ================= */
     .dubai-dot-pin {
       position: absolute;
       inset: 0;
@@ -296,79 +425,107 @@
       position: relative;
       z-index: 6;
       text-align: center;
+      padding: 0 16px;
       pointer-events: none;
     }
     .dubai-hero-text .inv-script {
       font-family: 'Alex Brush', cursive;
-      font-size: clamp(2.8rem, 6vw, 4.8rem);
+      font-size: clamp(2.4rem, 6vw, 4.8rem);
       color: #ffffff;
       display: block;
-      margin-bottom: -18px;
+      margin-bottom: clamp(-18px, -1.8vw, -8px);
       text-shadow: 0 4px 18px rgba(0, 0, 0, 0.25);
     }
     .dubai-hero-text .dubai-big {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(4.2rem, 12vw, 9.8rem);
+      font-size: clamp(3.2rem, 12vw, 9.8rem);
       font-weight: 800;
-      letter-spacing: 0.2em;
+      letter-spacing: clamp(0.1em, 0.2em, 0.2em);
       color: #ffffff;
       line-height: 1;
       text-shadow: 0 12px 36px rgba(0, 0, 0, 0.22);
     }
     .dubai-future-pill {
       position: absolute;
-      bottom: 34px;
-      left: 4%;
+      bottom: calc(28px + var(--safe-bottom));
+      left: 50%;
+      transform: translateX(-50%);
       z-index: 10;
       display: flex;
       align-items: center;
       gap: 12px;
-      background: rgba(255, 255, 255, 0.25);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: rgba(255, 255, 255, 0.22);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.42);
       padding: 10px 18px;
-      border-radius: 16px;
+      border-radius: 999px;
       color: #fff;
+      white-space: nowrap;
+      box-shadow: 0 12px 30px rgba(4, 19, 43, 0.18);
+    }
+    @media (min-width: 769px) {
+      .dubai-future-pill {
+        left: 4%;
+        transform: none;
+        border-radius: 16px;
+      }
     }
     .dubai-play-circle {
       width: 34px;
       height: 34px;
       border-radius: 50%;
-      background: rgba(255, 255, 255, 0.9);
+      background: rgba(255, 255, 255, 0.92);
       color: var(--navy);
       display: grid;
       place-items: center;
       font-weight: 800;
-      font-size: 0.85rem;
+      font-size: 0.8rem;
+      flex-shrink: 0;
     }
 
-    /* Extra Property Cards entering around the shrinking Dubai section */
+    /* Extra Property Cards entering around shrinking Dubai section (visible on BOTH desktop & mobile!) */
     .shrink-incoming-card {
       position: absolute;
       z-index: 20;
-      width: 225px;
+      width: clamp(140px, 18vw, 230px);
       background: #ffffff;
       color: var(--navy);
-      border-radius: 18px;
-      padding: 10px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      border-radius: 16px;
+      padding: clamp(6px, 0.8vw, 10px);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.42);
       opacity: 0;
+      will-change: transform, opacity;
     }
     .shrink-incoming-card img {
       width: 100%;
-      height: 108px;
+      height: clamp(68px, 10vw, 112px);
       object-fit: cover;
-      border-radius: 12px;
-      margin-bottom: 8px;
+      border-radius: 11px;
+      margin-bottom: 6px;
+      display: block;
     }
-    .shrink-incoming-card h4 { font-size: 0.86rem; font-weight: 700; }
-    .shrink-incoming-card p { font-size: 0.73rem; color: var(--text-muted); }
-    .shrink-incoming-card.c-left { left: 4%; top: 22%; transform: translateX(-150%); }
-    .shrink-incoming-card.c-right { right: 4%; top: 22%; transform: translateX(150%); }
-    .shrink-incoming-card.c-bottom-l { left: 6%; bottom: 16%; transform: translateX(-150%); }
-    .shrink-incoming-card.c-bottom-r { right: 6%; bottom: 16%; transform: translateX(150%); }
+    .shrink-incoming-card h4 {
+      font-size: clamp(0.72rem, 0.9vw, 0.86rem);
+      font-weight: 700;
+      line-height: 1.25;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .shrink-incoming-card p {
+      font-size: clamp(0.64rem, 0.78vw, 0.73rem);
+      color: var(--text-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .shrink-incoming-card.c-left { left: 4%; top: 18%; transform: translateX(-150%); }
+    .shrink-incoming-card.c-right { right: 4%; top: 18%; transform: translateX(150%); }
+    .shrink-incoming-card.c-bottom-l { left: 5%; bottom: 16%; transform: translateX(-150%); }
+    .shrink-incoming-card.c-bottom-r { right: 5%; bottom: 16%; transform: translateX(150%); }
 
-    /* Dot Portal that expands & reveals the Light-Themed Book Section cleanly */
+    /* Dot Portal revealing Light-Themed Book Section */
     .dot-portal-reveal {
       position: absolute;
       inset: 0;
@@ -376,16 +533,16 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: 76px 3% 14px;
+      padding: calc(20px + var(--safe-top)) 3% calc(28px + var(--safe-bottom));
       clip-path: circle(0% at 50% 50%);
       background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f6f3ec 56%, #ebe4d6 100%);
       opacity: 0;
     }
 
-    /* ================= 3. LIGHT-THEMED CLOSED-TO-OPEN 3D HARDCOVER JBS PROJECTS BOOK ================= */
+    /* ================= 3. LIGHT-THEMED 3D HARDCOVER JBS PROJECTS BOOK ================= */
     .book-showcase-section {
-      --book-h: clamp(244px, calc(100dvh - 166px), 440px);
-      --book-page-w: clamp(228px, min(41vw, calc((100dvh - 166px) * 0.88)), 395px);
+      --book-h: clamp(270px, calc(100dvh - 140px), 470px);
+      --book-page-w: clamp(228px, min(42vw, calc((100dvh - 140px) * 0.86)), 410px);
       width: 100%;
       height: 100%;
       display: flex;
@@ -395,23 +552,28 @@
       color: var(--navy);
       overflow: hidden;
     }
+
     .eyebrow {
       display: inline-block;
       font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.2em;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
       color: var(--rose);
-      margin-bottom: 4px;
+      margin-bottom: 6px;
     }
     .sec-title {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(1.9rem, 3.8vw, 2.9rem);
+      font-size: clamp(1.7rem, 3.8vw, 2.9rem);
       color: var(--navy);
       line-height: 1.12;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
-    .sec-desc { color: var(--text-muted); line-height: 1.65; }
+    .sec-desc {
+      color: var(--text-muted);
+      line-height: 1.6;
+      font-size: clamp(0.88rem, 1.4vw, 1rem);
+    }
 
     .book-stage-3d {
       perspective: 2600px;
@@ -422,13 +584,12 @@
       width: 100%;
     }
 
-    /* Full 2-page coordinate container; shifts -25% when closed so the closed single book sits dead-center */
     .real-book {
       position: relative;
       width: calc(var(--book-page-w) * 2);
       height: var(--book-h);
-      transform-style: preserve-3d;
-      transition: transform 1.08s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: none;
+      will-change: transform;
     }
     .real-book.is-closed {
       transform: translateX(-25%) rotateX(3.5deg);
@@ -437,7 +598,6 @@
       transform: translateX(0%) rotateX(2.5deg);
     }
 
-    /* Soft natural studio shadow underneath the light physical book */
     .real-book::after {
       content: '';
       position: absolute;
@@ -447,15 +607,11 @@
       height: 24px;
       background: radial-gradient(ellipse at center, rgba(15, 23, 42, 0.22) 0%, rgba(15, 23, 42, 0) 75%);
       filter: blur(7px);
-      transition: left 1.08s cubic-bezier(0.22, 1, 0.36, 1);
       pointer-events: none;
       z-index: 0;
     }
-    .real-book.is-open::after {
-      left: -2%;
-    }
+    .real-book.is-open::after { left: -2%; }
 
-    /* Left outer light linen hardcover board (only visible once front cover opens to the left) */
     .book-left-board {
       position: absolute;
       top: -5px;
@@ -468,13 +624,10 @@
       border-right: none;
       box-shadow: -12px 18px 36px rgba(15, 23, 42, 0.14);
       opacity: 0;
-      transition: opacity 0.45s ease 0.15s;
       pointer-events: none;
+      z-index: 1;
     }
-    .real-book.is-open .book-left-board {
-      opacity: 1;
-      transition: opacity 0.35s ease 0.28s;
-    }
+    .real-book.is-open .book-left-board { opacity: 1; }
     .book-left-board::after {
       content: '';
       position: absolute;
@@ -483,16 +636,9 @@
       left: 5px;
       width: 7px;
       border-radius: 4px 0 0 4px;
-      background: repeating-linear-gradient(
-        90deg,
-        #fcfaf5 0px,
-        #fcfaf5 1.5px,
-        #dfd5c3 1.5px,
-        #dfd5c3 3px
-      );
+      background: repeating-linear-gradient(90deg, #fcfaf5 0px, #fcfaf5 1.5px, #dfd5c3 1.5px, #dfd5c3 3px);
     }
 
-    /* Right back light hardcover board + multi-page paper block edge + inside final right page */
     .book-right-base {
       position: absolute;
       top: 0;
@@ -521,44 +667,49 @@
       right: -3px;
       width: 10px;
       border-radius: 0 4px 4px 0;
-      background: repeating-linear-gradient(
-        90deg,
-        #ffffff 0px,
-        #ffffff 1.6px,
-        #ded4c1 1.6px,
-        #ded4c1 3.1px
-      );
+      background: repeating-linear-gradient(90deg, #ffffff 0px, #ffffff 1.6px, #ded4c1 1.6px, #ded4c1 3.1px);
       box-shadow: inset 0 1px 3px rgba(0,0,0,0.08), 1px 0 3px rgba(0,0,0,0.12);
       z-index: 1;
       pointer-events: none;
     }
 
-    /* 3D Warm Linen Hardcover Spine along center x = 50% */
     .book-hinge-spine {
       position: absolute;
       top: -5px;
       bottom: -5px;
       left: 50%;
       width: 14px;
-      transform: translateX(-75%) translateZ(11px);
+      transform: translateX(-75%);
       border-radius: 5px 2px 2px 5px;
       background: linear-gradient(90deg, #bfb094 0%, #e9e0cf 40%, #d8cbb4 76%, #b8a88b 100%);
       border-left: 1px solid #b5a383;
       box-shadow: inset -1px 0 3px rgba(0, 0, 0, 0.16);
-      z-index: 60;
+      z-index: 55;
       pointer-events: none;
-      transition: all 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.28s ease, width 0.55s ease, transform 0.55s ease;
     }
     .real-book.is-open .book-hinge-spine {
-      width: 12px;
-      transform: translateX(-50%) translateZ(11px);
+      width: 14px;
+      transform: translateX(-50%);
       border-radius: 2px;
       border-left: none;
-      background: linear-gradient(90deg, rgba(15,23,42,0.03) 0%, rgba(15,23,42,0.18) 50%, rgba(15,23,42,0.03) 100%);
+      background: linear-gradient(90deg, rgba(15,23,42,0) 0%, rgba(15,23,42,0.16) 50%, rgba(15,23,42,0) 100%);
       box-shadow: none;
+      z-index: 16;
+    }
+    .real-book.is-curling-cover .book-hinge-spine { opacity: 0.35; z-index: 16; }
+
+    .book-curl-shadow-canvas {
+      position: absolute;
+      left: -60px;
+      top: -60px;
+      width: calc(100% + 120px);
+      height: calc(100% + 120px);
+      z-index: 50;
+      pointer-events: none;
+      visibility: hidden;
     }
 
-    /* Pure White Inside Right Page (Static Final Page on Inside Back Cover) */
     .book-static-endpage {
       position: absolute;
       inset: 0;
@@ -566,51 +717,41 @@
       background: linear-gradient(to right, rgba(15,23,42,0.07) 0%, rgba(15,23,42,0) 7%), #ffffff;
       border-radius: 0 8px 8px 0;
       border: 1px solid #e5dfd3;
-      padding: clamp(11px, 2vh, 18px) clamp(12px, 1.8vw, 20px);
+      padding: clamp(10px, 2vh, 18px) clamp(10px, 1.8vw, 20px);
       color: var(--navy);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
       overflow: hidden;
+      z-index: 4;
     }
 
-    /* Turning Leaves Stack */
     .book-leaves-stack {
       position: absolute;
       top: 0;
       bottom: 0;
       left: 50%;
       width: 50%;
-      transform-style: preserve-3d;
+      z-index: 20;
+      pointer-events: none;
     }
-
     .book-leaf {
       position: absolute;
-      top: 0;
-      bottom: 0;
-      left: 0;
-      right: 4px;
-      transform-origin: left center;
-      transform-style: preserve-3d;
-      transition: transform 1.08s cubic-bezier(0.22, 1, 0.36, 1);
-      cursor: pointer;
+      inset: 0;
+      pointer-events: none;
     }
-    .book-leaf.cover-leaf {
-      top: -5px;
-      bottom: -5px;
-      right: -5px;
-    }
-
     .leaf-face {
       position: absolute;
       inset: 0;
-      backface-visibility: hidden;
-      -webkit-backface-visibility: hidden;
+      display: none;
       overflow: hidden;
+      pointer-events: auto;
+      cursor: pointer;
+      will-change: clip-path, transform;
     }
 
-    /* === LIGHT LINEN HARDCOVER FRONT COVER (Closed Book Top Face) === */
+    /* Front Cover */
     .cover-front-face {
       border-radius: 0 11px 11px 0;
       background:
@@ -618,7 +759,7 @@
         linear-gradient(150deg, #fcfaf5 0%, #f2ebe0 62%, #e8decb 100%);
       border: 1px solid #cbbba0;
       box-shadow: inset 10px 0 18px rgba(160, 142, 112, 0.18), inset 0 0 0 1px rgba(255, 255, 255, 0.7);
-      padding: clamp(14px, 2.5vh, 24px);
+      padding: clamp(10px, 2.2vh, 24px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -631,16 +772,15 @@
       height: 100%;
       border: 1px solid #cdb996;
       border-radius: 6px;
-      padding: clamp(14px, 2.4vh, 24px) clamp(12px, 1.6vw, 20px);
+      padding: clamp(10px, 2.2vh, 24px) clamp(8px, 1.6vw, 20px);
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: space-between;
-      position: relative;
     }
     .cover-crest {
-      width: clamp(36px, 5.6vh, 48px);
-      height: clamp(36px, 5.6vh, 48px);
+      width: clamp(34px, 5.4vh, 48px);
+      height: clamp(34px, 5.4vh, 48px);
       border-radius: 50%;
       border: 1px solid #c2a472;
       background: #ffffff;
@@ -648,92 +788,84 @@
       place-items: center;
       font-family: 'Syne', sans-serif;
       font-weight: 800;
-      font-size: clamp(0.75rem, 1.55vh, 0.92rem);
+      font-size: clamp(0.7rem, 1.5vh, 0.92rem);
       letter-spacing: 0.08em;
       color: var(--navy);
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.07);
     }
     .cover-eyebrow {
-      font-size: clamp(0.58rem, 1.15vh, 0.68rem);
+      font-size: clamp(0.5rem, 1.05vh, 0.68rem);
       font-weight: 800;
-      letter-spacing: 0.22em;
+      letter-spacing: 0.16em;
       text-transform: uppercase;
       color: #9a7840;
     }
     .cover-main-title {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(1.22rem, min(2.3vw, 3.6vh), 1.85rem);
+      font-size: clamp(1rem, min(2.3vw, 3.4vh), 1.85rem);
       font-weight: 800;
       line-height: 1.12;
       color: var(--navy);
       margin: 4px 0 6px;
     }
     .cover-divider {
-      width: 44px;
+      width: 38px;
       height: 1.5px;
       background: #c5a673;
       margin: 6px auto 8px;
     }
     .cover-desc {
-      font-size: clamp(0.68rem, 1.35vh, 0.78rem);
+      font-size: clamp(0.6rem, 1.25vh, 0.78rem);
       color: #475569;
       max-width: 230px;
-      line-height: 1.45;
+      line-height: 1.4;
     }
     .cover-open-cta {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 15px;
+      padding: 6px 14px;
       border-radius: 999px;
       background: var(--navy);
       color: #ffffff;
-      font-size: clamp(0.66rem, 1.3vh, 0.75rem);
+      font-size: clamp(0.6rem, 1.25vh, 0.75rem);
       font-weight: 700;
-      letter-spacing: 0.05em;
+      letter-spacing: 0.04em;
       box-shadow: 0 6px 16px rgba(15, 23, 42, 0.16);
     }
 
-    /* === PURE WHITE BOOK PAGES (LEFT 4-PHOTO GRID PAGE & RIGHT SPEC-CARDS PAGE) === */
+    /* Inner Pages */
     .leaf-front {
       background: linear-gradient(to right, rgba(15,23,42,0.07) 0%, rgba(15,23,42,0) 7%), #ffffff;
       color: var(--navy);
       border-radius: 0 8px 8px 0;
       border: 1px solid #e5dfd3;
-      padding: clamp(11px, 2vh, 18px) clamp(12px, 1.8vw, 20px);
-      display: flex;
+      padding: clamp(9px, 1.9vh, 18px) clamp(9px, 1.7vw, 20px);
+      display: none;
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
       box-shadow: 4px 8px 18px rgba(15, 23, 42, 0.07);
     }
-
     .leaf-back {
       background: linear-gradient(to left, rgba(15,23,42,0.08) 0%, rgba(15,23,42,0) 7%), #ffffff;
       color: var(--navy);
-      transform: rotateY(180deg);
       border-radius: 8px 0 0 8px;
       border: 1px solid #e5dfd3;
-      padding: clamp(11px, 2vh, 18px) clamp(12px, 1.8vw, 20px);
-      display: flex;
+      padding: clamp(9px, 1.9vh, 18px) clamp(9px, 1.7vw, 20px);
+      display: none;
       flex-direction: column;
       justify-content: space-between;
       gap: 6px;
       box-shadow: -4px 8px 18px rgba(15, 23, 42, 0.08);
     }
-    .book-leaf.cover-leaf .leaf-back {
-      top: 5px;
-      bottom: 5px;
-      left: 5px;
-      right: 0;
-    }
 
-    /* Left Page: 2x2 Four-Image Gallery Grid */
     .left-page-head {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 4px;
+      flex-wrap: wrap;
     }
     .project-quad-grid {
       flex: 1;
@@ -741,7 +873,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
-      gap: clamp(5px, 1vh, 9px);
+      gap: clamp(4px, 0.9vh, 9px);
     }
     .quad-img-box {
       position: relative;
@@ -760,31 +892,32 @@
       display: block;
     }
 
-    /* Right Page: Tinted Card-Tray Backdrop on Pure White Page + 4 Elevated Spec Cards */
     .right-page-head {
       display: flex;
       flex-direction: column;
       gap: 1px;
     }
     .leaf-tag {
-      font-size: clamp(0.58rem, 1.1vh, 0.67rem);
+      font-size: clamp(0.5rem, 1.05vh, 0.67rem);
       font-weight: 800;
-      letter-spacing: 0.14em;
+      letter-spacing: 0.1em;
       text-transform: uppercase;
       color: #9a7840;
+      line-height: 1.2;
     }
     .leaf-heading {
       font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 800;
-      font-size: clamp(0.95rem, min(1.75vw, 2.5vh), 1.28rem);
+      font-size: clamp(0.78rem, min(1.7vw, 2.4vh), 1.28rem);
       letter-spacing: -0.02em;
       color: var(--navy);
-      line-height: 1.18;
+      line-height: 1.16;
     }
     .leaf-location {
-      font-size: clamp(0.68rem, 1.3vh, 0.78rem);
+      font-size: clamp(0.55rem, 1.15vh, 0.78rem);
       font-weight: 600;
       color: var(--text-muted);
+      line-height: 1.25;
     }
 
     .spec-cards-backdrop {
@@ -793,48 +926,51 @@
       background: linear-gradient(145deg, #f3efe7 0%, #eae4d7 100%);
       border: 1px solid #e1d9c9;
       border-radius: 12px;
-      padding: clamp(6px, 1.2vh, 11px);
+      padding: clamp(5px, 1.1vh, 11px);
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
-      gap: clamp(6px, 1.1vh, 10px);
+      gap: clamp(5px, 1vh, 10px);
       box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
     }
     .spec-mini-card {
       background: #ffffff;
       border-radius: 9px;
       border: 1px solid rgba(15, 23, 42, 0.07);
-      padding: clamp(6px, 1.1vh, 11px) clamp(8px, 1vw, 12px);
+      padding: clamp(5px, 1vh, 11px) clamp(7px, 1vw, 12px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      min-width: 0;
       box-shadow: 0 3px 0 #ddd3c1, 0 6px 14px rgba(15, 23, 42, 0.06);
     }
     .spec-card-label {
-      font-size: clamp(0.58rem, 1.1vh, 0.66rem);
+      font-size: clamp(0.5rem, 1vh, 0.66rem);
       font-weight: 700;
       text-transform: uppercase;
-      letter-spacing: 0.08em;
+      letter-spacing: 0.06em;
       color: #64748b;
     }
     .spec-card-val {
-      font-size: clamp(0.82rem, min(1.4vw, 2.05vh), 1.04rem);
+      font-size: clamp(0.68rem, min(1.35vw, 2vh), 1.04rem);
       font-weight: 800;
       color: var(--navy);
       letter-spacing: -0.01em;
       line-height: 1.15;
     }
     .spec-card-sub {
-      font-size: clamp(0.6rem, 1.12vh, 0.68rem);
+      font-size: clamp(0.5rem, 1vh, 0.68rem);
       font-weight: 600;
       color: #9a7840;
+      line-height: 1.15;
     }
 
     .leaf-footer {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      font-size: clamp(0.62rem, 1.18vh, 0.7rem);
+      gap: 4px;
+      font-size: clamp(0.52rem, 1.1vh, 0.7rem);
       font-weight: 700;
       color: var(--text-muted);
       padding-top: 4px;
@@ -843,34 +979,39 @@
     .leaf-status-badge {
       background: #f3efe7;
       color: var(--navy);
-      padding: 2px 8px;
+      padding: 2px 7px;
       border-radius: 999px;
-      font-size: 0.61rem;
+      font-size: clamp(0.48rem, 0.98vh, 0.61rem);
       font-weight: 800;
       border: 1px solid #e2dacb;
+      white-space: nowrap;
     }
 
-    /* Clean Light-Mode Controls Below the Book (zero overlap) */
     .book-controls {
-      margin-top: clamp(18px, 2.8vh, 26px);
+      margin-top: clamp(16px, 2.8vh, 26px);
       position: relative;
       z-index: 80;
       display: flex;
       align-items: center;
-      gap: 14px;
+      gap: clamp(8px, 2vw, 14px);
       justify-content: center;
+      flex-wrap: wrap;
+      padding: 0 12px;
     }
     .book-btn {
       background: var(--navy);
       color: #ffffff;
       border: 1px solid var(--navy);
-      padding: clamp(7px, 1.3vh, 10px) 22px;
+      padding: 10px 20px;
+      min-height: 42px;
       border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
       font-weight: 700;
-      font-size: clamp(0.75rem, 1.45vh, 0.84rem);
+      font-size: clamp(0.75rem, 1.4vh, 0.84rem);
       cursor: pointer;
-      transition: transform 0.2s ease, opacity 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, opacity 0.2s ease;
       box-shadow: 0 8px 20px rgba(15, 23, 42, 0.15);
+      white-space: nowrap;
     }
     .book-btn:hover:not(:disabled) { transform: translateY(-1.5px); }
     .book-btn:disabled { opacity: 0.38; cursor: not-allowed; box-shadow: none; }
@@ -882,8 +1023,8 @@
     }
     .page-dots { display: flex; gap: 7px; align-items: center; }
     .page-dot {
-      width: 8px;
-      height: 8px;
+      width: 9px;
+      height: 9px;
       border-radius: 50%;
       background: rgba(15, 23, 42, 0.2);
       border: none;
@@ -892,12 +1033,13 @@
     }
     .page-dot.active { background: var(--navy); transform: scale(1.3); }
 
-    /* ================= 4. ABOUT SPLIT -> GALLERY RISES & BECOMES FULLSCREEN -> BLOG ================= */
-    .sec-pad { padding: 95px 6%; }
+    /* ================= 4. ABOUT SPLIT -> GALLERY RISES FULLSCREEN ================= */
+    .sec-pad { padding: clamp(60px, 9vw, 96px) 5%; }
 
     .about-gallery-outer {
       position: relative;
       width: 100%;
+      overflow: hidden;
     }
     .about-gallery-pin {
       position: relative;
@@ -906,6 +1048,7 @@
       height: 100dvh;
       overflow: hidden;
       background: var(--white);
+      isolation: isolate;
     }
 
     .about-stage-layer {
@@ -913,7 +1056,7 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      padding: clamp(78px, 10vh, 105px) 6% clamp(24px, 4vh, 48px);
+      padding: calc(clamp(28px, 6vh, 64px) + var(--safe-top)) 5% calc(clamp(28px, 6vh, 52px) + var(--safe-bottom));
       display: flex;
       align-items: center;
       justify-content: center;
@@ -924,7 +1067,7 @@
       width: min(1220px, 100%);
       display: grid;
       grid-template-columns: 1fr 1.1fr;
-      gap: clamp(24px, 4vw, 52px);
+      gap: clamp(20px, 4vw, 52px);
       align-items: center;
     }
     .about-part-left,
@@ -933,7 +1076,7 @@
     }
     .about-part-left img {
       width: 100%;
-      height: clamp(230px, 56vh, 390px);
+      height: clamp(210px, 50vh, 410px);
       object-fit: cover;
       border-radius: 22px;
       display: block;
@@ -945,9 +1088,10 @@
       inset: 0;
       width: 100%;
       height: 100%;
-      z-index: 15;
+      z-index: 20;
       background: var(--bg-light);
-      padding: clamp(78px, 10.5vh, 104px) 6% clamp(22px, 4.5vh, 48px);
+      contain: layout paint;
+      padding: calc(clamp(26px, 6vh, 64px) + var(--safe-top)) 5% calc(clamp(26px, 6vh, 52px) + var(--safe-bottom));
       display: flex;
       flex-direction: column;
       justify-content: center;
@@ -961,100 +1105,609 @@
     .gallery-inner {
       width: min(1240px, 100%);
       height: 100%;
-      max-height: 540px;
+      max-height: min(720px, calc(100dvh - 80px));
       margin: 0 auto;
       display: flex;
       flex-direction: column;
       justify-content: center;
     }
-    .gallery-grid {
+    .gallery-header {
+      flex-shrink: 0;
+      position: relative;
+      z-index: 5;
+      background: var(--bg-light);
+    }
+    .gallery-viewport {
       flex: 1;
       min-height: 0;
-      max-height: 310px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .gallery-grid {
+      width: 100%;
+      flex: 1;
+      min-height: 0;
+      max-height: clamp(320px, 60vh, 510px);
       display: grid;
       grid-template-columns: repeat(4, 1fr);
-      gap: 18px;
-      margin-top: clamp(16px, 3vh, 32px);
+      grid-template-rows: repeat(2, 1fr);
+      gap: clamp(10px, 1.5vw, 18px);
+      margin-top: clamp(12px, 2.2vh, 24px);
     }
     .gallery-grid img {
       width: 100%;
       height: 100%;
       min-height: 0;
       object-fit: cover;
-      border-radius: 18px;
+      border-radius: 16px;
       display: block;
+      box-shadow: 0 6px 18px rgba(4, 19, 43, 0.08);
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+      -webkit-backface-visibility: hidden;
+      transform: translate3d(0, 0, 0);
+      transform-origin: center bottom;
     }
 
+    /* ================= 5. BLOG & NEWS ================= */
     .blog-grid {
       display: grid;
       grid-template-columns: repeat(3, 1fr);
-      gap: 24px;
-      margin-top: 36px;
+      gap: clamp(16px, 2.2vw, 24px);
+      margin-top: clamp(22px, 3vw, 36px);
     }
     .blog-card {
       background: #fff;
       border-radius: 20px;
       overflow: hidden;
       border: 1px solid #e2e8f0;
+      box-shadow: 0 8px 24px rgba(4, 19, 43, 0.04);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
-    .blog-card img { width: 100%; height: 190px; object-fit: cover; display: block; }
-    .blog-card-body { padding: 20px; }
-    .blog-card-body span { font-size: 0.74rem; font-weight: 700; color: var(--rose); }
-    .blog-card-body h3 { font-size: 1.05rem; color: var(--navy); margin-top: 6px; }
+    .blog-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(4, 19, 43, 0.08);
+    }
+    .blog-card img {
+      width: 100%;
+      height: clamp(175px, 22vw, 200px);
+      object-fit: cover;
+      display: block;
+    }
+    .blog-card-body { padding: 18px 20px 20px; }
+    .blog-card-body span { font-size: 0.72rem; font-weight: 700; color: var(--rose); letter-spacing: 0.08em; }
+    .blog-card-body h3 { font-size: 1.02rem; color: var(--navy); margin-top: 6px; line-height: 1.38; }
+
+    /* ================= 6. CONTACT US ================= */
+    .contact-section { background: var(--bg-light); }
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: clamp(18px, 2.8vw, 28px);
+      margin-top: clamp(22px, 3vw, 36px);
+      align-items: stretch;
+    }
+    .contact-card {
+      border-radius: 24px;
+      padding: clamp(22px, 3vw, 38px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .contact-info-card {
+      background: linear-gradient(155deg, #04132b 0%, #0c2348 100%);
+      color: #ffffff;
+      box-shadow: 0 22px 52px rgba(4, 19, 43, 0.16);
+      gap: 22px;
+    }
+    .contact-info-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.25rem, 2vw, 1.45rem);
+      margin-bottom: 8px;
+      color: #ffffff;
+    }
+    .contact-info-card > div > p {
+      color: rgba(255, 255, 255, 0.78);
+      font-size: 0.9rem;
+      line-height: 1.6;
+    }
+    .contact-detail-list { display: flex; flex-direction: column; gap: 14px; }
+    .contact-detail-item { display: flex; align-items: flex-start; gap: 12px; }
+    .contact-icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      color: var(--gold);
+    }
+    .contact-detail-label {
+      display: block;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+    .contact-detail-value {
+      font-size: 0.9rem;
+      color: rgba(255, 255, 255, 0.92);
+      line-height: 1.45;
+      text-decoration: none;
+      word-break: break-word;
+    }
+    .contact-detail-value:hover { color: #ffffff; }
+    .contact-map-wrap {
+      display: block;
+      width: 100%;
+      margin: 0;
+      padding: 0;
+    }
+    #officeMap {
+      display: block;
+      width: 100%;
+      height: 220px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 16px;
+      background: #e5e7eb;
+      overflow: hidden;
+      z-index: 1;
+    }
+    .leaflet-popup-content-wrapper {
+      border-radius: 12px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .leaflet-popup-content {
+      margin: 10px 12px;
+      font-size: 0.78rem;
+      line-height: 1.4;
+      color: #0f172a;
+    }
+    .leaflet-control-attribution {
+      font-size: 9px !important;
+      opacity: 0.85;
+    }
+    .contact-map-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 0.78rem;
+      font-weight: 600;
+      color: var(--gold);
+      text-decoration: none;
+    }
+    .contact-map-link:hover {
+      text-decoration: underline;
+    }
+    .contact-socials { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .contact-social-link {
+      width: 42px;
+      height: 42px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      transition: transform 0.2s ease, background 0.2s ease, border-color 0.2s ease;
+    }
+    .contact-social-link:hover {
+      transform: translateY(-2px);
+      background: var(--rose);
+      border-color: var(--rose);
+    }
+
+    .contact-form-card {
+      background: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 18px 46px rgba(4, 19, 43, 0.06);
+    }
+    .contact-form-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.25rem, 2vw, 1.45rem);
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .contact-form-card .form-sub {
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+      line-height: 1.5;
+    }
+    .contact-form { display: flex; flex-direction: column; gap: 14px; flex: 1; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .form-field { display: flex; flex-direction: column; gap: 6px; }
+    .form-field label { font-size: 0.78rem; font-weight: 700; color: #334155; }
+    .form-field input,
+    .form-field select,
+    .form-field textarea {
+      width: 100%;
+      padding: 13px 14px;
+      min-height: 46px;
+      border-radius: 12px;
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 16px; /* Prevents iOS Safari zoom on focus */
+      color: var(--text-dark);
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    }
+    .form-field input:focus,
+    .form-field select:focus,
+    .form-field textarea:focus {
+      background: #ffffff;
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(4, 19, 43, 0.08);
+    }
+    .form-field textarea { min-height: 118px; resize: vertical; }
+    .contact-submit-btn {
+      margin-top: 6px;
+      align-self: flex-start;
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      padding: 14px 28px;
+      min-height: 48px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(4, 19, 43, 0.16);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .contact-submit-btn:hover { transform: translateY(-2px); background: var(--navy-mid); }
+    .contact-form-status {
+      display: none;
+      margin-top: 10px;
+      padding: 12px 14px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      border: 1px solid #a7f3d0;
+      color: #065f46;
+      font-size: 0.86rem;
+      font-weight: 600;
+    }
 
     footer {
       background: var(--navy);
       color: #94a3b8;
       text-align: center;
-      padding: 40px 6%;
-      font-size: 0.86rem;
+      padding: 36px 6% calc(36px + var(--safe-bottom));
+      font-size: 0.84rem;
+      line-height: 1.5;
     }
 
+    /* ================= TABLET RESPONSIVE (<= 920px) ================= */
     @media (max-width: 920px) {
-      #heroRealBuilding { object-fit: cover; object-position: 45% bottom; }
-      .nav-links, .shrink-incoming-card { display: none; }
-      .jbs-hero-cards-wrap { grid-template-columns: 1fr; gap: 10px; }
-      .about-grid, .gallery-grid, .blog-grid { grid-template-columns: 1fr; }
+      .about-grid,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+      .blog-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .about-part-left img {
+        height: clamp(190px, 32dvh, 270px);
+      }
+      .gallery-rising-stage {
+        overflow: hidden;
+        justify-content: flex-start;
+      }
+      .gallery-inner {
+        max-height: 100%;
+        height: 100%;
+        width: 100%;
+        justify-content: flex-start;
+        align-items: stretch;
+        text-align: left;
+        padding-bottom: 0;
+      }
+      .gallery-header {
+        padding-bottom: 10px;
+      }
+      .gallery-viewport {
+        flex: 1;
+        min-height: 0;
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+      }
+      .gallery-grid {
+        flex: 0 0 auto;
+        width: 100% !important;
+        max-width: none !important;
+        min-height: 0;
+        max-height: none;
+        height: auto;
+        margin: 0;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        gap: 12px;
+        will-change: transform;
+      }
+      .gallery-grid img {
+        width: 100%;
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+        border-radius: 14px;
+      }
       .book-showcase-section {
-        --book-page-w: clamp(148px, 44vw, 250px);
-        --book-h: clamp(220px, 48vh, 330px);
+        --book-page-w: clamp(160px, 44vw, 270px);
+        --book-h: clamp(260px, 50dvh, 380px);
+      }
+      .shrink-incoming-card {
+        width: clamp(134px, 38vw, 185px);
+      }
+      .shrink-incoming-card.c-left { left: 3%; top: 14%; }
+      .shrink-incoming-card.c-right { right: 3%; top: 14%; }
+      .shrink-incoming-card.c-bottom-l { left: 3%; bottom: 16%; }
+      .shrink-incoming-card.c-bottom-r { right: 3%; bottom: 16%; }
+    }
+
+    /* ================= MOBILE APP-LIKE RESPONSIVE (<= 640px) ================= */
+    @media (max-width: 640px) {
+      /* Clean app-style slide-down menu */
+      .slide-top-nav {
+        padding: calc(16px + var(--safe-top)) 16px 20px;
+        border-radius: 0 0 26px 26px;
+      }
+      .slide-nav-inner {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 14px;
+      }
+      .slide-nav-header {
+        width: 100%;
+        padding-bottom: 10px;
+        border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      }
+      .nav-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+      }
+      .nav-links a {
+        justify-content: center;
+        text-align: center;
+        background: #f1f5f9;
+        padding: 12px 10px;
+        font-size: 0.82rem;
+        border-radius: 14px;
+      }
+      .nav-cta {
+        width: 100%;
+        padding: 13px 18px;
+        font-size: 0.88rem;
+      }
+
+      /* Bottom-left hamburger FAB slightly sleeker on phones */
+      .menu-toggle-fab {
+        width: 48px;
+        height: 48px;
+        left: calc(14px + var(--safe-left));
+        bottom: calc(16px + var(--safe-bottom));
+      }
+
+      /* Hero clean single-column stacked app cards */
+      .hero-rise-pin {
+        padding: calc(28px + var(--safe-top)) 18px calc(84px + var(--safe-bottom));
+        gap: 16px;
+      }
+      .hero-top-copy h1 {
+        font-size: clamp(2.45rem, 11.5vw, 3.6rem);
+      }
+      .hero-top-copy .script-line {
+        font-size: clamp(3rem, 14vw, 4.4rem);
+      }
+      .jbs-hero-cards-wrap {
+        grid-template-columns: 1fr;
+        gap: 10px;
+      }
+      .jbs-hero-card {
+        padding: 14px 16px;
+        border-radius: 16px;
+      }
+
+      /* Dubai incoming cards cleanly spaced for narrow phone screens */
+      .shrink-incoming-card {
+        width: 44vw;
+        max-width: 170px;
+        padding: 6px;
+        border-radius: 14px;
+      }
+      .shrink-incoming-card img {
+        height: 70px;
+        border-radius: 10px;
+      }
+      .shrink-incoming-card.c-left { left: 4%; top: 15%; }
+      .shrink-incoming-card.c-right { right: 4%; top: 15%; }
+      .shrink-incoming-card.c-bottom-l { left: 4%; bottom: 18%; }
+      .shrink-incoming-card.c-bottom-r { right: 4%; bottom: 18%; }
+
+      /* Mobile 3D Book: Crisp, readable, zero overlap */
+      .dot-portal-reveal {
+        padding: calc(18px + var(--safe-top)) 8px calc(82px + var(--safe-bottom));
+      }
+      .book-showcase-section {
+        --book-page-w: clamp(156px, 46vw, 220px);
+        --book-h: clamp(290px, 54dvh, 410px);
+      }
+      .book-curl-shadow-canvas {
+        left: -30px;
+        top: -30px;
+        width: calc(100% + 60px);
+        height: calc(100% + 60px);
+      }
+      /* Switch spec cards to single-column horizontal pill rows on mobile for effortless legibility */
+      .spec-cards-backdrop {
+        grid-template-columns: 1fr;
+        grid-template-rows: repeat(4, 1fr);
+        gap: 5px;
+        padding: 5px;
+      }
+      .spec-mini-card {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+        gap: 6px;
+        padding: 6px 8px;
+        border-radius: 8px;
+        box-shadow: 0 2px 0 #ddd3c1, 0 3px 8px rgba(15, 23, 42, 0.05);
+      }
+      .spec-card-sub {
+        display: none;
+      }
+      .spec-card-label {
+        font-size: 0.56rem;
+        white-space: nowrap;
+      }
+      .spec-card-val {
+        font-size: 0.72rem;
+        text-align: right;
+        white-space: nowrap;
+      }
+      .left-page-head .leaf-location {
+        display: none;
+      }
+      .leaf-footer {
+        font-size: 0.52rem;
+      }
+      .book-controls {
+        gap: 8px;
+      }
+      .book-btn {
+        padding: 9px 14px;
+        font-size: 0.76rem;
+        min-height: 40px;
+      }
+
+      /* About & Gallery padding clears bottom-left FAB */
+      .about-stage-layer {
+        padding: calc(24px + var(--safe-top)) 18px calc(84px + var(--safe-bottom));
+      }
+      .gallery-rising-stage {
+        padding: calc(20px + var(--safe-top)) 14px calc(24px + var(--safe-bottom));
+        overflow: hidden;
+        justify-content: flex-start;
+      }
+      .gallery-header {
+        padding-bottom: 10px;
+      }
+      .gallery-inner .eyebrow {
+        margin-bottom: 2px;
+      }
+      .gallery-inner .sec-title {
+        font-size: 1.55rem;
+        margin-bottom: 3px;
+      }
+      .gallery-inner .sec-desc {
+        font-size: 0.8rem;
+        line-height: 1.38;
+        max-width: none;
+        margin: 0;
+      }
+      .gallery-grid {
+        flex: 0 0 auto;
+        width: 100% !important;
+        max-width: none !important;
+        margin: 0;
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: auto;
+        gap: 10px;
+        padding-bottom: 84px;
+      }
+      .gallery-grid img {
+        border-radius: 14px;
+        width: 100%;
+        height: auto !important;
+        aspect-ratio: 1 / 1;
+        object-fit: cover;
+      }
+
+      /* Blog, Contact & Footer */
+      .blog-grid,
+      .form-row-2 {
+        grid-template-columns: 1fr;
+      }
+      .contact-submit-btn {
+        width: 100%;
+        text-align: center;
+      }
+      footer {
+        padding: 32px 18px calc(88px + var(--safe-bottom));
       }
     }
   </style>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body>
 
   <div class="scroll-bar" id="scrollBar"></div>
 
-  <!-- Top Navbar -->
-  <header class="topbar">
-    <a href="#" class="brand">JBS REAL ESTATE</a>
-    <ul class="nav-links">
-      <li><a href="#heroRise">Hero</a></li>
-      <li><a href="#dubaiDot">Showcase</a></li>
-      <li><a href="#bookProjects">JBS Projects Book</a></li>
-      <li><a href="#about">About JBS</a></li>
-      <li><a href="#gallery">Gallery</a></li>
-      <li><a href="#blog">Blog & News</a></li>
-    </ul>
-    <button class="nav-cta">Book Tour</button>
-  </header>
+  <!-- Backdrop behind slide-down navbar -->
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <!-- Slide-Down Top Navbar (Hidden until bottom-left 3-line button is clicked) -->
+  <nav class="slide-top-nav" id="slideTopNav" aria-label="Main Navigation" aria-hidden="true">
+    <div class="slide-nav-inner">
+      <div class="slide-nav-header">
+        <a href="#heroRise" class="brand" data-nav-link>JBS REAL ESTATE</a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="#heroRise" data-nav-link>Hero</a></li>
+        <li><a href="#dubaiDot" data-nav-link>Showcase</a></li>
+        <li><a href="#bookProjects" data-nav-link>Projects Book</a></li>
+        <li><a href="#about" data-nav-link>About JBS</a></li>
+        <li><a href="#gallery" data-nav-link>Gallery</a></li>
+        <li><a href="#blog" data-nav-link>Blog &amp; News</a></li>
+        <li><a href="#contact" data-nav-link>Contact</a></li>
+      </ul>
+      <button class="nav-cta" id="navBookTourBtn" type="button">Book Tour</button>
+    </div>
+  </nav>
+
+  <!-- Fixed Bottom-Left 3-Line Menu Toggle Button -->
+  <button
+    type="button"
+    class="menu-toggle-fab"
+    id="menuToggleFab"
+    aria-label="Toggle navigation menu"
+    aria-expanded="false"
+    aria-controls="slideTopNav"
+  >
+    <span class="hamburger-lines" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </button>
 
   <!-- ================= 1 & 2. UNIFIED STAGE: HERO RISE -> BOTTOM-RIGHT BOOK PAGE CURL -> SHOWCASE -> 3D JBS BOOK ================= -->
   <div class="hero-rise-outer" id="heroRise">
     <div class="hero-dubai-stage-pin" id="heroDubaiStagePin">
 
-      <!-- TOP SHEET: HERO SECTION (curls from bottom-right like a book page on scroll) -->
+      <!-- TOP SHEET: HERO SECTION -->
       <section class="hero-rise-pin" id="heroRisePin">
         <div class="hero-horizon-glow"></div>
 
         <div class="hero-top-copy" id="heroTopCopy">
           <h1>Build Your</h1>
           <div class="script-line">Skyline Legacy</div>
-          <p>JBS Real Estate Bangladesh — Crafting iconic residential & commercial landmarks.</p>
+          <p>JBS Real Estate Bangladesh — Crafting iconic residential &amp; commercial landmarks.</p>
         </div>
 
-        <!-- Minimal Editorial English Cards for JBS Real Estate Bangladesh -->
         <div class="jbs-hero-cards-wrap" id="jbsHeroCardsWrap">
           <article class="jbs-hero-card" id="jbsHeroCardLeft">
             <span class="jbs-card-overline">JBS Real Estate • Bangladesh</span>
@@ -1063,13 +1716,12 @@
           </article>
 
           <article class="jbs-hero-card" id="jbsHeroCardRight">
-            <span class="jbs-card-overline">Architecture & Trust</span>
+            <span class="jbs-card-overline">Architecture &amp; Trust</span>
             <h3>Built for Generations</h3>
             <p>Contemporary design, structural precision, and dependable on-time handover across Bangladesh.</p>
           </article>
         </div>
 
-        <!-- Extracted real building + road (transparent sky) hidden initially; rises smoothly on scroll -->
         <div class="buildings-slide-zoom-wrap" id="buildingsSlideZoom">
           <img id="heroRealBuilding" src="building-hero.png" alt="JBS Skyline Building" decoding="async">
         </div>
@@ -1078,378 +1730,371 @@
       <!-- 3D Curled Book-Page Flap & Dynamic Crease Shadows -->
       <canvas class="page-curl-overlay" id="pageCurlOverlay"></canvas>
 
-      <!-- UNDERNEATH SHEET: NEXT SECTION (DUBAI -> DOT -> 3D PROJECTS BOOK) -->
+      <!-- UNDERNEATH SHEET: DUBAI -> DOT -> 3D PROJECTS BOOK -->
       <section class="dubai-dot-pin" id="dubaiDot">
-      <!-- Dubai Skyline Stage -->
-      <div class="dubai-stage-box" id="dubaiStageBox">
-        <img
-          class="skyline-bg"
-          src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1800&q=85"
-          alt="Dubai Skyline"
-        >
+        <div class="dubai-stage-box" id="dubaiStageBox">
+          <img
+            class="skyline-bg"
+            src="https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=1800&q=85"
+            alt="Dubai Skyline"
+          >
 
-        <div class="dubai-hero-text">
-          <span class="inv-script">Invest in</span>
-          <div class="dubai-big">DUBAI</div>
-        </div>
-
-        <div class="dubai-future-pill">
-          <div class="dubai-play-circle">▶</div>
-          <div>
-            <strong style="font-size:0.86rem;display:block;">Build Your Future</strong>
-            <span style="font-size:0.74rem;opacity:0.9;">Skyline Collection</span>
+          <div class="dubai-hero-text">
+            <span class="inv-script">Invest in</span>
+            <div class="dubai-big">DUBAI</div>
           </div>
-        </div>
-      </div>
 
-      <!-- Property Cards entering as Dubai section shrinks -->
-      <div class="shrink-incoming-card c-left" id="inCardTL">
-        <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=80" alt="C1">
-        <h4>Downtown Sky Loft</h4>
-        <p>$4.6M • Panoramic View</p>
-      </div>
-      <div class="shrink-incoming-card c-right" id="inCardTR">
-        <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=500&q=80" alt="C2">
-        <h4>Marina Crown Villa</h4>
-        <p>$5.9M • Private Deck</p>
-      </div>
-      <div class="shrink-incoming-card c-bottom-l" id="inCardBL">
-        <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=500&q=80" alt="C3">
-        <h4>Palm Horizon Suite</h4>
-        <p>$3.7M • Beach Access</p>
-      </div>
-      <div class="shrink-incoming-card c-bottom-r" id="inCardBR">
-        <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=500&q=80" alt="C4">
-        <h4>Emaar Tower Penthouse</h4>
-        <p>$7.2M • Full Floor</p>
-      </div>
-
-      <!-- Expanding Dot Portal that opens directly into the Light-Themed Closed Hardcover JBS Book -->
-      <div class="dot-portal-reveal" id="dotPortalReveal">
-        <section class="book-showcase-section" id="bookProjects">
-          <div class="book-stage-3d">
-            <div class="real-book is-closed" id="realBook">
-              <!-- Left outer hardcover board (appears once front cover swings open) -->
-              <div class="book-left-board"></div>
-
-              <!-- Right hardcover base + layered paper fore-edges + final white inside page -->
-              <div class="book-right-base">
-                <div class="book-right-board"></div>
-                <div class="book-page-fore-edge"></div>
-
-                <!-- Static Final Right White Page (Project 05 Spec Cards) -->
-                <div class="book-static-endpage" onclick="syncBookState(0)" style="cursor:pointer;">
-                  <div class="right-page-head">
-                    <span class="leaf-tag">Project 05 • Uttara, Dhaka</span>
-                    <h3 class="leaf-heading">JBS Horizon Heights</h3>
-                    <div class="leaf-location">Sector 7, Uttara, Dhaka</div>
-                  </div>
-                  <div class="spec-cards-backdrop">
-                    <div class="spec-mini-card">
-                      <span class="spec-card-label">Floor Area</span>
-                      <div class="spec-card-val">2,850 Sq. Ft.</div>
-                      <span class="spec-card-sub">Spacious Layout</span>
-                    </div>
-                    <div class="spec-mini-card">
-                      <span class="spec-card-label">Bedrooms</span>
-                      <div class="spec-card-val">04 Bedrooms</div>
-                      <span class="spec-card-sub">South Facing</span>
-                    </div>
-                    <div class="spec-mini-card">
-                      <span class="spec-card-label">Bathrooms</span>
-                      <div class="spec-card-val">04 Bathrooms</div>
-                      <span class="spec-card-sub">En-Suite Baths</span>
-                    </div>
-                    <div class="spec-mini-card">
-                      <span class="spec-card-label">Parking</span>
-                      <div class="spec-card-val">02 Car Spaces</div>
-                      <span class="spec-card-sub">+ 03 Balconies</span>
-                    </div>
-                  </div>
-                  <div class="leaf-footer">
-                    <span class="leaf-status-badge">Ready Soon</span>
-                    <span>05 / 05 • Close Book ↺</span>
-                  </div>
-                </div>
-              </div>
-
-              <!-- Center 3D Hardcover Spine -->
-              <div class="book-hinge-spine"></div>
-
-              <!-- 5 Flippable 3D Leaves (Leaf 0 = Closed Front Cover; Leaves 1..4 = Inner Project Pages) -->
-              <div class="book-leaves-stack" id="bookRightStack">
-
-                <!-- LEAF 0: CLOSED LIGHT HARDCOVER FRONT COVER -> OPENS TO PROJECT 01 (4-IMAGE GRID ON LEFT) -->
-                <div class="book-leaf cover-leaf" data-leaf="0" onclick="toggleLeaf(0)">
-                  <div class="leaf-face cover-front-face">
-                    <div class="cover-gold-frame">
-                      <span class="cover-eyebrow">JBS Real Estate • Bangladesh</span>
-                      <div class="cover-crest">JBS</div>
-                      <div>
-                        <div class="cover-main-title">JBS All Projects</div>
-                        <div class="cover-divider"></div>
-                        <p class="cover-desc">Signature Residential & Commercial Portfolio Across Dhaka</p>
-                      </div>
-                      <span class="cover-open-cta">Open Book →</span>
-                    </div>
-                  </div>
-                  <div class="leaf-face leaf-back">
-                    <div class="left-page-head">
-                      <span class="leaf-tag">Project 01 • Gallery</span>
-                      <span class="leaf-location">Gulshan-2, Dhaka</span>
-                    </div>
-                    <div class="project-quad-grid">
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=500&q=80" alt="Exterior"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=500&q=80" alt="Living Room"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=500&q=80" alt="Master Bedroom"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=500&q=80" alt="Dining & Kitchen"></div>
-                    </div>
-                    <div class="leaf-footer">
-                      <span>← Close Cover</span>
-                      <span>04 Project Views</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- LEAF 1: PROJECT 01 SPEC CARDS (FRONT) / PROJECT 02 4-IMAGE GRID (BACK) -->
-                <div class="book-leaf" data-leaf="1" onclick="toggleLeaf(1)">
-                  <div class="leaf-face leaf-front">
-                    <div class="right-page-head">
-                      <span class="leaf-tag">Project 01 • Flagship Residence</span>
-                      <h3 class="leaf-heading">JBS Skyline Signature</h3>
-                      <div class="leaf-location">Gulshan-2 Avenue, Dhaka</div>
-                    </div>
-                    <div class="spec-cards-backdrop">
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Floor Area</span>
-                        <div class="spec-card-val">4,200 Sq. Ft.</div>
-                        <span class="spec-card-sub">Single Unit / Floor</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Bedrooms</span>
-                        <div class="spec-card-val">04 Bedrooms</div>
-                        <span class="spec-card-sub">+ Family Lounge</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Bathrooms</span>
-                        <div class="spec-card-val">05 Bathrooms</div>
-                        <span class="spec-card-sub">Imported Fittings</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Parking</span>
-                        <div class="spec-card-val">02 Car Spaces</div>
-                        <span class="spec-card-sub">+ 04 Balconies</span>
-                      </div>
-                    </div>
-                    <div class="leaf-footer">
-                      <span class="leaf-status-badge">Ongoing Flagship</span>
-                      <span>01 / 05 • Next →</span>
-                    </div>
-                  </div>
-                  <div class="leaf-face leaf-back">
-                    <div class="left-page-head">
-                      <span class="leaf-tag">Project 02 • Gallery</span>
-                      <span class="leaf-location">Banani, Dhaka</span>
-                    </div>
-                    <div class="project-quad-grid">
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=500&q=80" alt="Facade"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=500&q=80" alt="Lounge"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80" alt="Bedroom"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=500&q=80" alt="Terrace Pool"></div>
-                    </div>
-                    <div class="leaf-footer">
-                      <span>← Previous</span>
-                      <span>04 Project Views</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- LEAF 2: PROJECT 02 SPEC CARDS (FRONT) / PROJECT 03 4-IMAGE GRID (BACK) -->
-                <div class="book-leaf" data-leaf="2" onclick="toggleLeaf(2)">
-                  <div class="leaf-face leaf-front">
-                    <div class="right-page-head">
-                      <span class="leaf-tag">Project 02 • Waterfront Living</span>
-                      <h3 class="leaf-heading">JBS Lakefront Serenity</h3>
-                      <div class="leaf-location">Road 11, Banani, Dhaka</div>
-                    </div>
-                    <div class="spec-cards-backdrop">
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Floor Area</span>
-                        <div class="spec-card-val">3,850 Sq. Ft.</div>
-                        <span class="spec-card-sub">Lakeview Duplex</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Bedrooms</span>
-                        <div class="spec-card-val">04 Bedrooms</div>
-                        <span class="spec-card-sub">Walk-in Closets</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Bathrooms</span>
-                        <div class="spec-card-val">05 Bathrooms</div>
-                        <span class="spec-card-sub">Ensuite & Powder</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Parking</span>
-                        <div class="spec-card-val">02 Car Spaces</div>
-                        <span class="spec-card-sub">+ Rooftop Pool</span>
-                      </div>
-                    </div>
-                    <div class="leaf-footer">
-                      <span class="leaf-status-badge">Booking Open</span>
-                      <span>02 / 05 • Next →</span>
-                    </div>
-                  </div>
-                  <div class="leaf-face leaf-back">
-                    <div class="left-page-head">
-                      <span class="leaf-tag">Project 03 • Gallery</span>
-                      <span class="leaf-location">Bashundhara R/A</span>
-                    </div>
-                    <div class="project-quad-grid">
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=500&q=80" alt="Building"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=500&q=80" alt="Interior"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=500&q=80" alt="Bedroom"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=500&q=80" alt="Courtyard"></div>
-                    </div>
-                    <div class="leaf-footer">
-                      <span>← Previous</span>
-                      <span>04 Project Views</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- LEAF 3: PROJECT 03 SPEC CARDS (FRONT) / PROJECT 04 4-IMAGE GRID (BACK) -->
-                <div class="book-leaf" data-leaf="3" onclick="toggleLeaf(3)">
-                  <div class="leaf-face leaf-front">
-                    <div class="right-page-head">
-                      <span class="leaf-tag">Project 03 • Gated Condominium</span>
-                      <h3 class="leaf-heading">JBS Imperial Park</h3>
-                      <div class="leaf-location">Block-I, Bashundhara R/A, Dhaka</div>
-                    </div>
-                    <div class="spec-cards-backdrop">
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Floor Area</span>
-                        <div class="spec-card-val">2,650 Sq. Ft.</div>
-                        <span class="spec-card-sub">Corner Apartment</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Bedrooms</span>
-                        <div class="spec-card-val">03 Bedrooms</div>
-                        <span class="spec-card-sub">+ Study Room</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Bathrooms</span>
-                        <div class="spec-card-val">04 Bathrooms</div>
-                        <span class="spec-card-sub">Modern Finishes</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Parking</span>
-                        <div class="spec-card-val">02 Car Spaces</div>
-                        <span class="spec-card-sub">60% Green Open</span>
-                      </div>
-                    </div>
-                    <div class="leaf-footer">
-                      <span class="leaf-status-badge">Ready Handover</span>
-                      <span>03 / 05 • Next →</span>
-                    </div>
-                  </div>
-                  <div class="leaf-face leaf-back">
-                    <div class="left-page-head">
-                      <span class="leaf-tag">Project 04 • Gallery</span>
-                      <span class="leaf-location">Dhanmondi, Dhaka</span>
-                    </div>
-                    <div class="project-quad-grid">
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=80" alt="Exterior"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=500&q=80" alt="Living"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80" alt="Suite"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=500&q=80" alt="Lobby"></div>
-                    </div>
-                    <div class="leaf-footer">
-                      <span>← Previous</span>
-                      <span>04 Project Views</span>
-                    </div>
-                  </div>
-                </div>
-
-                <!-- LEAF 4: PROJECT 04 SPEC CARDS (FRONT) / PROJECT 05 4-IMAGE GRID (BACK) -->
-                <div class="book-leaf" data-leaf="4" onclick="toggleLeaf(4)">
-                  <div class="leaf-face leaf-front">
-                    <div class="right-page-head">
-                      <span class="leaf-tag">Project 04 • Boutique Residence</span>
-                      <h3 class="leaf-heading">JBS Crown Residences</h3>
-                      <div class="leaf-location">Road 8A, Dhanmondi, Dhaka</div>
-                    </div>
-                    <div class="spec-cards-backdrop">
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Floor Area</span>
-                        <div class="spec-card-val">3,450 Sq. Ft.</div>
-                        <span class="spec-card-sub">Private Lift Entry</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Bedrooms</span>
-                        <div class="spec-card-val">04 Bedrooms</div>
-                        <span class="spec-card-sub">Acoustic Glass</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Bathrooms</span>
-                        <div class="spec-card-val">04 Bathrooms</div>
-                        <span class="spec-card-sub">Spa Master Bath</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Parking</span>
-                        <div class="spec-card-val">02 Car Spaces</div>
-                        <span class="spec-card-sub">+ Sky Pavilion</span>
-                      </div>
-                    </div>
-                    <div class="leaf-footer">
-                      <span class="leaf-status-badge">Signature Edition</span>
-                      <span>04 / 05 • Next →</span>
-                    </div>
-                  </div>
-                  <div class="leaf-face leaf-back">
-                    <div class="left-page-head">
-                      <span class="leaf-tag">Project 05 • Gallery</span>
-                      <span class="leaf-location">Uttara, Dhaka</span>
-                    </div>
-                    <div class="project-quad-grid">
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=500&q=80" alt="Exterior"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=500&q=80" alt="Living"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=500&q=80" alt="Bedroom"></div>
-                      <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=500&q=80" alt="Rooftop"></div>
-                    </div>
-                    <div class="leaf-footer">
-                      <span>← Previous</span>
-                      <span>04 Project Views</span>
-                    </div>
-                  </div>
-                </div>
-
-              </div>
-            </div>
-
-            <div class="book-controls">
-              <button class="book-btn secondary" id="prevPageBtn" disabled>← Previous</button>
-              <div class="page-dots" id="pageDots">
-                <button class="page-dot active" data-go="0" title="Closed Cover"></button>
-                <button class="page-dot" data-go="1" title="Project 01"></button>
-                <button class="page-dot" data-go="2" title="Project 02"></button>
-                <button class="page-dot" data-go="3" title="Project 03"></button>
-                <button class="page-dot" data-go="4" title="Project 04"></button>
-                <button class="page-dot" data-go="5" title="Project 05"></button>
-              </div>
-              <button class="book-btn" id="nextPageBtn">Open Book →</button>
+          <div class="dubai-future-pill">
+            <div class="dubai-play-circle">▶</div>
+            <div>
+              <strong style="font-size:0.86rem;display:block;">Build Your Future</strong>
+              <span style="font-size:0.74rem;opacity:0.9;">Skyline Collection</span>
             </div>
           </div>
-        </section>
-      </div>
+        </div>
+
+        <!-- Incoming Cards (visible on Desktop & Mobile!) -->
+        <div class="shrink-incoming-card c-left" id="inCardTL">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=80" alt="Downtown Sky Loft">
+          <h4>Downtown Sky Loft</h4>
+          <p>$4.6M • Panoramic View</p>
+        </div>
+        <div class="shrink-incoming-card c-right" id="inCardTR">
+          <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=500&q=80" alt="Marina Crown Villa">
+          <h4>Marina Crown Villa</h4>
+          <p>$5.9M • Private Deck</p>
+        </div>
+        <div class="shrink-incoming-card c-bottom-l" id="inCardBL">
+          <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=500&q=80" alt="Palm Horizon Suite">
+          <h4>Palm Horizon Suite</h4>
+          <p>$3.7M • Beach Access</p>
+        </div>
+        <div class="shrink-incoming-card c-bottom-r" id="inCardBR">
+          <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=500&q=80" alt="Emaar Tower Penthouse">
+          <h4>Emaar Tower Penthouse</h4>
+          <p>$7.2M • Full Floor</p>
+        </div>
+
+        <!-- Expanding Dot Portal -> 3D Closed Hardcover Book -->
+        <div class="dot-portal-reveal" id="dotPortalReveal">
+          <section class="book-showcase-section" id="bookProjects">
+            <div class="book-stage-3d">
+              <div class="real-book is-closed" id="realBook">
+                <div class="book-left-board"></div>
+
+                <div class="book-right-base">
+                  <div class="book-right-board"></div>
+                  <div class="book-page-fore-edge"></div>
+
+                  <div class="book-static-endpage" onclick="goToBookPage(0)" style="cursor:pointer;">
+                    <div class="right-page-head">
+                      <span class="leaf-tag">Project 05 • Uttara</span>
+                      <h3 class="leaf-heading">JBS Horizon Heights</h3>
+                      <div class="leaf-location">Sector 7, Uttara, Dhaka</div>
+                    </div>
+                    <div class="spec-cards-backdrop">
+                      <div class="spec-mini-card">
+                        <span class="spec-card-label">Floor Area</span>
+                        <div class="spec-card-val">2,850 Sq. Ft.</div>
+                        <span class="spec-card-sub">Spacious Layout</span>
+                      </div>
+                      <div class="spec-mini-card">
+                        <span class="spec-card-label">Bedrooms</span>
+                        <div class="spec-card-val">04 Beds</div>
+                        <span class="spec-card-sub">South Facing</span>
+                      </div>
+                      <div class="spec-mini-card">
+                        <span class="spec-card-label">Bathrooms</span>
+                        <div class="spec-card-val">04 Baths</div>
+                        <span class="spec-card-sub">En-Suite Baths</span>
+                      </div>
+                      <div class="spec-mini-card">
+                        <span class="spec-card-label">Parking</span>
+                        <div class="spec-card-val">02 Cars</div>
+                        <span class="spec-card-sub">+ 03 Balconies</span>
+                      </div>
+                    </div>
+                    <div class="leaf-footer">
+                      <span class="leaf-status-badge">Ready Soon</span>
+                      <span>05 / 05 ↺</span>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="book-hinge-spine"></div>
+
+                <div class="book-leaves-stack" id="bookRightStack">
+                  <!-- LEAF 0 -->
+                  <div class="book-leaf cover-leaf" data-leaf="0">
+                    <div class="leaf-face cover-front-face" onclick="goToBookPage(1)">
+                      <div class="cover-gold-frame">
+                        <span class="cover-eyebrow">JBS Real Estate • BD</span>
+                        <div class="cover-crest">JBS</div>
+                        <div>
+                          <div class="cover-main-title">JBS All Projects</div>
+                          <div class="cover-divider"></div>
+                          <p class="cover-desc">Signature Residential &amp; Commercial Portfolio Across Dhaka</p>
+                        </div>
+                        <span class="cover-open-cta">Open Book →</span>
+                      </div>
+                    </div>
+                    <div class="leaf-face leaf-back" onclick="goToBookPage(0)">
+                      <div class="left-page-head">
+                        <span class="leaf-tag">Project 01 • Gallery</span>
+                        <span class="leaf-location">Gulshan-2, Dhaka</span>
+                      </div>
+                      <div class="project-quad-grid">
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=500&q=80" alt="Exterior"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=500&q=80" alt="Living Room"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=500&q=80" alt="Master Bedroom"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=500&q=80" alt="Dining & Kitchen"></div>
+                      </div>
+                      <div class="leaf-footer">
+                        <span>← Close</span>
+                        <span>04 Views</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- LEAF 1 -->
+                  <div class="book-leaf" data-leaf="1">
+                    <div class="leaf-face leaf-front" onclick="goToBookPage(2)">
+                      <div class="right-page-head">
+                        <span class="leaf-tag">Project 01 • Flagship</span>
+                        <h3 class="leaf-heading">JBS Skyline Signature</h3>
+                        <div class="leaf-location">Gulshan-2 Avenue, Dhaka</div>
+                      </div>
+                      <div class="spec-cards-backdrop">
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Floor Area</span>
+                          <div class="spec-card-val">4,200 Sq. Ft.</div>
+                          <span class="spec-card-sub">Single Unit / Floor</span>
+                        </div>
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Bedrooms</span>
+                          <div class="spec-card-val">04 Beds</div>
+                          <span class="spec-card-sub">+ Family Lounge</span>
+                        </div>
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Bathrooms</span>
+                          <div class="spec-card-val">05 Baths</div>
+                          <span class="spec-card-sub">Imported Fittings</span>
+                        </div>
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Parking</span>
+                          <div class="spec-card-val">02 Cars</div>
+                          <span class="spec-card-sub">+ 04 Balconies</span>
+                        </div>
+                      </div>
+                      <div class="leaf-footer">
+                        <span class="leaf-status-badge">Ongoing</span>
+                        <span>01 / 05 →</span>
+                      </div>
+                    </div>
+                    <div class="leaf-face leaf-back" onclick="goToBookPage(1)">
+                      <div class="left-page-head">
+                        <span class="leaf-tag">Project 02 • Gallery</span>
+                        <span class="leaf-location">Banani, Dhaka</span>
+                      </div>
+                      <div class="project-quad-grid">
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=500&q=80" alt="Facade"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=500&q=80" alt="Lounge"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80" alt="Bedroom"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=500&q=80" alt="Terrace Pool"></div>
+                      </div>
+                      <div class="leaf-footer">
+                        <span>← Prev</span>
+                        <span>04 Views</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- LEAF 2 -->
+                  <div class="book-leaf" data-leaf="2">
+                    <div class="leaf-face leaf-front" onclick="goToBookPage(3)">
+                      <div class="right-page-head">
+                        <span class="leaf-tag">Project 02 • Waterfront</span>
+                        <h3 class="leaf-heading">JBS Lakefront Serenity</h3>
+                        <div class="leaf-location">Road 11, Banani, Dhaka</div>
+                      </div>
+                      <div class="spec-cards-backdrop">
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Floor Area</span>
+                          <div class="spec-card-val">3,850 Sq. Ft.</div>
+                          <span class="spec-card-sub">Lakeview Duplex</span>
+                        </div>
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Bedrooms</span>
+                          <div class="spec-card-val">04 Beds</div>
+                          <span class="spec-card-sub">Walk-in Closets</span>
+                        </div>
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Bathrooms</span>
+                          <div class="spec-card-val">05 Baths</div>
+                          <span class="spec-card-sub">Ensuite &amp; Powder</span>
+                        </div>
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Parking</span>
+                          <div class="spec-card-val">02 Cars</div>
+                          <span class="spec-card-sub">+ Rooftop Pool</span>
+                        </div>
+                      </div>
+                      <div class="leaf-footer">
+                        <span class="leaf-status-badge">Booking</span>
+                        <span>02 / 05 →</span>
+                      </div>
+                    </div>
+                    <div class="leaf-face leaf-back" onclick="goToBookPage(2)">
+                      <div class="left-page-head">
+                        <span class="leaf-tag">Project 03 • Gallery</span>
+                        <span class="leaf-location">Bashundhara R/A</span>
+                      </div>
+                      <div class="project-quad-grid">
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=500&q=80" alt="Building"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=500&q=80" alt="Interior"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=500&q=80" alt="Bedroom"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=500&q=80" alt="Courtyard"></div>
+                      </div>
+                      <div class="leaf-footer">
+                        <span>← Prev</span>
+                        <span>04 Views</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- LEAF 3 -->
+                  <div class="book-leaf" data-leaf="3">
+                    <div class="leaf-face leaf-front" onclick="goToBookPage(4)">
+                      <div class="right-page-head">
+                        <span class="leaf-tag">Project 03 • Gated</span>
+                        <h3 class="leaf-heading">JBS Imperial Park</h3>
+                        <div class="leaf-location">Block-I, Bashundhara R/A</div>
+                      </div>
+                      <div class="spec-cards-backdrop">
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Floor Area</span>
+                          <div class="spec-card-val">2,650 Sq. Ft.</div>
+                          <span class="spec-card-sub">Corner Apartment</span>
+                        </div>
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Bedrooms</span>
+                          <div class="spec-card-val">03 Beds</div>
+                          <span class="spec-card-sub">+ Study Room</span>
+                        </div>
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Bathrooms</span>
+                          <div class="spec-card-val">04 Baths</div>
+                          <span class="spec-card-sub">Modern Finishes</span>
+                        </div>
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Parking</span>
+                          <div class="spec-card-val">02 Cars</div>
+                          <span class="spec-card-sub">60% Green Open</span>
+                        </div>
+                      </div>
+                      <div class="leaf-footer">
+                        <span class="leaf-status-badge">Ready</span>
+                        <span>03 / 05 →</span>
+                      </div>
+                    </div>
+                    <div class="leaf-face leaf-back" onclick="goToBookPage(3)">
+                      <div class="left-page-head">
+                        <span class="leaf-tag">Project 04 • Gallery</span>
+                        <span class="leaf-location">Dhanmondi, Dhaka</span>
+                      </div>
+                      <div class="project-quad-grid">
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=80" alt="Exterior"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600607687644-c7171b42498f?auto=format&fit=crop&w=500&q=80" alt="Living"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80" alt="Suite"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=500&q=80" alt="Lobby"></div>
+                      </div>
+                      <div class="leaf-footer">
+                        <span>← Prev</span>
+                        <span>04 Views</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- LEAF 4 -->
+                  <div class="book-leaf" data-leaf="4">
+                    <div class="leaf-face leaf-front" onclick="goToBookPage(5)">
+                      <div class="right-page-head">
+                        <span class="leaf-tag">Project 04 • Boutique</span>
+                        <h3 class="leaf-heading">JBS Crown Residences</h3>
+                        <div class="leaf-location">Road 8A, Dhanmondi, Dhaka</div>
+                      </div>
+                      <div class="spec-cards-backdrop">
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Floor Area</span>
+                          <div class="spec-card-val">3,450 Sq. Ft.</div>
+                          <span class="spec-card-sub">Private Lift Entry</span>
+                        </div>
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Bedrooms</span>
+                          <div class="spec-card-val">04 Beds</div>
+                          <span class="spec-card-sub">Acoustic Glass</span>
+                        </div>
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Bathrooms</span>
+                          <div class="spec-card-val">04 Baths</div>
+                          <span class="spec-card-sub">Spa Master Bath</span>
+                        </div>
+                        <div class="spec-mini-card">
+                          <span class="spec-card-label">Parking</span>
+                          <div class="spec-card-val">02 Cars</div>
+                          <span class="spec-card-sub">+ Sky Pavilion</span>
+                        </div>
+                      </div>
+                      <div class="leaf-footer">
+                        <span class="leaf-status-badge">Signature</span>
+                        <span>04 / 05 →</span>
+                      </div>
+                    </div>
+                    <div class="leaf-face leaf-back" onclick="goToBookPage(4)">
+                      <div class="left-page-head">
+                        <span class="leaf-tag">Project 05 • Gallery</span>
+                        <span class="leaf-location">Uttara, Dhaka</span>
+                      </div>
+                      <div class="project-quad-grid">
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=500&q=80" alt="Exterior"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=500&q=80" alt="Living"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=500&q=80" alt="Bedroom"></div>
+                        <div class="quad-img-box"><img src="https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=500&q=80" alt="Rooftop"></div>
+                      </div>
+                      <div class="leaf-footer">
+                        <span>← Prev</span>
+                        <span>04 Views</span>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+
+                <canvas class="book-curl-shadow-canvas" id="bookCurlShadowCanvas"></canvas>
+              </div>
+
+              <div class="book-controls">
+                <button class="book-btn secondary" id="prevPageBtn" disabled>← Previous</button>
+                <div class="page-dots" id="pageDots">
+                  <button class="page-dot active" data-go="0" title="Closed Cover" aria-label="Closed Cover"></button>
+                  <button class="page-dot" data-go="1" title="Project 01" aria-label="Project 01"></button>
+                  <button class="page-dot" data-go="2" title="Project 02" aria-label="Project 02"></button>
+                  <button class="page-dot" data-go="3" title="Project 03" aria-label="Project 03"></button>
+                  <button class="page-dot" data-go="4" title="Project 04" aria-label="Project 04"></button>
+                  <button class="page-dot" data-go="5" title="Project 05" aria-label="Project 05"></button>
+                </div>
+                <button class="book-btn" id="nextPageBtn">Open Book →</button>
+              </div>
+            </div>
+          </section>
+        </div>
       </section>
     </div>
   </div>
 
-  <!-- ================= 3 & 4. ABOUT SPLITS LEFT/RIGHT -> GALLERY RISES FROM BELOW & EXPANDS FULLSCREEN ================= -->
+  <!-- ================= 3 & 4. ABOUT SPLITS LEFT/RIGHT -> GALLERY RISES & EXPANDS FULLSCREEN ================= -->
   <div class="about-gallery-outer" id="about">
     <div class="about-gallery-pin" id="aboutGalleryPin">
 
-      <!-- Layer 1: About Section (two parts slide apart left & right on scroll) -->
       <section class="about-stage-layer">
         <div class="about-grid">
           <div class="about-part-left" id="aboutPartLeft">
@@ -1463,19 +2108,24 @@
         </div>
       </section>
 
-      <!-- Layer 2: Next Section (Gallery) rises from below and expands to full screen -->
       <section class="gallery-rising-stage" id="gallery">
         <div class="gallery-inner">
-          <div>
+          <div class="gallery-header">
             <span class="eyebrow">Spaces</span>
             <h2 class="sec-title">Gallery</h2>
             <p class="sec-desc">Selected interior and exterior frames across our recent properties.</p>
           </div>
-          <div class="gallery-grid">
-            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80" alt="G1">
-            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=700&q=80" alt="G2">
-            <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=700&q=80" alt="G3">
-            <img src="https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=700&q=80" alt="G4">
+          <div class="gallery-viewport" id="galleryViewport">
+          <div class="gallery-grid" id="galleryGrid">
+            <img src="https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=700&q=80" alt="Gallery 1">
+            <img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=700&q=80" alt="Gallery 2">
+            <img src="https://images.unsplash.com/photo-1600210491892-03d54c0aaf87?auto=format&fit=crop&w=700&q=80" alt="Gallery 3">
+            <img src="https://images.unsplash.com/photo-1600585154363-67eb9e2e2099?auto=format&fit=crop&w=700&q=80" alt="Gallery 4">
+            <img src="https://images.unsplash.com/photo-1600585152220-90363fe7e115?auto=format&fit=crop&w=700&q=80" alt="Gallery 5">
+            <img src="https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=700&q=80" alt="Gallery 6">
+            <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?auto=format&fit=crop&w=700&q=80" alt="Gallery 7">
+            <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=700&q=80" alt="Gallery 8">
+          </div>
           </div>
         </div>
       </section>
@@ -1486,13 +2136,13 @@
   <!-- ================= 5. BLOG & NEWS ================= -->
   <section class="sec-pad" id="blog">
     <span class="eyebrow">Insights</span>
-    <h2 class="sec-title">Blog & News</h2>
+    <h2 class="sec-title">Blog &amp; News</h2>
     <div class="blog-grid">
       <article class="blog-card">
         <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=800&q=80" alt="B1">
         <div class="blog-card-body">
           <span>DEC 2026</span>
-          <h3>Skyline Demand & Prime Real Estate Trends</h3>
+          <h3>Skyline Demand &amp; Prime Real Estate Trends</h3>
         </div>
       </article>
       <article class="blog-card">
@@ -1509,107 +2159,608 @@
           <h3>Designing Seamless Indoor-Outdoor Villas</h3>
         </div>
       </article>
+      <article class="blog-card">
+        <img src="https://images.unsplash.com/photo-1600585154526-990dced4db0d?auto=format&fit=crop&w=800&q=80" alt="B4">
+        <div class="blog-card-body">
+          <span>OCT 2026</span>
+          <h3>Sustainable High-Rise Engineering in Dhaka</h3>
+        </div>
+      </article>
+      <article class="blog-card">
+        <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=80" alt="B5">
+        <div class="blog-card-body">
+          <span>OCT 2026</span>
+          <h3>Choosing the Right Floor Plan for Modern Families</h3>
+        </div>
+      </article>
+      <article class="blog-card">
+        <img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=800&q=80" alt="B6">
+        <div class="blog-card-body">
+          <span>SEP 2026</span>
+          <h3>Investment Outlook Across Gulshan &amp; Banani</h3>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ================= 6. CONTACT US ================= -->
+  <section class="sec-pad contact-section" id="contact">
+    <span class="eyebrow">Get In Touch</span>
+    <h2 class="sec-title">Contact Us</h2>
+    <p class="sec-desc">Reach out to schedule a private site visit, request floor plans, or speak with our sales team.</p>
+
+    <div class="contact-grid">
+      <div class="contact-card contact-info-card">
+        <div>
+          <h3>JBS Real Estate Bangladesh</h3>
+          <p>Visit our corporate office or connect with us directly through phone, email, or social channels.</p>
+        </div>
+
+        <div class="contact-detail-list">
+          <div class="contact-detail-item">
+            <div class="contact-icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <div>
+              <span class="contact-detail-label">Office Address</span>
+              <span class="contact-detail-value">House 12, Road 55, Gulshan-2, Dhaka 1212, Bangladesh</span>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <div class="contact-icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+            </div>
+            <div>
+              <span class="contact-detail-label">Phone</span>
+              <a class="contact-detail-value" href="tel:+8801700000000">+880 1700-000000</a>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <div class="contact-icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+            </div>
+            <div>
+              <span class="contact-detail-label">Email</span>
+              <a class="contact-detail-value" href="mailto:info@jbsrealestate.com">info@jbsrealestate.com</a>
+            </div>
+          </div>
+
+          <div class="contact-detail-item">
+            <div class="contact-icon-badge" aria-hidden="true">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <div>
+              <span class="contact-detail-label">Office Hours</span>
+              <span class="contact-detail-value">Saturday – Thursday, 9:30 AM – 6:30 PM</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-map-wrap" id="contactMapWrap">
+          <div id="officeMap" aria-label="JBS Real Estate Office Location Map"></div>
+          <a class="contact-map-link" href="https://www.google.com/maps/search/?api=1&query=Gulshan-2,+Dhaka,+Bangladesh" target="_blank" rel="noopener noreferrer">
+            Open in Google Maps ↗
+          </a>
+        </div>
+
+        <div>
+          <span class="contact-detail-label" style="margin-bottom:8px;">Follow Us</span>
+          <div class="contact-socials">
+            <a class="contact-social-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+            </a>
+            <a class="contact-social-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+            </a>
+            <a class="contact-social-link" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+            </a>
+            <a class="contact-social-link" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact-card contact-form-card">
+        <div>
+          <h3>Send Us a Message</h3>
+          <p class="form-sub">Fill out the form below and our property advisor will contact you shortly.</p>
+
+          <form class="contact-form" id="contactForm">
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="contactName">Full Name</label>
+                <input type="text" id="contactName" name="name" placeholder="Enter your full name" required />
+              </div>
+              <div class="form-field">
+                <label for="contactPhone">Phone Number</label>
+                <input type="tel" id="contactPhone" name="phone" placeholder="+880 1XXX-XXXXXX" required />
+              </div>
+            </div>
+
+            <div class="form-row-2">
+              <div class="form-field">
+                <label for="contactEmail">Email Address</label>
+                <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required />
+              </div>
+              <div class="form-field">
+                <label for="contactProject">Interested Project</label>
+                <select id="contactProject" name="project">
+                  <option value="General Inquiry">General Inquiry</option>
+                  <option value="JBS Skyline Signature (Gulshan-2)">JBS Skyline Signature (Gulshan-2)</option>
+                  <option value="JBS Lakefront Serenity (Banani)">JBS Lakefront Serenity (Banani)</option>
+                  <option value="JBS Imperial Park (Bashundhara R/A)">JBS Imperial Park (Bashundhara R/A)</option>
+                  <option value="JBS Crown Residences (Dhanmondi)">JBS Crown Residences (Dhanmondi)</option>
+                  <option value="JBS Horizon Heights (Uttara)">JBS Horizon Heights (Uttara)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-field">
+              <label for="contactMessage">Message</label>
+              <textarea id="contactMessage" name="message" placeholder="Write your inquiry or preferred site visit time..." required></textarea>
+            </div>
+
+            <button type="submit" class="contact-submit-btn">Send Message →</button>
+            <div class="contact-form-status" id="contactFormStatus">
+              Thank you! Your message has been received. Our team will get back to you soon.
+            </div>
+          </form>
+        </div>
+      </div>
     </div>
   </section>
 
   <footer>© 2026 JBS REAL ESTATE BANGLADESH — Signature Developments</footer>
 
   <script>
-    // Scroll Progress Bar
+    // ================= BOTTOM-LEFT 3-LINE MENU -> SLIDE-DOWN TOP NAVBAR =================
+    const menuToggleFab = document.getElementById('menuToggleFab');
+    const slideTopNav = document.getElementById('slideTopNav');
+    const navBackdrop = document.getElementById('navBackdrop');
+    const navBookTourBtn = document.getElementById('navBookTourBtn');
+
+    function setNavMenuOpen(open) {
+      menuToggleFab.classList.toggle('is-open', open);
+      slideTopNav.classList.toggle('is-open', open);
+      navBackdrop.classList.toggle('is-open', open);
+      menuToggleFab.setAttribute('aria-expanded', String(open));
+      slideTopNav.setAttribute('aria-hidden', String(!open));
+    }
+
+    menuToggleFab.addEventListener('click', () => {
+      const isOpen = slideTopNav.classList.contains('is-open');
+      setNavMenuOpen(!isOpen);
+    });
+
+    navBackdrop.addEventListener('click', () => setNavMenuOpen(false));
+
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && slideTopNav.classList.contains('is-open')) {
+        setNavMenuOpen(false);
+      }
+    });
+
+    navBookTourBtn.addEventListener('click', () => {
+      setNavMenuOpen(false);
+      document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // ================= SCROLL PROGRESS BAR =================
     const scrollBar = document.getElementById('scrollBar');
     window.addEventListener('scroll', () => {
       const maxH = document.documentElement.scrollHeight - window.innerHeight;
       scrollBar.style.width = (maxH > 0 ? (window.scrollY / maxH) * 100 : 0) + '%';
-    });
+    }, { passive: true });
 
-    // Authentic Closed-to-Open 3D Hardcover Book Logic
+    // ================= UNIFIED CORNER-CURL 3D BOOK ENGINE =================
     const realBookEl = document.getElementById('realBook');
-    const leaves = Array.from(document.querySelectorAll('.book-leaf'));
+    const bookLeftBoardEl = realBookEl.querySelector('.book-left-board');
+    const bookShadowCanvas = document.getElementById('bookCurlShadowCanvas');
+    const bookShadowCtx = bookShadowCanvas.getContext('2d');
+    const leafNodes = Array.from(document.querySelectorAll('.book-leaf')).map((el) => ({
+      el,
+      front: el.querySelector('.leaf-front, .cover-front-face'),
+      back: el.querySelector('.leaf-back')
+    }));
     const dots = Array.from(document.querySelectorAll('.page-dot'));
     const nextBtn = document.getElementById('nextPageBtn');
     const prevBtn = document.getElementById('prevPageBtn');
-    let turnedCount = 0;
+    const MAX_BOOK_PAGES = leafNodes.length;
+    const BOOK_STOP_PROGRESSES = [0.46, 0.56, 0.653, 0.746, 0.839, 0.955];
+    const bookState = { pos: 0 };
+    let activePageIndex = 0;
+    let bookTargetIndex = 0;
+    let bookMasterTrigger = null;
+    let isButtonAnimating = false;
+    let buttonTween = null;
 
-    function syncBookState(targetCount) {
-      const prevCount = turnedCount;
-      turnedCount = Math.max(0, Math.min(leaves.length, targetCount));
-      const jumpSize = Math.abs(turnedCount - prevCount);
+    function getBookBleed() {
+      return window.innerWidth <= 640 ? 30 : 60;
+    }
 
-      realBookEl.classList.toggle('is-closed', turnedCount === 0);
-      realBookEl.classList.toggle('is-open', turnedCount > 0);
+    function syncBookShadowCanvasSize() {
+      const bleed = getBookBleed();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const bookW = realBookEl.offsetWidth || 680;
+      const bookH = realBookEl.offsetHeight || 400;
+      const cw = bookW + bleed * 2;
+      const ch = bookH + bleed * 2;
+      if (
+        bookShadowCanvas.width !== Math.round(cw * dpr) ||
+        bookShadowCanvas.height !== Math.round(ch * dpr)
+      ) {
+        bookShadowCanvas.width = Math.round(cw * dpr);
+        bookShadowCanvas.height = Math.round(ch * dpr);
+      }
+      return { pageW: bookW * 0.5, pageH: bookH, cw, ch, bleed, dpr };
+    }
 
-      leaves.forEach((leaf, i) => {
-        // Stagger delay only when closing/jumping multiple pages at once so pages fan shut naturally
-        if (jumpSize > 1) {
-          const stepOrder = turnedCount < prevCount ? (prevCount - 1 - i) : (i - prevCount);
-          const delay = Math.max(0, stepOrder) * 0.075;
-          leaf.style.transitionDelay = `${delay.toFixed(3)}s`;
-        } else {
-          leaf.style.transitionDelay = '0s';
-        }
+    function traceBookPoly(ctx, pts) {
+      if (!pts || pts.length < 3) return false;
+      ctx.beginPath();
+      ctx.moveTo(pts[0].x, pts[0].y);
+      for (let i = 1; i < pts.length; i++) ctx.lineTo(pts[i].x, pts[i].y);
+      ctx.closePath();
+      return true;
+    }
 
-        if (i < turnedCount) {
-          const zLeft = (i + 1) * 1.6;
-          leaf.classList.add('turned');
-          leaf.style.zIndex = 10 + i;
-          leaf.style.transform = `translateZ(${zLeft.toFixed(1)}px) rotateY(-180deg)`;
-        } else {
-          const zRight = (leaves.length - i + 1) * 1.6;
-          leaf.classList.remove('turned');
-          leaf.style.zIndex = 30 - i;
-          leaf.style.transform = `translateZ(${zRight.toFixed(1)}px) rotateY(0deg)`;
-        }
+    function updateBookUI(pos) {
+      const idx = Math.max(0, Math.min(MAX_BOOK_PAGES, Math.round(pos)));
+      if (idx === activePageIndex && dots[idx] && dots[idx].classList.contains('active')) return;
+      activePageIndex = idx;
+
+      if (!isButtonAnimating) bookTargetIndex = idx;
+
+      dots.forEach((dot, dIdx) => {
+        dot.classList.toggle('active', dIdx === idx);
       });
 
-      dots.forEach((dot, idx) => {
-        dot.classList.toggle('active', idx === turnedCount);
-      });
-
-      prevBtn.disabled = turnedCount === 0;
-      if (turnedCount === 0) {
+      prevBtn.disabled = idx === 0;
+      if (idx === 0) {
         nextBtn.textContent = 'Open Book →';
-      } else if (turnedCount === leaves.length) {
+      } else if (idx === MAX_BOOK_PAGES) {
         nextBtn.textContent = 'Close Book ↺';
       } else {
         nextBtn.textContent = 'Next Page →';
       }
     }
 
-    function toggleLeaf(index) {
-      if (index === turnedCount) {
-        syncBookState(turnedCount + 1);
-      } else if (index === turnedCount - 1) {
-        syncBookState(turnedCount - 1);
+    function renderBookCurl(rawPos) {
+      const pos = Math.max(0, Math.min(MAX_BOOK_PAGES, rawPos));
+      const { pageW: w, pageH: h, cw, ch, bleed, dpr } = syncBookShadowCanvasSize();
+
+      const openFrac = Math.min(1, pos);
+      const shiftX = -25 * (1 - openFrac);
+      const tiltX = 3.5 - openFrac;
+      realBookEl.style.transform = `translateX(${shiftX.toFixed(3)}%) rotateX(${tiltX.toFixed(2)}deg)`;
+
+      const isClosed = pos <= 0.002;
+      const isCurlingCover = pos > 0.002 && pos < 0.998;
+      realBookEl.classList.toggle('is-closed', isClosed);
+      realBookEl.classList.toggle('is-open', !isClosed);
+      realBookEl.classList.toggle('is-curling-cover', isCurlingCover);
+
+      const boardAlpha = Math.max(0, Math.min(1, (pos - 0.14) / 0.28));
+      bookLeftBoardEl.style.opacity = boardAlpha.toFixed(3);
+
+      let k = Math.floor(pos);
+      let f = pos - k;
+      if (k >= MAX_BOOK_PAGES) {
+        k = MAX_BOOK_PAGES;
+        f = 0;
+      }
+
+      leafNodes.forEach(({ front, back }) => {
+        if (front) {
+          front.style.display = 'none';
+          front.style.clipPath = 'none';
+          front.style.webkitClipPath = 'none';
+          front.style.transform = 'none';
+          front.style.transformOrigin = '0 0';
+          front.style.zIndex = '';
+        }
+        if (back) {
+          back.style.display = 'none';
+          back.style.clipPath = 'none';
+          back.style.webkitClipPath = 'none';
+          back.style.transform = 'none';
+          back.style.transformOrigin = '0 0';
+          back.style.zIndex = '';
+        }
+      });
+
+      bookShadowCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      bookShadowCtx.clearRect(0, 0, cw, ch);
+
+      if (k > 0) {
+        const leftNode = leafNodes[k - 1];
+        if (leftNode && leftNode.back) {
+          leftNode.back.style.display = 'flex';
+          leftNode.back.style.zIndex = '14';
+          leftNode.back.style.transformOrigin = '0 0';
+          leftNode.back.style.transform = 'translateX(-100%)';
+        }
+      }
+
+      if (f <= 0.001 || f >= 0.999) {
+        const settledK = f >= 0.999 ? k + 1 : k;
+        if (settledK > 0 && settledK <= MAX_BOOK_PAGES) {
+          const settledLeft = leafNodes[settledK - 1];
+          if (settledLeft && settledLeft.back) {
+            settledLeft.back.style.display = 'flex';
+            settledLeft.back.style.zIndex = '14';
+            settledLeft.back.style.transformOrigin = '0 0';
+            settledLeft.back.style.transform = 'translateX(-100%)';
+          }
+        }
+        if (settledK < MAX_BOOK_PAGES) {
+          const settledRight = leafNodes[settledK];
+          if (settledRight && settledRight.front) {
+            settledRight.front.style.display = 'flex';
+            settledRight.front.style.zIndex = '20';
+          }
+        }
+        bookShadowCanvas.style.visibility = 'hidden';
+        updateBookUI(pos);
+        return;
+      }
+
+      const activeNode = leafNodes[k];
+      if (k + 1 < MAX_BOOK_PAGES) {
+        const underRight = leafNodes[k + 1];
+        if (underRight && underRight.front) {
+          underRight.front.style.display = 'flex';
+          underRight.front.style.zIndex = '12';
+        }
+      }
+
+      const u = 1 - f;
+      const p0x = w, p0y = h;
+      const p1x = w * 0.28, p1y = h * 0.08;
+      const p2x = -w, p2y = h;
+
+      const px = u * u * p0x + 2 * u * f * p1x + f * f * p2x;
+      const py = u * u * p0y + 2 * u * f * p1y + f * f * p2y;
+
+      const mx = 0.5 * (w + px);
+      const my = 0.5 * (h + py);
+      const dx = w - px;
+      const dy = h - py;
+      const len = Math.hypot(dx, dy) || 1;
+      const nx = dx / len;
+      const ny = dy / len;
+
+      const signedDist = (pt) => (pt.x - mx) * nx + (pt.y - my) * ny;
+
+      function clipHalfPlane(poly, keepPeeledSide) {
+        const out = [];
+        for (let i = 0; i < poly.length; i++) {
+          const A = poly[i];
+          const B = poly[(i + 1) % poly.length];
+          const vA = keepPeeledSide ? signedDist(A) : -signedDist(A);
+          const vB = keepPeeledSide ? signedDist(B) : -signedDist(B);
+          const inA = vA >= 0;
+          const inB = vB >= 0;
+          if (inA) out.push(A);
+          if (inA !== inB) {
+            const r = vA / (vA - vB);
+            out.push({
+              x: A.x + r * (B.x - A.x),
+              y: A.y + r * (B.y - A.y)
+            });
+          }
+        }
+        return out;
+      }
+
+      const pageRect = [
+        { x: 0, y: 0 },
+        { x: w, y: 0 },
+        { x: w, y: h },
+        { x: 0, y: h }
+      ];
+
+      const unpeeledFrontPoly = clipHalfPlane(pageRect, false);
+      const peeledOrigPoly = clipHalfPlane(pageRect, true);
+
+      if (activeNode.front && unpeeledFrontPoly.length >= 3) {
+        const frontPolyStr =
+          'polygon(' + unpeeledFrontPoly.map((p) => `${p.x.toFixed(1)}px ${p.y.toFixed(1)}px`).join(', ') + ')';
+        activeNode.front.style.display = 'flex';
+        activeNode.front.style.zIndex = '20';
+        activeNode.front.style.clipPath = frontPolyStr;
+        activeNode.front.style.webkitClipPath = frontPolyStr;
+      }
+
+      if (peeledOrigPoly.length < 3) {
+        bookShadowCanvas.style.visibility = 'hidden';
+        updateBookUI(pos);
+        return;
+      }
+
+      const d0 = mx * nx + my * ny;
+      const matA = -1 + 2 * nx * nx;
+      const matB = 2 * nx * ny;
+      const matC = -2 * nx * ny;
+      const matD = 1 - 2 * ny * ny;
+      const sv0 = w * nx - d0;
+      const matTx = w - 2 * sv0 * nx;
+      const matTy = -2 * sv0 * ny;
+
+      if (activeNode.back) {
+        const backClipStr =
+          'polygon(' + peeledOrigPoly.map((p) => `${(w - p.x).toFixed(1)}px ${p.y.toFixed(1)}px`).join(', ') + ')';
+        activeNode.back.style.display = 'flex';
+        activeNode.back.style.zIndex = '35';
+        activeNode.back.style.transformOrigin = '0 0';
+        activeNode.back.style.clipPath = backClipStr;
+        activeNode.back.style.webkitClipPath = backClipStr;
+        activeNode.back.style.transform = `matrix(${matA.toFixed(5)}, ${matB.toFixed(5)}, ${matC.toFixed(5)}, ${matD.toFixed(5)}, ${matTx.toFixed(2)}, ${matTy.toFixed(2)})`;
+      }
+
+      bookShadowCanvas.style.visibility = 'visible';
+      const ox = bleed + w;
+      const oy = bleed;
+
+      const toCanvas = (pt) => ({ x: ox + pt.x, y: oy + pt.y });
+      let maxFlapDepth = 1;
+      const flapPoly = peeledOrigPoly.map((v) => {
+        const sv = signedDist(v);
+        if (sv > maxFlapDepth) maxFlapDepth = sv;
+        return toCanvas({
+          x: v.x - 2 * sv * nx,
+          y: v.y - 2 * sv * ny
+        });
+      });
+
+      const revealedCanvasPoly = peeledOrigPoly.map(toCanvas);
+      const unpeeledCanvasPoly = unpeeledFrontPoly.map(toCanvas);
+      const cmx = ox + mx;
+      const cmy = oy + my;
+
+      bookShadowCtx.save();
+      if (traceBookPoly(bookShadowCtx, revealedCanvasPoly)) {
+        bookShadowCtx.clip();
+        const revReach = Math.min(95, maxFlapDepth * 0.6 + 18);
+        const revGrad = bookShadowCtx.createLinearGradient(cmx, cmy, cmx + nx * revReach, cmy + ny * revReach);
+        revGrad.addColorStop(0, 'rgba(15, 23, 42, 0.34)');
+        revGrad.addColorStop(0.42, 'rgba(15, 23, 42, 0.12)');
+        revGrad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+        bookShadowCtx.fillStyle = revGrad;
+        bookShadowCtx.fillRect(0, 0, cw, ch);
+      }
+      bookShadowCtx.restore();
+
+      if (unpeeledCanvasPoly.length >= 3) {
+        bookShadowCtx.save();
+        traceBookPoly(bookShadowCtx, unpeeledCanvasPoly);
+        bookShadowCtx.clip();
+        const bendReach = Math.min(34, maxFlapDepth * 0.22 + 8);
+        const bendGrad = bookShadowCtx.createLinearGradient(cmx, cmy, cmx - nx * bendReach, cmy - ny * bendReach);
+        bendGrad.addColorStop(0, 'rgba(15, 23, 42, 0.18)');
+        bendGrad.addColorStop(1, 'rgba(15, 23, 42, 0)');
+        bookShadowCtx.fillStyle = bendGrad;
+        bookShadowCtx.fillRect(0, 0, cw, ch);
+        bookShadowCtx.restore();
+      }
+
+      bookShadowCtx.save();
+      const shadowPadPoly =
+        k === 0 && pos < 0.35
+          ? [{ x: ox - w * 0.02, y: oy - 10 }, { x: ox + w + 10, y: oy - 10 }, { x: ox + w + 10, y: oy + h + 10 }, { x: ox - w * 0.02, y: oy + h + 10 }]
+          : [{ x: ox - w - 12, y: oy - 12 }, { x: ox + w + 12, y: oy - 12 }, { x: ox + w + 12, y: oy + h + 12 }, { x: ox - w - 12, y: oy + h + 12 }];
+      traceBookPoly(bookShadowCtx, shadowPadPoly);
+      bookShadowCtx.clip();
+      bookShadowCtx.beginPath();
+      bookShadowCtx.rect(0, 0, cw, ch);
+      if (flapPoly.length >= 3) {
+        bookShadowCtx.moveTo(flapPoly[0].x, flapPoly[0].y);
+        for (let i = 1; i < flapPoly.length; i++) bookShadowCtx.lineTo(flapPoly[i].x, flapPoly[i].y);
+        bookShadowCtx.closePath();
+      }
+      bookShadowCtx.clip('evenodd');
+      bookShadowCtx.shadowColor = 'rgba(15, 23, 42, 0.34)';
+      bookShadowCtx.shadowBlur = Math.min(34, maxFlapDepth * 0.2 + 8) * dpr;
+      bookShadowCtx.shadowOffsetX = (-nx * 10 - 3) * dpr;
+      bookShadowCtx.shadowOffsetY = (Math.abs(ny) * 8 + 7) * dpr;
+      traceBookPoly(bookShadowCtx, flapPoly);
+      bookShadowCtx.fillStyle = 'rgba(15, 23, 42, 0.65)';
+      bookShadowCtx.fill();
+      bookShadowCtx.restore();
+
+      bookShadowCtx.save();
+      if (traceBookPoly(bookShadowCtx, flapPoly)) {
+        bookShadowCtx.clip();
+        const rollGrad = bookShadowCtx.createLinearGradient(cmx, cmy, cmx - nx * maxFlapDepth, cmy - ny * maxFlapDepth);
+        rollGrad.addColorStop(0.00, 'rgba(15, 23, 42, 0.26)');
+        rollGrad.addColorStop(0.06, 'rgba(255, 255, 255, 0.44)');
+        rollGrad.addColorStop(0.18, 'rgba(255, 255, 255, 0.08)');
+        rollGrad.addColorStop(0.55, 'rgba(15, 23, 42, 0.03)');
+        rollGrad.addColorStop(0.84, 'rgba(15, 23, 42, 0.09)');
+        rollGrad.addColorStop(1.00, 'rgba(255, 255, 255, 0.24)');
+        bookShadowCtx.fillStyle = rollGrad;
+        bookShadowCtx.fillRect(0, 0, cw, ch);
+
+        traceBookPoly(bookShadowCtx, flapPoly);
+        bookShadowCtx.strokeStyle = 'rgba(255, 255, 255, 0.85)';
+        bookShadowCtx.lineWidth = 1.3;
+        bookShadowCtx.stroke();
+      }
+      bookShadowCtx.restore();
+
+      updateBookUI(pos);
+    }
+
+    function cancelButtonSync() {
+      if (buttonTween) {
+        buttonTween.kill();
+        buttonTween = null;
+      }
+      isButtonAnimating = false;
+    }
+
+    function goToBookPage(targetIndex) {
+      const clamped = Math.max(0, Math.min(MAX_BOOK_PAGES, targetIndex));
+      bookTargetIndex = clamped;
+      const dist = Math.abs(clamped - bookState.pos);
+      if (dist < 0.001) return;
+
+      cancelButtonSync();
+      isButtonAnimating = true;
+
+      if (bookMasterTrigger) {
+        const targetProg = BOOK_STOP_PROGRESSES[clamped];
+        const targetY = bookMasterTrigger.start + (bookMasterTrigger.end - bookMasterTrigger.start) * targetProg;
+        window.scrollTo({ top: targetY, behavior: 'instant' });
+      }
+
+      if (typeof gsap !== 'undefined') {
+        buttonTween = gsap.to(bookState, {
+          pos: clamped,
+          duration: Math.min(1.15, 0.62 + (dist - 1) * 0.18),
+          ease: 'power2.inOut',
+          onUpdate: () => renderBookCurl(bookState.pos),
+          onComplete: () => {
+            bookState.pos = clamped;
+            renderBookCurl(clamped);
+            buttonTween = null;
+            setTimeout(() => { isButtonAnimating = false; }, 90);
+          }
+        });
+      } else {
+        bookState.pos = clamped;
+        renderBookCurl(clamped);
+        isButtonAnimating = false;
       }
     }
 
+    window.addEventListener('wheel', cancelButtonSync, { passive: true });
+    window.addEventListener('touchmove', cancelButtonSync, { passive: true });
+
     nextBtn.addEventListener('click', () => {
-      if (turnedCount < leaves.length) {
-        syncBookState(turnedCount + 1);
-      } else {
-        syncBookState(0);
-      }
+      const base = isButtonAnimating ? bookTargetIndex : activePageIndex;
+      goToBookPage(base < MAX_BOOK_PAGES ? base + 1 : 0);
     });
-
     prevBtn.addEventListener('click', () => {
-      if (turnedCount > 0) {
-        syncBookState(turnedCount - 1);
-      }
+      const base = isButtonAnimating ? bookTargetIndex : activePageIndex;
+      if (base > 0) goToBookPage(base - 1);
     });
-
     dots.forEach((dot) => {
-      dot.addEventListener('click', () => {
-        syncBookState(parseInt(dot.getAttribute('data-go'), 10));
-      });
+      dot.addEventListener('click', () => goToBookPage(parseInt(dot.getAttribute('data-go'), 10)));
     });
+    window.addEventListener('resize', () => renderBookCurl(bookState.pos));
+    renderBookCurl(0);
 
-    // Initialize book completely closed on load
-    syncBookState(0);
-
-    // GSAP ScrollTrigger Animations + Real Bottom-Right Book Page Curl Engine
+    // ================= GSAP SCROLLTRIGGER (SAME ANIMATIONS ON DESKTOP & MOBILE) =================
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
       gsap.registerPlugin(ScrollTrigger);
+      ScrollTrigger.config({ ignoreMobileResize: true });
 
+      const isMobile = window.matchMedia('(max-width: 768px)').matches;
       const stageEl = document.getElementById('heroDubaiStagePin');
       const heroSheet = document.getElementById('heroRisePin');
       const curlCanvas = document.getElementById('pageCurlOverlay');
@@ -1637,7 +2788,6 @@
         return true;
       }
 
-      // Exact geometric book-page fold from bottom-right corner (W, H) across to the left spine
       function renderHeroPageCurl(t) {
         const { w: W, h: H, dpr } = syncCurlCanvasSize();
         curlCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -1650,7 +2800,6 @@
           curlCanvas.style.visibility = 'hidden';
           return;
         }
-
         if (t >= 0.9995) {
           heroSheet.style.visibility = 'hidden';
           curlCanvas.style.visibility = 'hidden';
@@ -1660,7 +2809,6 @@
         heroSheet.style.visibility = 'visible';
         curlCanvas.style.visibility = 'visible';
 
-        // Quadratic Bezier path of pulled bottom-right corner C0=(W,H) sweeping up & left over spine
         const u = 1 - t;
         const p0x = W, p0y = H;
         const p1x = W * 0.28, p1y = H * 0.08;
@@ -1669,7 +2817,6 @@
         const px = u * u * p0x + 2 * u * t * p1x + t * t * p2x;
         const py = u * u * p0y + 2 * u * t * p1y + t * t * p2y;
 
-        // Perpendicular bisector crease line between P=(px,py) and C0=(W,H)
         const mx = 0.5 * (W + px);
         const my = 0.5 * (H + py);
         const dx = W - px;
@@ -1680,7 +2827,6 @@
 
         const signedDist = (pt) => (pt.x - mx) * nx + (pt.y - my) * ny;
 
-        // Sutherland-Hodgman half-plane clipper
         function clipHalfPlane(poly, keepPeeledSide) {
           const out = [];
           for (let i = 0; i < poly.length; i++) {
@@ -1702,13 +2848,7 @@
           return out;
         }
 
-        const pageRect = [
-          { x: 0, y: 0 },
-          { x: W, y: 0 },
-          { x: W, y: H },
-          { x: 0, y: H }
-        ];
-
+        const pageRect = [{ x: 0, y: 0 }, { x: W, y: 0 }, { x: W, y: H }, { x: 0, y: H }];
         const unpeeledHeroPoly = clipHalfPlane(pageRect, false);
         const peeledOrigPoly = clipHalfPlane(pageRect, true);
 
@@ -1722,27 +2862,18 @@
 
         if (peeledOrigPoly.length < 3) return;
 
-        // Reflect peeled sheet across fold line to obtain exact turned paper-back polygon
         let maxFlapDepth = 1;
         const flapPoly = peeledOrigPoly.map((v) => {
           const sv = signedDist(v);
           if (sv > maxFlapDepth) maxFlapDepth = sv;
-          return {
-            x: v.x - 2 * sv * nx,
-            y: v.y - 2 * sv * ny
-          };
+          return { x: v.x - 2 * sv * nx, y: v.y - 2 * sv * ny };
         });
 
-        // 1. Cast shadow falling onto the newly revealed Next Section (Dubai) along the crease
         curlCtx.save();
         if (tracePoly(curlCtx, peeledOrigPoly)) {
           curlCtx.clip();
           const revealShadowReach = Math.min(145, maxFlapDepth * 0.75 + 26);
-          const revGrad = curlCtx.createLinearGradient(
-            mx, my,
-            mx + nx * revealShadowReach,
-            my + ny * revealShadowReach
-          );
+          const revGrad = curlCtx.createLinearGradient(mx, my, mx + nx * revealShadowReach, my + ny * revealShadowReach);
           revGrad.addColorStop(0, 'rgba(3, 9, 24, 0.62)');
           revGrad.addColorStop(0.36, 'rgba(3, 9, 24, 0.25)');
           revGrad.addColorStop(1, 'rgba(3, 9, 24, 0)');
@@ -1751,25 +2882,18 @@
         }
         curlCtx.restore();
 
-        // 2. Floating 3D drop-shadow cast by the curled flap onto the flat Hero page + crease shadow
         if (unpeeledHeroPoly.length >= 3) {
           curlCtx.save();
           tracePoly(curlCtx, unpeeledHeroPoly);
           curlCtx.clip();
 
-          // Crease ambient bend shadow right before paper lifts
           const bendReach = Math.min(48, maxFlapDepth * 0.25 + 12);
-          const bendGrad = curlCtx.createLinearGradient(
-            mx, my,
-            mx - nx * bendReach,
-            my - ny * bendReach
-          );
+          const bendGrad = curlCtx.createLinearGradient(mx, my, mx - nx * bendReach, my - ny * bendReach);
           bendGrad.addColorStop(0, 'rgba(4, 12, 28, 0.34)');
           bendGrad.addColorStop(1, 'rgba(4, 12, 28, 0)');
           curlCtx.fillStyle = bendGrad;
           curlCtx.fillRect(0, 0, W, H);
 
-          // Cast drop shadow under lifted paper flap
           curlCtx.save();
           curlCtx.shadowColor = 'rgba(2, 8, 22, 0.55)';
           curlCtx.shadowBlur = Math.min(44, maxFlapDepth * 0.22 + 12) * dpr;
@@ -1783,16 +2907,11 @@
           curlCtx.restore();
         }
 
-        // 3. 3D Curled Book Page Back with Cylindrical Roll Specular Highlight & Subtle Reverse Folio Print
         curlCtx.save();
         if (tracePoly(curlCtx, flapPoly)) {
           curlCtx.clip();
 
-          const paperGrad = curlCtx.createLinearGradient(
-            mx, my,
-            mx - nx * maxFlapDepth,
-            my - ny * maxFlapDepth
-          );
+          const paperGrad = curlCtx.createLinearGradient(mx, my, mx - nx * maxFlapDepth, my - ny * maxFlapDepth);
           paperGrad.addColorStop(0.000, '#cbbda5');
           paperGrad.addColorStop(0.032, '#ffffff');
           paperGrad.addColorStop(0.105, '#fffdf8');
@@ -1803,36 +2922,28 @@
           curlCtx.fillStyle = paperGrad;
           curlCtx.fillRect(0, 0, W, H);
 
-          // Apply exact reflection matrix across fold line L so reverse print & folio border rotate physically with the page
           const d0 = mx * nx + my * ny;
           curlCtx.save();
-          curlCtx.transform(
-            1 - 2 * nx * nx,
-            -2 * nx * ny,
-            -2 * nx * ny,
-            1 - 2 * ny * ny,
-            2 * d0 * nx,
-            2 * d0 * ny
-          );
+          curlCtx.transform(1 - 2 * nx * nx, -2 * nx * ny, -2 * nx * ny, 1 - 2 * ny * ny, 2 * d0 * nx, 2 * d0 * ny);
 
           if (heroBuildingImg && heroBuildingImg.complete && heroBuildingImg.naturalWidth > 0) {
             curlCtx.globalAlpha = 0.055;
-            curlCtx.drawImage(heroBuildingImg, 0, 72, W, Math.max(1, H - 72));
+            curlCtx.drawImage(heroBuildingImg, 0, 0, W, H);
           }
 
-          // Subtle luxury architectural folio corner rules on the back of the page
           curlCtx.globalAlpha = 0.28;
           curlCtx.strokeStyle = '#b9935a';
           curlCtx.lineWidth = 1.4;
-          curlCtx.strokeRect(26, 26, Math.max(0, W - 52), Math.max(0, H - 52));
+          curlCtx.strokeRect(20, 20, Math.max(0, W - 40), Math.max(0, H - 40));
 
-          curlCtx.globalAlpha = 0.42;
-          curlCtx.fillStyle = '#7c6544';
-          curlCtx.font = '700 11px "Plus Jakarta Sans", sans-serif';
-          curlCtx.fillText('JBS REAL ESTATE BANGLADESH • FOLIO  01', Math.max(40, W - 290), Math.max(40, H - 42));
+          if (W >= 480) {
+            curlCtx.globalAlpha = 0.42;
+            curlCtx.fillStyle = '#7c6544';
+            curlCtx.font = '700 11px "Plus Jakarta Sans", sans-serif';
+            curlCtx.fillText('JBS REAL ESTATE BANGLADESH • FOLIO  01', Math.max(30, W - 290), Math.max(36, H - 36));
+          }
           curlCtx.restore();
 
-          // Crisp highlight stroke along the lifted paper edge
           tracePoly(curlCtx, flapPoly);
           curlCtx.strokeStyle = 'rgba(255, 252, 245, 0.85)';
           curlCtx.lineWidth = 1.25;
@@ -1841,188 +2952,206 @@
         curlCtx.restore();
       }
 
-      gsap.set('#buildingsSlideZoom', {
-        x: 0,
-        y: 0,
-        xPercent: 0,
-        yPercent: 115,
-        scale: 1
-      });
+      gsap.set('#buildingsSlideZoom', { x: 0, y: 0, xPercent: 0, yPercent: 115, scale: 1 });
       renderHeroPageCurl(0);
 
-      // Unified Timeline:
-      // Phase 1 (0.00 -> 0.22): Full city + buildings + cars + road rises completely into view
-      // Hold    (0.22 -> 0.34): Entire city & bottom roads remain 100% visible and flat (no curl yet)
-      // Phase 2 (0.34 -> 0.66): Bottom-right corner curls & turns over like a real book page to reveal Dubai section
-      // Phase 3 (0.70 -> 1.00): Dubai shrinks to dot -> dot expands into 3D Projects Book
+      const scrollBookProxy = { pos: 0 };
       const masterTl = gsap.timeline({
         onUpdate: function () {
-          if (this.progress() < 0.34) curlState.t = 0;
+          const p = this.progress();
+          if (p < 0.16) curlState.t = 0;
           renderHeroPageCurl(curlState.t);
+          if (!isButtonAnimating) {
+            bookState.pos = p < 0.48 ? 0 : scrollBookProxy.pos;
+            renderBookCurl(bookState.pos);
+          }
         },
         scrollTrigger: {
           trigger: '#heroRise',
           start: 'top top',
-          end: '+=5000',
-          scrub: 0.85,
+          end: () => window.innerWidth <= 768 ? '+=6800' : '+=9600',
+          scrub: 0.55,
           pin: '#heroDubaiStagePin',
-          onRefresh: () => renderHeroPageCurl(curlState.t)
+          invalidateOnRefresh: true,
+          onRefresh: () => {
+            renderHeroPageCurl(curlState.t);
+            renderBookCurl(bookState.pos);
+          }
         }
       });
+      bookMasterTrigger = masterTl.scrollTrigger;
 
       masterTl
-        // Phase 1: Two JBS company cards slide apart left & right while full city + building + road rises from below
-        .to('#jbsHeroCardLeft', {
-          xPercent: -135,
-          rotate: -3,
-          opacity: 0,
-          duration: 0.17,
-          ease: 'power2.inOut'
-        }, 0.005)
-        .to('#jbsHeroCardRight', {
-          xPercent: 135,
-          rotate: 3,
-          opacity: 0,
-          duration: 0.17,
-          ease: 'power2.inOut'
-        }, 0.005)
-        .to('#buildingsSlideZoom', {
-          yPercent: 0,
-          scale: 1,
-          duration: 0.22,
-          ease: 'power2.out'
-        }, 0.02)
-        .to('#heroTopCopy', {
-          y: -16,
-          scale: 0.88,
-          duration: 0.22,
-          ease: 'power2.out'
-        }, 0.02)
-        // Phase 2 (starts AFTER full city + road hold at 0.34): Full book-page turn from bottom-right corner
-        .fromTo(curlState,
-          { t: 0 },
-          {
-            t: 1,
-            duration: 0.32,
-            ease: 'power1.inOut',
-            immediateRender: false,
-            onUpdate: () => renderHeroPageCurl(curlState.t)
-          },
-          0.34
-        )
-        // Phase 3: Dubai shrinks to dot -> dot expands & reveals 3D Projects Book
-        .to(['#inCardTL', '#inCardBL'], {
-          opacity: 1,
-          x: 0,
-          stagger: 0.02,
-          duration: 0.08,
-          ease: 'power3.out'
-        }, 0.70)
-        .to(['#inCardTR', '#inCardBR'], {
-          opacity: 1,
-          x: 0,
-          stagger: 0.02,
-          duration: 0.08,
-          ease: 'power3.out'
-        }, 0.71)
-        .to('#dubaiStageBox', {
-          scale: 0.02,
-          borderRadius: '999px',
-          opacity: 0,
-          duration: 0.13,
-          ease: 'power3.inOut'
-        }, 0.73)
-        .to(['#inCardTL', '#inCardTR', '#inCardBL', '#inCardBR'], {
-          opacity: 0,
-          scale: 0.5,
-          duration: 0.07
-        }, 0.82)
-        .to('#dotPortalReveal', {
-          opacity: 1,
-          clipPath: 'circle(140% at 50% 50%)',
-          duration: 0.16,
-          ease: 'power2.inOut'
-        }, 0.84);
+        .to('#jbsHeroCardLeft', { xPercent: -135, rotate: -3, opacity: 0, duration: 0.085, ease: 'power2.inOut' }, 0.005)
+        .to('#jbsHeroCardRight', { xPercent: 135, rotate: 3, opacity: 0, duration: 0.085, ease: 'power2.inOut' }, 0.005)
+        .to('#buildingsSlideZoom', { yPercent: 0, scale: 1, duration: 0.10, ease: 'power2.out' }, 0.01)
+        .to('#heroTopCopy', { y: -16, scale: 0.88, duration: 0.10, ease: 'power2.out' }, 0.01)
+        .fromTo(curlState, { t: 0 }, { t: 1, duration: 0.14, ease: 'power1.inOut', immediateRender: false }, 0.16)
+        .to(['#inCardTL', '#inCardBL'], { opacity: 1, x: 0, stagger: 0.01, duration: 0.04, ease: 'power3.out' }, 0.33)
+        .to(['#inCardTR', '#inCardBR'], { opacity: 1, x: 0, stagger: 0.01, duration: 0.04, ease: 'power3.out' }, 0.335)
+        .to('#dubaiStageBox', { scale: 0.02, borderRadius: '999px', opacity: 0, duration: 0.06, ease: 'power3.inOut' }, 0.345)
+        .to(['#inCardTL', '#inCardTR', '#inCardBL', '#inCardBR'], { opacity: 0, scale: 0.5, duration: 0.03 }, 0.385)
+        .to('#dotPortalReveal', { opacity: 1, clipPath: 'circle(140% at 50% 50%)', duration: 0.065, ease: 'power2.inOut' }, 0.39)
+        .fromTo(scrollBookProxy, { pos: 0 }, { pos: 1, duration: 0.068, ease: 'power1.inOut', immediateRender: false }, 0.480)
+        .fromTo(scrollBookProxy, { pos: 1 }, { pos: 2, duration: 0.068, ease: 'power1.inOut', immediateRender: false }, 0.573)
+        .fromTo(scrollBookProxy, { pos: 2 }, { pos: 3, duration: 0.068, ease: 'power1.inOut', immediateRender: false }, 0.666)
+        .fromTo(scrollBookProxy, { pos: 3 }, { pos: 4, duration: 0.068, ease: 'power1.inOut', immediateRender: false }, 0.759)
+        .fromTo(scrollBookProxy, { pos: 4 }, { pos: 5, duration: 0.068, ease: 'power1.inOut', immediateRender: false }, 0.852)
+        .to({}, { duration: 0.08 }, 0.92);
 
       window.addEventListener('resize', () => renderHeroPageCurl(curlState.t));
 
-      // About Section Splits Left & Right -> Next Section (Gallery) Rises From Below & Expands Full Screen
-      gsap.set('#gallery', {
-        x: 0,
-        y: 0,
-        yPercent: 105,
-        scale: 0.76,
-        borderRadius: '32px'
+      // About Split -> Gallery Rising Fullscreen -> Raindrop Fall
+      gsap.set('#gallery', { x: 0, y: 0, yPercent: 105, scale: 0.76, borderRadius: '32px' });
+
+      const galleryImages = Array.from(document.querySelectorAll('#galleryGrid img'));
+      const rainOrder = [6, 4, 7, 5, 2, 0, 3, 1];
+      const rainOffsets = [
+        { x: -10, rot: -3.2 },
+        { x: 8, rot: 2.8 },
+        { x: -7, rot: -2.2 },
+        { x: 11, rot: 3.5 },
+        { x: 9, rot: 3.0 },
+        { x: -9, rot: -3.4 },
+        { x: 6, rot: 2.4 },
+        { x: -11, rot: -2.8 }
+      ];
+
+      galleryImages.forEach((img, idx) => {
+        const cfg = rainOffsets[idx % rainOffsets.length];
+        gsap.set(img, {
+          y: () => -Math.round(Math.min(window.innerHeight * 0.65, 620)),
+          x: cfg.x,
+          rotation: cfg.rot,
+          scale: 0.95,
+          opacity: 0,
+          force3D: true
+        });
       });
 
       const aboutGalleryTl = gsap.timeline({
         scrollTrigger: {
           trigger: '#about',
           start: 'top top',
-          end: '+=2100',
-          scrub: 0.85,
-          pin: '#aboutGalleryPin'
+          end: () => window.innerWidth <= 768 ? '+=2800' : '+=3800',
+          scrub: 0.65,
+          pin: '#aboutGalleryPin',
+          invalidateOnRefresh: true,
+          anticipatePin: 1
         }
       });
 
       aboutGalleryTl
-        // Two parts of About slide apart in opposite directions
-        .to('#aboutPartLeft', {
-          xPercent: -135,
-          opacity: 0,
-          duration: 0.42,
-          ease: 'power2.inOut'
-        }, 0.08)
-        .to('#aboutPartRight', {
-          xPercent: 135,
-          opacity: 0,
-          duration: 0.42,
-          ease: 'power2.inOut'
-        }, 0.08)
-        // Gallery section rises up from below through the center
-        .to('#gallery', {
-          yPercent: 6,
-          scale: 0.84,
-          borderRadius: '28px',
-          duration: 0.42,
-          ease: 'power2.out'
-        }, 0.14)
-        // Then expands smoothly to 100% Full Screen
-        .to('#gallery', {
-          yPercent: 0,
-          scale: 1,
-          borderRadius: '0px',
-          boxShadow: '0 0 0 rgba(0, 0, 0, 0)',
-          duration: 0.36,
-          ease: 'power2.inOut'
-        }, 0.56);
+        .to('#aboutPartLeft', { xPercent: -135, opacity: 0, duration: 0.18, ease: 'power2.inOut', force3D: true }, 0.03)
+        .to('#aboutPartRight', { xPercent: 135, opacity: 0, duration: 0.18, ease: 'power2.inOut', force3D: true }, 0.03)
+        .to('#gallery', { yPercent: 6, scale: 0.84, borderRadius: '28px', duration: 0.18, ease: 'power2.out', force3D: true }, 0.06)
+        .to('#gallery', { yPercent: 0, scale: 1, borderRadius: '0px', boxShadow: '0 0 0 rgba(0, 0, 0, 0)', duration: 0.14, ease: 'power2.inOut', force3D: true }, 0.24);
 
-      // Keep topbar anchor jumps accurate inside pinned scroll timelines
+      rainOrder.forEach((imgIdx, step) => {
+        const img = galleryImages[imgIdx];
+        if (!img) return;
+        const rowGap = step >= 4 ? 0.035 : 0;
+        const startAt = 0.36 + step * 0.052 + rowGap;
+        const fallDur = 0.12;
+        const hitAt = startAt + fallDur;
+
+        aboutGalleryTl
+          .to(img, { opacity: 1, duration: 0.045, ease: 'power1.out' }, startAt)
+          .to(img, { y: 0, x: 0, rotation: 0, scaleX: 1, scaleY: 1, duration: fallDur, ease: 'power2.in', force3D: true }, startAt)
+          .to(img, { y: 7, scaleX: 1.04, scaleY: 0.93, duration: 0.025, ease: 'power1.out', force3D: true }, hitAt)
+          .to(img, { y: 0, scaleX: 1, scaleY: 1, duration: 0.05, ease: 'power2.out', force3D: true }, hitAt + 0.025);
+      });
+
+      const galleryGridEl = document.getElementById('galleryGrid');
+      const galleryViewportEl = document.getElementById('galleryViewport');
+      if (galleryGridEl && galleryViewportEl) {
+        gsap.set(galleryGridEl, { y: 0, force3D: true });
+        aboutGalleryTl.to(galleryGridEl, {
+          y: () => {
+            if (window.innerWidth > 920) return 0;
+            return -Math.max(0, galleryGridEl.scrollHeight - galleryViewportEl.clientHeight);
+          },
+          duration: 0.16,
+          ease: 'power1.inOut',
+          force3D: true
+        }, 0.82);
+      }
+
+      aboutGalleryTl.to({}, { duration: 0.04 }, 0.98);
+
+      // Accurate Slide-Down Menu Navigation inside Pinned ScrollTimelines
       const navProgressTargets = {
         '#heroRise': 0,
-        '#dubaiDot': 0.67,
-        '#bookProjects': 0.995
+        '#dubaiDot': 0.315,
+        '#bookProjects': 0.46
       };
-      document.querySelectorAll('.nav-links a').forEach((link) => {
+      document.querySelectorAll('[data-nav-link]').forEach((link) => {
         const href = link.getAttribute('href');
-        if (Object.prototype.hasOwnProperty.call(navProgressTargets, href)) {
-          link.addEventListener('click', (e) => {
+        link.addEventListener('click', (e) => {
+          setNavMenuOpen(false);
+          if (Object.prototype.hasOwnProperty.call(navProgressTargets, href)) {
             const st = masterTl.scrollTrigger;
             if (!st) return;
             e.preventDefault();
             const targetY = st.start + (st.end - st.start) * navProgressTargets[href];
             window.scrollTo({ top: targetY, behavior: 'smooth' });
-          });
-        } else if (href === '#about' || href === '#gallery') {
-          link.addEventListener('click', (e) => {
+          } else if (href === '#about' || href === '#gallery') {
             const st = aboutGalleryTl.scrollTrigger;
             if (!st) return;
             e.preventDefault();
             const targetY = href === '#about' ? st.start : st.end;
             window.scrollTo({ top: targetY, behavior: 'smooth' });
-          });
-        }
+          }
+        });
       });
+
+      // Keep responsive refresh smooth on mobile rotation
+      if (isMobile) {
+        window.addEventListener('orientationchange', () => {
+          setTimeout(() => ScrollTrigger.refresh(), 250);
+        });
+      }
+    }
+
+    // Contact Form Submission Handler
+    const contactFormEl = document.getElementById('contactForm');
+    const contactStatusEl = document.getElementById('contactFormStatus');
+    if (contactFormEl && contactStatusEl) {
+      contactFormEl.addEventListener('submit', (e) => {
+        e.preventDefault();
+        contactStatusEl.style.display = 'block';
+        contactFormEl.reset();
+        setTimeout(() => { contactStatusEl.style.display = 'none'; }, 5000);
+      });
+    }
+
+    // Interactive Full-Width Map via Leaflet.js (100% immune to mobile iframe 50% clipping bug)
+    const officeMapEl = document.getElementById('officeMap');
+    if (officeMapEl && typeof L !== 'undefined') {
+      const officeCoords = [23.7925, 90.4078]; // Gulshan-2, Dhaka
+      const officeMap = L.map(officeMapEl, {
+        center: officeCoords,
+        zoom: 15,
+        scrollWheelZoom: false
+      });
+
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(officeMap);
+
+      const marker = L.marker(officeCoords).addTo(officeMap);
+      marker.bindPopup('<strong>JBS Real Estate Bangladesh</strong><br>House 12, Road 55, Gulshan-2<br>Dhaka 1212');
+
+      const refreshMap = () => {
+        setTimeout(() => officeMap.invalidateSize(), 120);
+      };
+      window.addEventListener('load', refreshMap);
+      window.addEventListener('resize', refreshMap);
+      window.addEventListener('orientationchange', refreshMap);
+      if (typeof ResizeObserver !== 'undefined') {
+        new ResizeObserver(refreshMap).observe(officeMapEl);
+      }
     }
   </script>
 </body>
