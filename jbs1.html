@@ -229,6 +229,71 @@
       transform: translateY(-6.4px) rotate(-45deg);
     }
 
+    /* ================= DESKTOP (>= 921px): CENTERED TRANSPARENT PILL NAVBAR ================= */
+    @media (min-width: 921px) {
+      .menu-toggle-fab,
+      .nav-backdrop {
+        display: none !important;
+      }
+      .slide-top-nav {
+        top: 16px;
+        left: 50%;
+        right: auto;
+        width: min(94%, 1160px);
+        padding: 10px 22px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.36);
+        box-shadow: 0 12px 32px rgba(4, 19, 43, 0.14);
+        transform: translateX(-50%) !important;
+        transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+      .slide-top-nav .slide-nav-inner {
+        flex-wrap: nowrap;
+        gap: 16px;
+      }
+      .slide-top-nav .brand {
+        color: var(--navy);
+        font-size: 1rem;
+      }
+      .slide-top-nav .nav-links {
+        gap: 4px;
+        flex-wrap: nowrap;
+      }
+      .slide-top-nav .nav-links a {
+        color: var(--navy);
+        font-size: 0.82rem;
+        padding: 7px 12px;
+      }
+      .slide-top-nav .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.42);
+        color: var(--navy);
+      }
+      .slide-top-nav .nav-cta {
+        padding: 9px 18px;
+        font-size: 0.8rem;
+      }
+      .slide-top-nav.on-dark {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: rgba(255, 255, 255, 0.26);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      }
+      .slide-top-nav.on-dark .brand,
+      .slide-top-nav.on-dark .nav-links a {
+        color: #ffffff;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.28);
+      }
+      .slide-top-nav.on-dark .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+      }
+      .hero-rise-pin {
+        padding-top: clamp(86px, 11vh, 112px);
+      }
+    }
+
     /* ================= 1 & 2. UNIFIED PINNED STAGE: HERO RISE -> PAGE CURL -> DUBAI -> 3D BOOK ================= */
     .hero-rise-outer {
       position: relative;
@@ -2324,6 +2389,7 @@
     const navBookTourBtn = document.getElementById('navBookTourBtn');
 
     function setNavMenuOpen(open) {
+      if (window.innerWidth > 920) return;
       menuToggleFab.classList.toggle('is-open', open);
       slideTopNav.classList.toggle('is-open', open);
       navBackdrop.classList.toggle('is-open', open);
@@ -2349,12 +2415,25 @@
       document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
     });
 
-    // ================= SCROLL PROGRESS BAR =================
+    // ================= SCROLL PROGRESS BAR & DESKTOP GLASS NAV TONE =================
     const scrollBar = document.getElementById('scrollBar');
+    const heroRiseOuterEl = document.getElementById('heroRise');
+    function updateDesktopNavContrast() {
+      if (window.innerWidth <= 920) {
+        slideTopNav.classList.remove('on-dark');
+        return;
+      }
+      const rect = heroRiseOuterEl ? heroRiseOuterEl.getBoundingClientRect() : null;
+      const inDarkHero = rect ? (rect.bottom > 80 && (bookMasterTrigger ? bookMasterTrigger.progress < 0.41 : true)) : false;
+      slideTopNav.classList.toggle('on-dark', inDarkHero);
+    }
     window.addEventListener('scroll', () => {
       const maxH = document.documentElement.scrollHeight - window.innerHeight;
       scrollBar.style.width = (maxH > 0 ? (window.scrollY / maxH) * 100 : 0) + '%';
+      updateDesktopNavContrast();
     }, { passive: true });
+    window.addEventListener('resize', updateDesktopNavContrast);
+    if (window.innerWidth > 920) slideTopNav.setAttribute('aria-hidden', 'false');
 
     // ================= UNIFIED CORNER-CURL 3D BOOK ENGINE =================
     const realBookEl = document.getElementById('realBook');
@@ -2980,6 +3059,7 @@
         }
       });
       bookMasterTrigger = masterTl.scrollTrigger;
+      updateDesktopNavContrast();
 
       masterTl
         .to('#jbsHeroCardLeft', { xPercent: -135, rotate: -3, opacity: 0, duration: 0.085, ease: 'power2.inOut' }, 0.005)
