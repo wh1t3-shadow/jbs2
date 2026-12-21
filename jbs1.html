@@ -7,7 +7,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alex+Brush&family=Cormorant+Garamond:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
 
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
@@ -590,7 +590,7 @@
     .shrink-incoming-card.c-bottom-l { left: 5%; bottom: 16%; transform: translateX(-150%); }
     .shrink-incoming-card.c-bottom-r { right: 5%; bottom: 16%; transform: translateX(150%); }
 
-    /* Dot Portal revealing Light-Themed Book Section */
+    /* Dot Portal revealing Light-Themed Book Section (clears floating pill navbar cleanly) */
     .dot-portal-reveal {
       position: absolute;
       inset: 0;
@@ -598,24 +598,136 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      padding: calc(20px + var(--safe-top)) 3% calc(28px + var(--safe-bottom));
+      padding: calc(92px + var(--safe-top)) 3% calc(18px + var(--safe-bottom));
       clip-path: circle(0% at 50% 50%);
       background: radial-gradient(circle at 50% 35%, #ffffff 0%, #f6f3ec 56%, #ebe4d6 100%);
       opacity: 0;
     }
 
-    /* ================= 3. LIGHT-THEMED 3D HARDCOVER JBS PROJECTS BOOK ================= */
+    /* ================= 3. LIGHT-THEMED 3D HARDCOVER JBS PROJECTS BOOK + FILTERS ================= */
     .book-showcase-section {
-      --book-h: clamp(270px, calc(100dvh - 140px), 470px);
-      --book-page-w: clamp(228px, min(42vw, calc((100dvh - 140px) * 0.86)), 410px);
+      --book-h: clamp(220px, calc(100dvh - 246px), 420px);
+      --book-page-w: clamp(208px, min(40vw, calc((100dvh - 246px) * 0.88)), 386px);
       width: 100%;
       height: 100%;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
+      gap: clamp(8px, 1.4vh, 14px);
       color: var(--navy);
       overflow: hidden;
+    }
+
+    /* Category & Location Filter Toolbar above the Book */
+    .book-filter-bar {
+      position: relative;
+      z-index: 85;
+      width: min(860px, 96vw);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(15, 23, 42, 0.1);
+      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+    }
+    .filter-pill-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+    .filter-pill {
+      border: none;
+      background: transparent;
+      color: #475569;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.22s ease;
+      white-space: nowrap;
+    }
+    .filter-pill:hover {
+      background: rgba(4, 19, 43, 0.07);
+      color: var(--navy);
+    }
+    .filter-pill.active {
+      background: var(--navy);
+      color: #ffffff;
+      box-shadow: 0 4px 12px rgba(4, 19, 43, 0.18);
+    }
+    .filter-divider {
+      width: 1px;
+      height: 20px;
+      background: rgba(15, 23, 42, 0.14);
+    }
+    .filter-location-select {
+      appearance: none;
+      -webkit-appearance: none;
+      border: 1px solid rgba(15, 23, 42, 0.14);
+      background: #f8fafc url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%2304132b' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 10px center;
+      color: var(--navy);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.74rem;
+      font-weight: 700;
+      padding: 6px 28px 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+    .filter-location-select:focus {
+      border-color: var(--navy);
+      background-color: #ffffff;
+    }
+    .filter-count-badge {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #9a7840;
+      background: #f3efe7;
+      border: 1px solid #e2dacb;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .book-empty-state {
+      position: absolute;
+      inset: 0;
+      z-index: 65;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 10px;
+      padding: 24px;
+      border-radius: 16px;
+      background: rgba(255, 253, 249, 0.96);
+      border: 1px solid #e2dacb;
+      box-shadow: 0 20px 50px rgba(4, 19, 43, 0.1);
+    }
+    .book-empty-state.visible { display: flex; }
+    .book-empty-state h4 {
+      font-family: 'Syne', sans-serif;
+      color: var(--navy);
+      font-size: 1.15rem;
+    }
+    .book-empty-state p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      max-width: 300px;
     }
 
     .eyebrow {
@@ -1216,6 +1328,595 @@
       transform-origin: center bottom;
     }
 
+    /* ================= 4B. WHY JBS SECTION (ADVANCED ARCHITECTURAL PINNED SHUTTER REVEAL) ================= */
+    .why-jbs-section {
+      position: relative;
+      width: 100%;
+      min-height: 100vh;
+      min-height: 100dvh;
+      overflow: hidden;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(245, 185, 113, 0.14) 0%, transparent 42%),
+        radial-gradient(circle at 88% 82%, rgba(209, 124, 152, 0.1) 0%, transparent 45%),
+        linear-gradient(rgba(4, 19, 43, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(4, 19, 43, 0.03) 1px, transparent 1px),
+        linear-gradient(180deg, #fcfaf6 0%, #f4f1ea 100%);
+      background-size: auto, auto, 48px 48px, 48px 48px, auto;
+      padding: calc(88px + var(--safe-top)) 5% calc(36px + var(--safe-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .why-shutter-blade {
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 50.5%;
+      background: linear-gradient(145deg, #04132b 0%, #0b2144 65%, #06142c 100%);
+      z-index: 25;
+      pointer-events: none;
+      will-change: transform;
+      display: flex;
+      align-items: center;
+    }
+    .why-shutter-left {
+      left: 0;
+      justify-content: flex-end;
+      padding-right: 14px;
+      border-right: 1px solid rgba(245, 185, 113, 0.45);
+    }
+    .why-shutter-right {
+      right: 0;
+      justify-content: flex-start;
+      padding-left: 14px;
+      border-left: 1px solid rgba(245, 185, 113, 0.45);
+    }
+    .why-shutter-word {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: clamp(1.8rem, 5vw, 4.4rem);
+      letter-spacing: 0.16em;
+      color: rgba(245, 185, 113, 0.2);
+      user-select: none;
+    }
+
+    .why-jbs-inner {
+      position: relative;
+      z-index: 5;
+      width: min(1240px, 100%);
+      margin: 0 auto;
+    }
+    .why-jbs-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: clamp(18px, 3vh, 30px);
+    }
+    .why-jbs-head > div:first-child { max-width: 580px; }
+    .why-stats-strip {
+      display: flex;
+      gap: clamp(16px, 2.5vw, 30px);
+      flex-wrap: wrap;
+      padding: 12px 20px;
+      border-radius: 18px;
+      background: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(4, 19, 43, 0.08);
+      box-shadow: 0 12px 30px rgba(4, 19, 43, 0.05);
+    }
+    .why-stat strong {
+      display: block;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.3rem, 2.4vw, 1.9rem);
+      color: var(--navy);
+      line-height: 1;
+    }
+    .why-stat span {
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: #8f6d37;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+    .why-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(12px, 1.6vw, 20px);
+    }
+    .why-card {
+      position: relative;
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(15, 23, 42, 0.09);
+      border-radius: 22px;
+      padding: clamp(18px, 2.2vh, 26px) clamp(18px, 2vw, 26px);
+      box-shadow: 0 14px 36px rgba(4, 19, 43, 0.055), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+      overflow: hidden;
+      will-change: transform, opacity;
+      --mx: 50%;
+      --my: 50%;
+    }
+    /* Interactive cursor spotlight glow */
+    .why-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(240px circle at var(--mx) var(--my), rgba(245, 185, 113, 0.22), transparent 65%);
+      opacity: 0;
+      transition: opacity 0.35s ease;
+      pointer-events: none;
+    }
+    .why-card::after {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 3px;
+      background: linear-gradient(90deg, var(--navy), #f08a24, var(--gold));
+      transform: scaleX(0);
+      transform-origin: left center;
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .why-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(240, 138, 36, 0.38);
+      box-shadow: 0 26px 54px rgba(4, 19, 43, 0.11);
+    }
+    .why-card:hover::before { opacity: 1; }
+    .why-card:hover::after { transform: scaleX(1); }
+
+    /* Signature Featured Dark Card for Card 01 (visual hierarchy!) */
+    .why-card.is-featured {
+      background: linear-gradient(150deg, #071936 0%, #0d264f 65%, #163360 100%);
+      border-color: rgba(245, 185, 113, 0.36);
+      color: #ffffff;
+      box-shadow: 0 22px 52px rgba(4, 19, 43, 0.24);
+    }
+    .why-card.is-featured h3 { color: #ffffff; }
+    .why-card.is-featured p { color: rgba(226, 232, 240, 0.84); }
+    .why-card.is-featured .why-icon-wrap {
+      background: rgba(245, 185, 113, 0.16);
+      border: 1px solid rgba(245, 185, 113, 0.42);
+      color: var(--gold);
+    }
+    .why-card.is-featured .why-num { color: rgba(245, 185, 113, 0.24); }
+    .why-card.is-featured .why-tag-pill {
+      background: rgba(245, 185, 113, 0.16);
+      color: var(--gold);
+      border-color: rgba(245, 185, 113, 0.34);
+    }
+
+    .why-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 12px;
+      position: relative;
+      z-index: 2;
+    }
+    .why-icon-wrap {
+      width: 44px;
+      height: 44px;
+      border-radius: 13px;
+      background: linear-gradient(135deg, #f3efe7 0%, #e7dfd0 100%);
+      border: 1px solid rgba(4, 19, 43, 0.08);
+      color: var(--navy);
+      display: grid;
+      place-items: center;
+    }
+    .why-num {
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(1.6rem, 2.5vw, 2.2rem);
+      font-weight: 800;
+      line-height: 1;
+      color: rgba(4, 19, 43, 0.09);
+      user-select: none;
+    }
+    .why-tag-pill {
+      display: inline-block;
+      margin-bottom: 6px;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 0.64rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: #f3efe7;
+      color: #8f6d37;
+      border: 1px solid #e3dac8;
+      position: relative;
+      z-index: 2;
+    }
+    .why-card h3 {
+      position: relative;
+      z-index: 2;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 1.06rem;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 6px;
+    }
+    .why-card p {
+      position: relative;
+      z-index: 2;
+      font-size: 0.84rem;
+      line-height: 1.56;
+      color: var(--text-muted);
+    }
+
+    /* ================= 4C. LIGHT INTERIOR VIDEO SHOWCASE -> SISTER CONCERN SHEET WIPE ================= */
+    .interior-sister-outer {
+      position: relative;
+      width: 100%;
+    }
+    .interior-sister-pin {
+      position: relative;
+      width: 100%;
+      height: 100vh;
+      height: 100dvh;
+      overflow: hidden;
+      background: #f5f2eb;
+    }
+
+    .interior-stage-layer {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      background: #f4f1ea;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding: calc(96px + var(--safe-top)) 5% calc(28px + var(--safe-bottom));
+      z-index: 5;
+      overflow: hidden;
+      transform-origin: center center;
+      will-change: transform, border-radius;
+    }
+    .interior-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      opacity: 1;
+      filter: none;
+    }
+    /* No veil over the video — keep background video 100% crisp & clear */
+    .interior-video-veil {
+      display: none;
+    }
+
+    /* Transparent Frosted Light Glass Card floating cleanly below navbar over the crystal-clear video */
+    .interior-glass-card {
+      position: relative;
+      z-index: 6;
+      width: min(460px, 90vw);
+      padding: clamp(18px, 2.2vw, 26px);
+      border-radius: 24px;
+      background: rgba(255, 255, 255, 0.32);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 20px 50px rgba(15, 23, 42, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.8);
+      color: var(--navy);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .interior-glass-card .sec-title {
+      color: var(--navy);
+      font-size: clamp(1.4rem, 2.6vw, 2.05rem);
+      margin-bottom: 0;
+      line-height: 1.12;
+    }
+    .interior-glass-card .sec-desc {
+      color: #0f172a;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    .interior-features {
+      display: grid;
+      gap: 7px;
+      margin-top: 2px;
+    }
+    .interior-feat {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 12px;
+      border-radius: 12px;
+      background: rgba(255, 255, 255, 0.38);
+      border: 1px solid rgba(255, 255, 255, 0.58);
+    }
+    .interior-feat strong { display: block; font-size: 0.85rem; color: var(--navy); }
+    .interior-feat span { font-size: 0.76rem; color: #334155; }
+    .interior-feat-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #f08a24;
+      box-shadow: 0 0 10px rgba(240, 138, 36, 0.55);
+      flex-shrink: 0;
+    }
+    .interior-actions-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 4px;
+    }
+    .interior-cta {
+      background: var(--navy);
+      color: #ffffff;
+      border: none;
+      padding: 11px 22px;
+      border-radius: 999px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+      text-decoration: none;
+      box-shadow: 0 10px 24px rgba(4, 19, 43, 0.18);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .interior-cta:hover { transform: translateY(-2px); background: var(--navy-mid); }
+
+    .interior-reel-switcher {
+      position: absolute;
+      right: 5%;
+      bottom: calc(28px + var(--safe-bottom));
+      z-index: 8;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.55);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.78);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
+    }
+    .reel-btn {
+      border: none;
+      background: transparent;
+      color: #334155;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.22s ease;
+    }
+    .reel-btn:hover { background: rgba(255, 255, 255, 0.65); color: var(--navy); }
+    .reel-btn.active { background: var(--navy); color: #ffffff; }
+
+    /* ================= 4D. OUR SISTER CONCERN — CREATIVE AUTO (FULL-BLEED LUXURY CAR VIDEO + 3-SIDE GLASS CARDS) ================= */
+    .sister-concern-sheet {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 20;
+      background: #000000;
+      color: #ffffff;
+      display: block;
+      clip-path: inset(0% 0% 0% 100%);
+      box-shadow: -28px 0 80px rgba(0, 0, 0, 0.55);
+      overflow: hidden;
+      will-change: clip-path;
+    }
+    .sister-bg-video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      opacity: 1;
+      filter: contrast(1.16) brightness(0.86) saturate(0.72);
+    }
+    /* Deep black studio perimeter vignette matching the dramatic silhouette reveal mood */
+    .sister-video-vignette {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 68% 58% at 50% 54%, rgba(0, 0, 0, 0) 32%, rgba(0, 0, 0, 0.72) 100%),
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.68) 0%, rgba(0, 0, 0, 0.1) 34%, rgba(0, 0, 0, 0) 64%, rgba(0, 0, 0, 0.66) 100%);
+    }
+
+    /* Transparent Editorial Header floating cleanly below fixed navbar */
+    .sister-stage-layout {
+      position: relative;
+      z-index: 5;
+      width: 100%;
+      height: 100%;
+      padding: calc(96px + var(--safe-top)) clamp(18px, 4vw, 48px) calc(28px + var(--safe-bottom));
+      display: grid;
+      grid-template-rows: auto 1fr auto;
+      grid-template-columns: minmax(220px, 275px) 1fr minmax(220px, 275px);
+      grid-template-areas:
+        "header header header"
+        "left   center right"
+        "bottom bottom bottom";
+      gap: clamp(12px, 2vh, 22px) clamp(14px, 2.4vw, 32px);
+      align-items: center;
+    }
+    .sister-hero-header {
+      grid-area: header;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: clamp(5px, 1vh, 9px);
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .sister-overline {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Syne', sans-serif;
+      font-size: clamp(0.68rem, 1.05vw, 0.78rem);
+      font-weight: 700;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: #f5b971;
+      text-shadow: 0 2px 12px rgba(0, 0, 0, 0.55);
+    }
+    .sister-overline::before,
+    .sister-overline::after {
+      content: '';
+      width: 22px;
+      height: 1px;
+      background: rgba(245, 185, 113, 0.72);
+    }
+    .creative-brand-row {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: clamp(10px, 1.6vw, 18px);
+      flex-wrap: wrap;
+    }
+    .creative-logo-pill {
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+      display: inline-flex;
+      align-items: center;
+    }
+    .creative-logo-img {
+      height: clamp(26px, 3.8vh, 36px);
+      width: auto;
+      object-fit: contain;
+      display: block;
+    }
+    .creative-display-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.9rem, min(4.2vw, 5.4vh), 3.25rem);
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      color: #ffffff;
+      line-height: 1;
+      text-shadow: 0 4px 28px rgba(0, 0, 0, 0.55);
+    }
+    .sister-copy {
+      max-width: 650px;
+      font-size: clamp(0.8rem, 1.55vh, 0.94rem);
+      line-height: 1.58;
+      color: rgba(248, 250, 252, 0.92);
+      font-weight: 400;
+      letter-spacing: 0.015em;
+      text-shadow: 0 2px 14px rgba(0, 0, 0, 0.65);
+    }
+
+    /* 3 Translucent Glass Cards Positioned on Left, Right, and Bottom around the Live Car Video */
+    .ca-side-card {
+      position: relative;
+      padding: clamp(16px, 2vh, 22px) clamp(16px, 1.6vw, 22px);
+      border-radius: 20px;
+      background: rgba(6, 12, 24, 0.34);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      box-shadow: 0 18px 44px rgba(0, 0, 0, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      text-align: left;
+      overflow: hidden;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease, background 0.3s ease;
+      will-change: transform, opacity;
+    }
+    .ca-side-card::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, #f08a24, #f5b971, transparent);
+      opacity: 0.85;
+    }
+    .ca-side-card:hover {
+      transform: translateY(-4px);
+      background: rgba(8, 16, 32, 0.5);
+      border-color: rgba(245, 185, 113, 0.55);
+    }
+    .ca-card-left { grid-area: left; justify-self: start; width: 100%; }
+    .ca-card-right { grid-area: right; justify-self: end; width: 100%; }
+    .ca-card-bottom {
+      grid-area: bottom;
+      justify-self: center;
+      width: min(440px, 100%);
+      text-align: center;
+      padding: clamp(13px, 1.6vh, 18px) clamp(20px, 2.4vw, 28px);
+    }
+    .ca-card-num {
+      display: inline-block;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.16em;
+      color: #f5b971;
+      margin-bottom: 6px;
+    }
+    .ca-side-card h3 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.18rem, 1.8vw, 1.42rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ffffff;
+      line-height: 1.15;
+      margin-bottom: 5px;
+    }
+    .ca-side-card p {
+      font-size: clamp(0.75rem, 1.25vh, 0.82rem);
+      line-height: 1.5;
+      color: rgba(241, 245, 249, 0.86);
+    }
+
+    /* Compact Luxury Car Video Reel Switcher (bottom-right) */
+    .ca-reel-switcher {
+      position: absolute;
+      right: clamp(18px, 4vw, 48px);
+      bottom: calc(26px + var(--safe-bottom));
+      z-index: 9;
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: rgba(6, 12, 24, 0.44);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+    }
+    .ca-reel-btn {
+      border: none;
+      background: transparent;
+      color: rgba(241, 245, 249, 0.84);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.22s ease;
+    }
+    .ca-reel-btn:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
+    .ca-reel-btn.active { background: #f08a24; color: #090d14; }
+
     /* ================= 5. BLOG & NEWS ================= */
     .blog-grid {
       display: grid;
@@ -1245,119 +1946,173 @@
     .blog-card-body span { font-size: 0.72rem; font-weight: 700; color: var(--rose); letter-spacing: 0.08em; }
     .blog-card-body h3 { font-size: 1.02rem; color: var(--navy); margin-top: 6px; line-height: 1.38; }
 
-    /* ================= 6. CONTACT US ================= */
-    .contact-section { background: var(--bg-light); }
-    .contact-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.15fr;
-      gap: clamp(18px, 2.8vw, 28px);
-      margin-top: clamp(22px, 3vw, 36px);
-      align-items: stretch;
+    /* ================= 6. LUXURY FULL-BLEED BACKGROUND CONTACT US (FIXED PARALLAX BACKDROP) ================= */
+    .contact-section {
+      position: relative;
+      overflow: hidden;
+      clip-path: inset(0);
+      padding: clamp(82px, 10vw, 120px) 6% clamp(68px, 8vw, 96px);
+      background-color: #050d1c;
+      color: #ffffff;
     }
-    .contact-card {
-      border-radius: 24px;
-      padding: clamp(22px, 3vw, 38px);
+    .contact-section::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        linear-gradient(108deg, rgba(5, 13, 28, 0.84) 0%, rgba(8, 20, 38, 0.72) 52%, rgba(5, 13, 28, 0.88) 100%),
+        url('https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1800&q=85') center/cover no-repeat;
+      will-change: transform;
+    }
+    .contact-inner-wrap {
+      position: relative;
+      z-index: 4;
+      width: min(1240px, 100%);
+      margin: 0 auto;
+    }
+    .contact-luxury-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.15fr;
+      gap: clamp(24px, 3.5vw, 44px);
+      align-items: start;
+    }
+    .contact-brand-col {
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      gap: 18px;
     }
-    .contact-info-card {
-      background: linear-gradient(155deg, #04132b 0%, #0c2348 100%);
-      color: #ffffff;
-      box-shadow: 0 22px 52px rgba(4, 19, 43, 0.16);
-      gap: 22px;
+    .contact-brand-logo {
+      height: 56px;
+      width: auto;
+      align-self: flex-start;
+      object-fit: contain;
     }
-    .contact-info-card h3 {
+    .contact-brand-desc {
+      font-size: 0.92rem;
+      line-height: 1.72;
+      color: rgba(241, 245, 249, 0.86);
+      max-width: 340px;
+    }
+    .contact-col-title {
       font-family: 'Syne', sans-serif;
-      font-size: clamp(1.25rem, 2vw, 1.45rem);
-      margin-bottom: 8px;
+      font-size: 1rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
       color: #ffffff;
+      margin-bottom: 18px;
     }
-    .contact-info-card > div > p {
-      color: rgba(255, 255, 255, 0.78);
-      font-size: 0.9rem;
-      line-height: 1.6;
-    }
-    .contact-detail-list { display: flex; flex-direction: column; gap: 14px; }
+    .contact-detail-list { display: flex; flex-direction: column; gap: 16px; }
     .contact-detail-item { display: flex; align-items: flex-start; gap: 12px; }
     .contact-icon-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.1);
-      border: 1px solid rgba(255, 255, 255, 0.16);
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(240, 138, 36, 0.14);
+      border: 1px solid rgba(240, 138, 36, 0.35);
       display: grid;
       place-items: center;
       flex-shrink: 0;
-      color: var(--gold);
+      color: #f08a24;
     }
     .contact-detail-label {
       display: block;
-      font-size: 0.68rem;
+      font-size: 0.72rem;
       font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold);
+      letter-spacing: 0.08em;
+      color: #f08a24;
       margin-bottom: 2px;
     }
     .contact-detail-value {
       font-size: 0.9rem;
       color: rgba(255, 255, 255, 0.92);
-      line-height: 1.45;
+      line-height: 1.5;
       text-decoration: none;
       word-break: break-word;
     }
-    .contact-detail-value:hover { color: #ffffff; }
+    .contact-detail-value:hover { color: #f08a24; }
     .contact-map-wrap {
       display: block;
       width: 100%;
-      margin: 0;
-      padding: 0;
+      margin-top: 28px;
+      padding: 12px;
+      border-radius: 20px;
+      background: rgba(8, 18, 34, 0.58);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.35);
     }
-    #officeMap {
+    #officeMapFrame {
       display: block;
       width: 100%;
-      height: 220px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      border-radius: 16px;
-      background: #e5e7eb;
+      height: clamp(520px, 70vh, 660px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 14px;
+      background: #1e1f20;
       overflow: hidden;
-      z-index: 1;
     }
-    .leaflet-popup-content-wrapper {
-      border-radius: 12px;
+    .map-controls-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+    .map-loc-buttons {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      flex-wrap: wrap;
+    }
+    .map-loc-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
+      color: rgba(241, 245, 249, 0.9);
       font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.03em;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.22s ease;
     }
-    .leaflet-popup-content {
-      margin: 10px 12px;
-      font-size: 0.78rem;
-      line-height: 1.4;
-      color: #0f172a;
+    .map-loc-btn:hover {
+      background: rgba(240, 138, 36, 0.22);
+      border-color: rgba(240, 138, 36, 0.65);
+      color: #ffffff;
+      transform: translateY(-1px);
     }
-    .leaflet-control-attribution {
-      font-size: 9px !important;
-      opacity: 0.85;
+    .map-loc-btn.active {
+      background: #f08a24;
+      border-color: #f08a24;
+      color: #0b1220;
+      box-shadow: 0 6px 18px rgba(240, 138, 36, 0.34);
     }
     .contact-map-link {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      margin-top: 8px;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       font-weight: 600;
-      color: var(--gold);
+      color: #f08a24;
       text-decoration: none;
+      white-space: nowrap;
     }
-    .contact-map-link:hover {
-      text-decoration: underline;
-    }
-    .contact-socials { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .contact-map-link:hover { text-decoration: underline; }
+
+    .contact-socials { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 6px; }
     .contact-social-link {
-      width: 42px;
-      height: 42px;
+      width: 40px;
+      height: 40px;
       border-radius: 999px;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.55);
+      background: transparent;
       color: #ffffff;
       display: grid;
       place-items: center;
@@ -1366,80 +2121,82 @@
     }
     .contact-social-link:hover {
       transform: translateY(-2px);
-      background: var(--rose);
-      border-color: var(--rose);
+      background: #f08a24;
+      border-color: #f08a24;
     }
 
+    /* Translucent Enquire Glass Card with crisp Amber-Gold Input Borders */
     .contact-form-card {
-      background: #ffffff;
-      border: 1px solid #e2e8f0;
-      box-shadow: 0 18px 46px rgba(4, 19, 43, 0.06);
+      background: rgba(10, 18, 32, 0.52);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      border-radius: 18px;
+      padding: clamp(22px, 2.6vw, 30px);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
     }
-    .contact-form-card h3 {
-      font-family: 'Syne', sans-serif;
-      font-size: clamp(1.25rem, 2vw, 1.45rem);
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-    .contact-form-card .form-sub {
-      color: var(--text-muted);
-      font-size: 0.9rem;
-      margin-bottom: 20px;
-      line-height: 1.5;
-    }
-    .contact-form { display: flex; flex-direction: column; gap: 14px; flex: 1; }
-    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .contact-form { display: flex; flex-direction: column; gap: 14px; }
+    .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
     .form-field { display: flex; flex-direction: column; gap: 6px; }
-    .form-field label { font-size: 0.78rem; font-weight: 700; color: #334155; }
+    .form-field label { font-size: 0.78rem; font-weight: 600; color: rgba(255, 255, 255, 0.9); }
     .form-field input,
     .form-field select,
     .form-field textarea {
       width: 100%;
-      padding: 13px 14px;
+      padding: 12px 14px;
       min-height: 46px;
-      border-radius: 12px;
-      border: 1px solid #cbd5e1;
-      background: #f8fafc;
+      border-radius: 4px;
+      border: 1px solid #f08a24;
+      background: rgba(6, 12, 24, 0.38);
       font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 16px; /* Prevents iOS Safari zoom on focus */
-      color: var(--text-dark);
+      font-size: 15px;
+      color: #ffffff;
       outline: none;
-      transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+      transition: background 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .form-field input::placeholder,
+    .form-field textarea::placeholder {
+      color: rgba(226, 232, 240, 0.62);
+    }
+    .form-field select option {
+      background: #0f172a;
+      color: #ffffff;
     }
     .form-field input:focus,
     .form-field select:focus,
     .form-field textarea:focus {
-      background: #ffffff;
-      border-color: var(--navy);
-      box-shadow: 0 0 0 3px rgba(4, 19, 43, 0.08);
+      background: rgba(6, 12, 24, 0.68);
+      border-color: #f5b971;
+      box-shadow: 0 0 0 3px rgba(240, 138, 36, 0.2);
     }
-    .form-field textarea { min-height: 118px; resize: vertical; }
+    .form-field textarea { min-height: 112px; resize: vertical; }
     .contact-submit-btn {
-      margin-top: 6px;
-      align-self: flex-start;
-      background: var(--navy);
-      color: #ffffff;
+      margin-top: 4px;
+      width: 100%;
+      background: #ffffff;
+      color: #0b1628;
       border: none;
       padding: 14px 28px;
       min-height: 48px;
-      border-radius: 999px;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      font-size: 0.92rem;
-      font-weight: 700;
+      border-radius: 4px;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.88rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
       cursor: pointer;
-      box-shadow: 0 10px 24px rgba(4, 19, 43, 0.16);
-      transition: transform 0.2s ease, background 0.2s ease;
+      transition: transform 0.2s ease, background 0.2s ease, color 0.2s ease;
     }
-    .contact-submit-btn:hover { transform: translateY(-2px); background: var(--navy-mid); }
+    .contact-submit-btn:hover { transform: translateY(-2px); background: #f08a24; color: #ffffff; }
     .contact-form-status {
       display: none;
       margin-top: 10px;
       padding: 12px 14px;
-      border-radius: 12px;
-      background: #ecfdf5;
-      border: 1px solid #a7f3d0;
-      color: #065f46;
-      font-size: 0.86rem;
+      border-radius: 8px;
+      background: rgba(16, 185, 129, 0.18);
+      border: 1px solid rgba(52, 211, 153, 0.5);
+      color: #ecfdf5;
+      font-size: 0.84rem;
       font-weight: 600;
     }
 
@@ -1454,6 +2211,63 @@
 
     /* ================= TABLET RESPONSIVE (<= 920px) ================= */
     @media (max-width: 920px) {
+      .why-jbs-section {
+        min-height: auto;
+        padding: 64px 5%;
+      }
+      .why-cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .contact-luxury-grid {
+        grid-template-columns: 1fr;
+      }
+      .interior-stage-layer {
+        justify-content: center;
+        padding: calc(24px + var(--safe-top)) 16px calc(88px + var(--safe-bottom));
+      }
+      .interior-reel-switcher {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(20px + var(--safe-bottom));
+      }
+      .sister-concern-sheet {
+        overflow-y: auto;
+      }
+      .sister-stage-layout {
+        height: auto;
+        min-height: 100%;
+        padding: calc(36px + var(--safe-top)) 18px calc(92px + var(--safe-bottom));
+        grid-template-columns: 1fr;
+        grid-template-rows: auto auto auto auto;
+        grid-template-areas:
+          "header"
+          "left"
+          "right"
+          "bottom";
+        align-content: space-between;
+        gap: 12px;
+      }
+      .ca-card-bottom { width: 100%; text-align: left; }
+      .ca-reel-switcher {
+        right: auto;
+        left: 50%;
+        transform: translateX(-50%);
+        bottom: calc(20px + var(--safe-bottom));
+      }
+      .dot-portal-reveal {
+        padding: calc(16px + var(--safe-top)) 10px calc(78px + var(--safe-bottom));
+      }
+      .book-showcase-section {
+        --book-page-w: clamp(156px, 44vw, 260px);
+        --book-h: clamp(230px, 44dvh, 355px);
+      }
+      .book-filter-bar {
+        border-radius: 18px;
+        padding: 6px 10px;
+        gap: 6px;
+      }
+      .filter-divider { display: none; }
       .about-grid,
       .contact-grid {
         grid-template-columns: 1fr;
@@ -1506,10 +2320,6 @@
         aspect-ratio: 1 / 1;
         object-fit: cover;
         border-radius: 14px;
-      }
-      .book-showcase-section {
-        --book-page-w: clamp(160px, 44vw, 270px);
-        --book-h: clamp(260px, 50dvh, 380px);
       }
       .shrink-incoming-card {
         width: clamp(134px, 38vw, 185px);
@@ -1602,12 +2412,18 @@
 
       /* Mobile 3D Book: Crisp, readable, zero overlap */
       .dot-portal-reveal {
-        padding: calc(18px + var(--safe-top)) 8px calc(82px + var(--safe-bottom));
+        padding: calc(14px + var(--safe-top)) 8px calc(78px + var(--safe-bottom));
       }
       .book-showcase-section {
-        --book-page-w: clamp(156px, 46vw, 220px);
-        --book-h: clamp(290px, 54dvh, 410px);
+        --book-page-w: clamp(152px, 45vw, 215px);
+        --book-h: clamp(248px, 46dvh, 365px);
+        gap: 8px;
       }
+      .filter-pill { padding: 5px 10px; font-size: 0.68rem; }
+      .filter-location-select { font-size: 0.68rem; padding: 5px 24px 5px 10px; }
+      .why-cards-grid { grid-template-columns: 1fr; }
+      .sister-stage-layout { padding: calc(26px + var(--safe-top)) 14px calc(92px + var(--safe-bottom)); gap: 10px; }
+      .creative-display-title { letter-spacing: 0.14em; }
       .book-curl-shadow-canvas {
         left: -30px;
         top: -30px;
@@ -1709,13 +2525,14 @@
         width: 100%;
         text-align: center;
       }
+      #officeMapFrame {
+        height: clamp(420px, 60vh, 520px);
+      }
       footer {
         padding: 32px 18px calc(88px + var(--safe-bottom));
       }
     }
   </style>
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css" />
-  <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 </head>
 <body>
 
@@ -1732,11 +2549,11 @@
       </div>
       <ul class="nav-links">
         <li><a href="#heroRise" data-nav-link>Hero</a></li>
-        <li><a href="#dubaiDot" data-nav-link>Showcase</a></li>
-        <li><a href="#bookProjects" data-nav-link>Projects Book</a></li>
-        <li><a href="#about" data-nav-link>About JBS</a></li>
-        <li><a href="#gallery" data-nav-link>Gallery</a></li>
-        <li><a href="#blog" data-nav-link>Blog &amp; News</a></li>
+        <li><a href="#bookProjects" data-nav-link>Projects</a></li>
+        <li><a href="#about" data-nav-link>About</a></li>
+        <li><a href="#whyJbs" data-nav-link>Why JBS</a></li>
+        <li><a href="#interiorStudio" data-nav-link>Interior</a></li>
+        <li><a href="#sisterConcern" data-nav-link>Sister Concern</a></li>
         <li><a href="#contact" data-nav-link>Contact</a></li>
       </ul>
       <button class="nav-cta" id="navBookTourBtn" type="button">Book Tour</button>
@@ -1840,9 +2657,30 @@
           <p>Bashundhara R/A • Modern Tower</p>
         </div>
 
-        <!-- Expanding Dot Portal -> 3D Closed Hardcover Book -->
+        <!-- Expanding Dot Portal -> 3D Closed Hardcover Book with Live Category & Location Filters -->
         <div class="dot-portal-reveal" id="dotPortalReveal">
           <section class="book-showcase-section" id="bookProjects">
+            <!-- Category & Location Filter Toolbar -->
+            <div class="book-filter-bar" id="bookFilterBar" role="region" aria-label="Filter JBS Projects">
+              <div class="filter-pill-group" id="categoryFilterGroup" role="group" aria-label="Project Status">
+                <button type="button" class="filter-pill active" data-category="All">All</button>
+                <button type="button" class="filter-pill" data-category="Completed">Completed</button>
+                <button type="button" class="filter-pill" data-category="Ongoing">Ongoing</button>
+                <button type="button" class="filter-pill" data-category="Upcoming">Upcoming</button>
+              </div>
+              <span class="filter-divider" aria-hidden="true"></span>
+              <select class="filter-location-select" id="locationFilterSelect" aria-label="Filter by Location">
+                <option value="All">All Locations</option>
+                <option value="Bashundhara R/A">Bashundhara R/A</option>
+                <option value="Uttara">Uttara</option>
+                <option value="Aftab Nagar">Aftab Nagar</option>
+                <option value="Dhanmondi">Dhanmondi</option>
+                <option value="Mirpur">Mirpur</option>
+                <option value="Gulshan">Gulshan</option>
+              </select>
+              <span class="filter-count-badge" id="filterCountBadge">8 Projects</span>
+            </div>
+
             <div class="book-stage-3d">
               <div class="real-book is-closed" id="realBook">
                 <div class="book-left-board"></div>
@@ -1850,303 +2688,26 @@
                 <div class="book-right-base">
                   <div class="book-right-board"></div>
                   <div class="book-page-fore-edge"></div>
-
-                  <div class="book-static-endpage" onclick="goToBookPage(0)" style="cursor:pointer;">
-                    <div class="right-page-head">
-                      <span class="leaf-tag">Project 05 • Commercial</span>
-                      <h3 class="leaf-heading">JBS Tower</h3>
-                      <div class="leaf-location">Dhaka, Bangladesh</div>
-                    </div>
-                    <div class="spec-cards-backdrop">
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Category</span>
-                        <div class="spec-card-val">Commercial</div>
-                        <span class="spec-card-sub">Flagship Office</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Facade</span>
-                        <div class="spec-card-val">Glass Tower</div>
-                        <span class="spec-card-sub">Modern Architecture</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Elevators</span>
-                        <div class="spec-card-val">High-Speed</div>
-                        <span class="spec-card-sub">Smart Lobby</span>
-                      </div>
-                      <div class="spec-mini-card">
-                        <span class="spec-card-label">Parking</span>
-                        <div class="spec-card-val">Basement</div>
-                        <span class="spec-card-sub">Dedicated Spaces</span>
-                      </div>
-                    </div>
-                    <div class="leaf-footer">
-                      <span class="leaf-status-badge">Commercial</span>
-                      <span>05 / 05 ↺</span>
-                    </div>
-                  </div>
+                  <div class="book-static-endpage" id="bookStaticEndpage" onclick="goToBookPage(0)" style="cursor:pointer;"></div>
                 </div>
 
                 <div class="book-hinge-spine"></div>
 
-                <div class="book-leaves-stack" id="bookRightStack">
-                  <!-- LEAF 0 -->
-                  <div class="book-leaf cover-leaf" data-leaf="0">
-                    <div class="leaf-face cover-front-face" onclick="goToBookPage(1)">
-                      <div class="cover-gold-frame">
-                        <span class="cover-eyebrow">JBS Real Estate • BD</span>
-                        <div class="cover-crest">JBS</div>
-                        <div>
-                          <div class="cover-main-title">JBS All Projects</div>
-                          <div class="cover-divider"></div>
-                          <p class="cover-desc">Signature Residential &amp; Commercial Portfolio Across Dhaka</p>
-                        </div>
-                        <span class="cover-open-cta">Open Book →</span>
-                      </div>
-                    </div>
-                    <div class="leaf-face leaf-back" onclick="goToBookPage(0)">
-                      <div class="left-page-head">
-                        <span class="leaf-tag">Project 01 • JBS Oasis</span>
-                        <span class="leaf-location">Bashundhara R/A</span>
-                      </div>
-                      <div class="project-quad-grid">
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2024/03/JBS-OASIS_01-1.jpg" alt="JBS Oasis View 1" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2025/10/Oasis1_R2.jpg" alt="JBS Oasis View 2" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2025/10/Oasis2_R2.jpg" alt="JBS Oasis View 3" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2025/10/Oasis3_R2.jpg" alt="JBS Oasis View 4" loading="lazy"></div>
-                      </div>
-                      <div class="leaf-footer">
-                        <span>← Close</span>
-                        <span>04 Views</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- LEAF 1 -->
-                  <div class="book-leaf" data-leaf="1">
-                    <div class="leaf-face leaf-front" onclick="goToBookPage(2)">
-                      <div class="right-page-head">
-                        <span class="leaf-tag">Project 01 • Flagship</span>
-                        <h3 class="leaf-heading">JBS Oasis</h3>
-                        <div class="leaf-location">Bashundhara R/A, Dhaka</div>
-                      </div>
-                      <div class="spec-cards-backdrop">
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Floor Area</span>
-                          <div class="spec-card-val">2,075 Sq. Ft.</div>
-                          <span class="spec-card-sub">Bashundhara R/A</span>
-                        </div>
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Bedrooms</span>
-                          <div class="spec-card-val">04 Beds</div>
-                          <span class="spec-card-sub">Spacious Layout</span>
-                        </div>
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Bathrooms</span>
-                          <div class="spec-card-val">04 Baths</div>
-                          <span class="spec-card-sub">Modern Fittings</span>
-                        </div>
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Developer</span>
-                          <div class="spec-card-val">JBS Holdings</div>
-                          <span class="spec-card-sub">Residential</span>
-                        </div>
-                      </div>
-                      <div class="leaf-footer">
-                        <span class="leaf-status-badge">JBS Project</span>
-                        <span>01 / 05 →</span>
-                      </div>
-                    </div>
-                    <div class="leaf-face leaf-back" onclick="goToBookPage(1)">
-                      <div class="left-page-head">
-                        <span class="leaf-tag">Project 02 • La Speranza</span>
-                        <span class="leaf-location">Bashundhara R/A</span>
-                      </div>
-                      <div class="project-quad-grid">
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2024/06/La-Speranza_03.RGB_color.jpg" alt="JBS La Speranza View 1" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2024/06/La-Speranza_1.RGB_color.jpg" alt="JBS La Speranza View 2" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2024/06/La-Speranza_3.RGB_color.jpg" alt="JBS La Speranza View 3" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2024/06/La-Speranza_04.jpg" alt="JBS La Speranza View 4" loading="lazy"></div>
-                      </div>
-                      <div class="leaf-footer">
-                        <span>← Prev</span>
-                        <span>04 Views</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- LEAF 2 -->
-                  <div class="book-leaf" data-leaf="2">
-                    <div class="leaf-face leaf-front" onclick="goToBookPage(3)">
-                      <div class="right-page-head">
-                        <span class="leaf-tag">Project 02 • Luxury Living</span>
-                        <h3 class="leaf-heading">JBS La Speranza</h3>
-                        <div class="leaf-location">Bashundhara R/A, Dhaka</div>
-                      </div>
-                      <div class="spec-cards-backdrop">
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Floor Area</span>
-                          <div class="spec-card-val">2,495 Sq. Ft.</div>
-                          <span class="spec-card-sub">Bashundhara R/A</span>
-                        </div>
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Bedrooms</span>
-                          <div class="spec-card-val">04 Beds</div>
-                          <span class="spec-card-sub">Family Living</span>
-                        </div>
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Bathrooms</span>
-                          <div class="spec-card-val">05 Baths</div>
-                          <span class="spec-card-sub">Ensuite &amp; Powder</span>
-                        </div>
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Developer</span>
-                          <div class="spec-card-val">JBS Holdings</div>
-                          <span class="spec-card-sub">Signature Series</span>
-                        </div>
-                      </div>
-                      <div class="leaf-footer">
-                        <span class="leaf-status-badge">JBS Project</span>
-                        <span>02 / 05 →</span>
-                      </div>
-                    </div>
-                    <div class="leaf-face leaf-back" onclick="goToBookPage(2)">
-                      <div class="left-page-head">
-                        <span class="leaf-tag">Project 03 • Dokhina Haowa</span>
-                        <span class="leaf-location">Uttara, Dhaka</span>
-                      </div>
-                      <div class="project-quad-grid">
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2023/02/JBS-DOKHINA-HAOWA.jpg" alt="JBS Dokhina Haowa View 1" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2023/02/JBS-DOKHINA-HAOWA-1.jpg" alt="JBS Dokhina Haowa View 2" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2023/02/JBS-DOKHINA-HAOWA-7-1.jpg" alt="JBS Dokhina Haowa View 3" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2023/02/JBS-DOKHINA-HAOWA-9-1.jpg" alt="JBS Dokhina Haowa View 4" loading="lazy"></div>
-                      </div>
-                      <div class="leaf-footer">
-                        <span>← Prev</span>
-                        <span>04 Views</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- LEAF 3 -->
-                  <div class="book-leaf" data-leaf="3">
-                    <div class="leaf-face leaf-front" onclick="goToBookPage(4)">
-                      <div class="right-page-head">
-                        <span class="leaf-tag">Project 03 • Uttara</span>
-                        <h3 class="leaf-heading">JBS Dokhina Haowa</h3>
-                        <div class="leaf-location">Uttara, Dhaka</div>
-                      </div>
-                      <div class="spec-cards-backdrop">
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Floor Area</span>
-                          <div class="spec-card-val">2,250 Sq. Ft.</div>
-                          <span class="spec-card-sub">Uttara Residence</span>
-                        </div>
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Bedrooms</span>
-                          <div class="spec-card-val">04 Beds</div>
-                          <span class="spec-card-sub">South Breeze</span>
-                        </div>
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Bathrooms</span>
-                          <div class="spec-card-val">04 Baths</div>
-                          <span class="spec-card-sub">Modern Finishes</span>
-                        </div>
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Developer</span>
-                          <div class="spec-card-val">JBS Holdings</div>
-                          <span class="spec-card-sub">Residential</span>
-                        </div>
-                      </div>
-                      <div class="leaf-footer">
-                        <span class="leaf-status-badge">JBS Project</span>
-                        <span>03 / 05 →</span>
-                      </div>
-                    </div>
-                    <div class="leaf-face leaf-back" onclick="goToBookPage(3)">
-                      <div class="left-page-head">
-                        <span class="leaf-tag">Project 04 • London Heights</span>
-                        <span class="leaf-location">Aftab Nagar, Dhaka</span>
-                      </div>
-                      <div class="project-quad-grid">
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2024/12/JBS-LONDON-HEIGHTS-2.jpg" alt="JBS London Heights View 1" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2024/12/JBS-LONDON-HEIGHTS-3.jpg" alt="JBS London Heights View 2" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2024/12/JBS-LONDON-HEIGHT-8-1.jpg" alt="JBS London Heights View 3" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2024/12/JBS-LONDON-HEIGHT-9.jpg" alt="JBS London Heights View 4" loading="lazy"></div>
-                      </div>
-                      <div class="leaf-footer">
-                        <span>← Prev</span>
-                        <span>04 Views</span>
-                      </div>
-                    </div>
-                  </div>
-
-                  <!-- LEAF 4 -->
-                  <div class="book-leaf" data-leaf="4">
-                    <div class="leaf-face leaf-front" onclick="goToBookPage(5)">
-                      <div class="right-page-head">
-                        <span class="leaf-tag">Project 04 • Aftab Nagar</span>
-                        <h3 class="leaf-heading">JBS London Heights</h3>
-                        <div class="leaf-location">Aftab Nagar, Dhaka</div>
-                      </div>
-                      <div class="spec-cards-backdrop">
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Location</span>
-                          <div class="spec-card-val">Aftab Nagar</div>
-                          <span class="spec-card-sub">Prime Block</span>
-                        </div>
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Design</span>
-                          <div class="spec-card-val">Modern Luxury</div>
-                          <span class="spec-card-sub">Signature Facade</span>
-                        </div>
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Category</span>
-                          <div class="spec-card-val">Residential</div>
-                          <span class="spec-card-sub">Family Living</span>
-                        </div>
-                        <div class="spec-mini-card">
-                          <span class="spec-card-label">Developer</span>
-                          <div class="spec-card-val">JBS Holdings</div>
-                          <span class="spec-card-sub">Trusted Build</span>
-                        </div>
-                      </div>
-                      <div class="leaf-footer">
-                        <span class="leaf-status-badge">JBS Project</span>
-                        <span>04 / 05 →</span>
-                      </div>
-                    </div>
-                    <div class="leaf-face leaf-back" onclick="goToBookPage(4)">
-                      <div class="left-page-head">
-                        <span class="leaf-tag">Project 05 • JBS Tower</span>
-                        <span class="leaf-location">Commercial Hub</span>
-                      </div>
-                      <div class="project-quad-grid">
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2024/07/PP_Scene-14_1-copy-2-1.jpg" alt="JBS Tower View 1" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2024/07/Scene-30_1-copy-1.jpg" alt="JBS Tower View 2" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2024/07/Scene-22_2-copy-1.jpg" alt="JBS Tower View 3" loading="lazy"></div>
-                        <div class="quad-img-box"><img src="https://jbsholdingsbd.com/wp-content/uploads/2024/07/Scene-16_3-copy-1.jpg" alt="JBS Tower View 4" loading="lazy"></div>
-                      </div>
-                      <div class="leaf-footer">
-                        <span>← Prev</span>
-                        <span>04 Views</span>
-                      </div>
-                    </div>
-                  </div>
-                </div>
+                <div class="book-leaves-stack" id="bookRightStack"></div>
 
                 <canvas class="book-curl-shadow-canvas" id="bookCurlShadowCanvas"></canvas>
+
+                <!-- Graceful Empty State if a Category + Location combo has 0 projects -->
+                <div class="book-empty-state" id="bookEmptyState">
+                  <h4>No Matching Projects</h4>
+                  <p>No properties match the selected category and location right now. Try another filter.</p>
+                  <button type="button" class="book-btn" id="resetFiltersBtn">Reset Filters</button>
+                </div>
               </div>
 
               <div class="book-controls">
                 <button class="book-btn secondary" id="prevPageBtn" disabled>← Previous</button>
-                <div class="page-dots" id="pageDots">
-                  <button class="page-dot active" data-go="0" title="Closed Cover" aria-label="Closed Cover"></button>
-                  <button class="page-dot" data-go="1" title="Project 01" aria-label="Project 01"></button>
-                  <button class="page-dot" data-go="2" title="Project 02" aria-label="Project 02"></button>
-                  <button class="page-dot" data-go="3" title="Project 03" aria-label="Project 03"></button>
-                  <button class="page-dot" data-go="4" title="Project 04" aria-label="Project 04"></button>
-                  <button class="page-dot" data-go="5" title="Project 05" aria-label="Project 05"></button>
-                </div>
+                <div class="page-dots" id="pageDots"></div>
                 <button class="book-btn" id="nextPageBtn">Open Book →</button>
               </div>
             </div>
@@ -2192,6 +2753,218 @@
             <img src="https://jbsholdingsbd.com/wp-content/uploads/2025/10/Oasis7_R2.jpg" alt="JBS Oasis View 6" loading="lazy">
           </div>
           </div>
+        </div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- ================= 4B. WHY JBS SECTION (ADVANCED PINNED SHUTTER CURTAIN SPLIT REVEAL) ================= -->
+  <section class="why-jbs-section" id="whyJbs">
+    <div class="why-shutter-blade why-shutter-left" id="whyShutterLeft" aria-hidden="true">
+      <span class="why-shutter-word">WHY</span>
+    </div>
+    <div class="why-shutter-blade why-shutter-right" id="whyShutterRight" aria-hidden="true">
+      <span class="why-shutter-word">JBS</span>
+    </div>
+
+    <div class="why-jbs-inner">
+      <div class="why-jbs-head">
+        <div>
+          <span class="eyebrow">Why Choose Us</span>
+          <h2 class="sec-title">Why JBS Holdings?</h2>
+          <p class="sec-desc">Combining Japanese standards of precision with trusted real estate engineering across Dhaka’s most sought-after neighborhoods.</p>
+        </div>
+        <div class="why-stats-strip">
+          <div class="why-stat"><strong>70+</strong><span>Projects</span></div>
+          <div class="why-stat"><strong>15+</strong><span>Years Legacy</span></div>
+          <div class="why-stat"><strong>100%</strong><span>RAJUK Compliant</span></div>
+          <div class="why-stat"><strong>JP–BD</strong><span>Heritage Quality</span></div>
+        </div>
+      </div>
+
+      <div class="why-cards-grid" id="whyCardsGrid">
+        <article class="why-card is-featured">
+          <div class="why-card-top">
+            <div class="why-icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+            </div>
+            <span class="why-num">01</span>
+          </div>
+          <span class="why-tag-pill">Signature Edge</span>
+          <h3>Japanese Stakeholders</h3>
+          <p>Guided by Japanese ownership values, bringing meticulous attention to detail, transparency, and discipline to every project.</p>
+        </article>
+
+        <article class="why-card">
+          <div class="why-card-top">
+            <div class="why-icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2 2 7l10 5 10-5-10-5Z"/><path d="m2 17 10 5 10-5"/><path d="m2 12 10 5 10-5"/></svg>
+            </div>
+            <span class="why-num">02</span>
+          </div>
+          <span class="why-tag-pill">Certified Specs</span>
+          <h3>Branded Materials &amp; Equipment</h3>
+          <p>Every residence is built using certified structural steel, premium sanitary fittings, and globally recognized MEP equipment.</p>
+        </article>
+
+        <article class="why-card">
+          <div class="why-card-top">
+            <div class="why-icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <span class="why-num">03</span>
+          </div>
+          <span class="why-tag-pill">In-House Experts</span>
+          <h3>Professional Dedicated Team</h3>
+          <p>Experienced architects, structural engineers, and client advisors working together from blueprint to handover.</p>
+        </article>
+
+        <article class="why-card">
+          <div class="why-card-top">
+            <div class="why-icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+            </div>
+            <span class="why-num">04</span>
+          </div>
+          <span class="why-tag-pill">Reliability</span>
+          <h3>On-Time Handover Promise</h3>
+          <p>Disciplined project scheduling and strict site supervision ensure reliable delivery timelines for every homeowner.</p>
+        </article>
+
+        <article class="why-card">
+          <div class="why-card-top">
+            <div class="why-icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/></svg>
+            </div>
+            <span class="why-num">05</span>
+          </div>
+          <span class="why-tag-pill">BNBC Safety</span>
+          <h3>Safety &amp; Structural Precision</h3>
+          <p>Earthquake-resistant BNBC-compliant designs backed by rigorous soil testing, fire safety systems, and quality audits.</p>
+        </article>
+
+        <article class="why-card">
+          <div class="why-card-top">
+            <div class="why-icon-wrap" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+            </div>
+            <span class="why-num">06</span>
+          </div>
+          <span class="why-tag-pill">High Appreciation</span>
+          <h3>Prime Dhaka Locations</h3>
+          <p>Strategically chosen plots across Bashundhara R/A, Uttara, Aftab Nagar, Dhanmondi, Mirpur, and Gulshan for lasting value.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 4C & 4D. LIGHT INTERIOR VIDEO SHOWCASE -> BOOK-EDGE WIPE TO SISTER CONCERN (CREATIVE AUTO) ================= -->
+  <div class="interior-sister-outer" id="interiorStudio">
+    <div class="interior-sister-pin" id="interiorSisterPin">
+
+      <!-- Layer 1: Light Theme Full-Bleed Interior Design Video Showcase -->
+      <section class="interior-stage-layer" id="interiorStageLayer">
+        <video class="interior-bg-video" id="interiorBgVideo" autoplay muted loop playsinline preload="metadata" poster="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1600&q=80">
+          <source src="https://assets.mixkit.co/videos/4046/4046-720.mp4" type="video/mp4">
+        </video>
+        <div class="interior-video-veil" aria-hidden="true"></div>
+
+        <div class="interior-glass-card" id="interiorGlassCard">
+          <span class="eyebrow" style="color:#8f6d37;margin-bottom:0;">JBS Interior Studio • Bespoke Living</span>
+          <h2 class="sec-title">Crafted Interiors, Tailored to Light</h2>
+          <p class="sec-desc">From serene living suites to custom kitchens, JBS transforms architectural floor plates into bright, timeless residences with Japanese precision and warm natural textures.</p>
+          <div class="interior-features">
+            <div class="interior-feat">
+              <span class="interior-feat-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Bespoke Space Planning</strong>
+                <span>Tailored living, dining, and private suites maximized for light &amp; airflow.</span>
+              </div>
+            </div>
+            <div class="interior-feat">
+              <span class="interior-feat-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Japanese &amp; Modern Materials</strong>
+                <span>Warm oak flooring, honed stone walls, and subtle recessed lighting.</span>
+              </div>
+            </div>
+            <div class="interior-feat">
+              <span class="interior-feat-dot" aria-hidden="true"></span>
+              <div>
+                <strong>Turnkey Handover</strong>
+                <span>Full-scope execution from concept moodboards to final styled delivery.</span>
+              </div>
+            </div>
+          </div>
+          <div class="interior-actions-row">
+            <a href="#contact" class="interior-cta">Book Interior Consultation →</a>
+          </div>
+        </div>
+
+        <div class="interior-reel-switcher" role="group" aria-label="Interior Video Reels">
+          <button type="button" class="reel-btn active" data-video="https://assets.mixkit.co/videos/4046/4046-720.mp4">Bright Suite</button>
+          <button type="button" class="reel-btn" data-video="https://assets.mixkit.co/videos/4196/4196-720.mp4">Luxury Pan</button>
+          <button type="button" class="reel-btn" data-video="https://assets.mixkit.co/videos/4030/4030-720.mp4">Warm Lounge</button>
+        </div>
+      </section>
+
+      <!-- Layer 2: Our Sister Concern — Creative Auto (Full-Bleed Luxury Car Video + 3-Side Transparent Glass Cards) -->
+      <section class="sister-concern-sheet" id="sisterConcern">
+        <video
+          class="sister-bg-video"
+          id="sisterBgVideo"
+          autoplay
+          muted
+          loop
+          playsinline
+          preload="metadata"
+          poster="https://jbsholdingsbd.com/wp-content/uploads/2023/09/desktop-wallpaper-khann-accessories-for-toyota-land-cruiser-prado-prado-2019.jpg"
+        >
+          <source src="https://assets.mixkit.co/videos/35577/35577-720.mp4" type="video/mp4">
+        </video>
+        <div class="sister-video-vignette" aria-hidden="true"></div>
+
+        <div class="sister-stage-layout" id="sisterInner">
+          <header class="sister-hero-header">
+            <span class="sister-overline">Our Sister Concern</span>
+            <div class="creative-brand-row">
+              <span class="creative-logo-pill">
+                <img class="creative-logo-img" src="https://jbsholdingsbd.com/wp-content/uploads/2022/12/cREATIV-lOGO.png" alt="Creative Auto Logo" loading="lazy">
+              </span>
+              <h2 class="creative-display-title">CREATIVE AUTO</h2>
+            </div>
+            <p class="sister-copy">
+              Curating automotive dreams from Japan to Bangladesh — every vehicle is handpicked and pre-export inspected by Japanese specialists for enduring peace of mind.
+            </p>
+          </header>
+
+          <!-- Card 01: Left Floating Transparent Glass Card -->
+          <article class="ca-side-card ca-card-left">
+            <span class="ca-card-num">01 • SOURCING</span>
+            <h3>Direct From Japan</h3>
+            <p>Purchased directly from trusted Japanese auctions and dealers by our dedicated specialists with meticulous attention to detail.</p>
+          </article>
+
+          <!-- Card 02: Right Floating Transparent Glass Card -->
+          <article class="ca-side-card ca-card-right">
+            <span class="ca-card-num">02 • ASSURANCE</span>
+            <h3>Japanese Inspection</h3>
+            <p>Comprehensive pre-export verification handled in Japan ensures verified auction grades and uncompromised authenticity.</p>
+          </article>
+
+          <!-- Card 03: Bottom-Center Floating Transparent Glass Card -->
+          <article class="ca-side-card ca-card-bottom">
+            <span class="ca-card-num">03 • PHILOSOPHY</span>
+            <h3>Built for Long-Term Peace of Mind</h3>
+            <p>We never chase cheap shortcuts — only refined vehicles engineered to carry your family comfortably for years to come.</p>
+          </article>
+        </div>
+
+        <div class="ca-reel-switcher" role="group" aria-label="Luxury Car Video Reels">
+          <button type="button" class="ca-reel-btn active" data-video="https://assets.mixkit.co/videos/35577/35577-720.mp4">Dark Studio</button>
+          <button type="button" class="ca-reel-btn" data-video="https://assets.mixkit.co/videos/35576/35576-720.mp4">Spotlight</button>
+          <button type="button" class="ca-reel-btn" data-video="https://assets.mixkit.co/videos/35544/35544-720.mp4">Black SUV</button>
         </div>
       </section>
 
@@ -2248,113 +3021,96 @@
     </div>
   </section>
 
-  <!-- ================= 6. CONTACT US ================= -->
-  <section class="sec-pad contact-section" id="contact">
-    <span class="eyebrow">Get In Touch</span>
-    <h2 class="sec-title">Contact Us</h2>
-    <p class="sec-desc">Reach out to schedule a private site visit, request floor plans, or speak with our sales team.</p>
-
-    <div class="contact-grid">
-      <div class="contact-card contact-info-card">
-        <div>
-          <h3>JBS Real Estate Bangladesh</h3>
-          <p>Visit our corporate office or connect with us directly through phone, email, or social channels.</p>
-        </div>
-
-        <div class="contact-detail-list">
-          <div class="contact-detail-item">
-            <div class="contact-icon-badge" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
-            </div>
-            <div>
-              <span class="contact-detail-label">Office Address</span>
-              <span class="contact-detail-value">House 12, Road 55, Gulshan-2, Dhaka 1212, Bangladesh</span>
-            </div>
-          </div>
-
-          <div class="contact-detail-item">
-            <div class="contact-icon-badge" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
-            </div>
-            <div>
-              <span class="contact-detail-label">Phone</span>
-              <a class="contact-detail-value" href="tel:+8801700000000">+880 1700-000000</a>
-            </div>
-          </div>
-
-          <div class="contact-detail-item">
-            <div class="contact-icon-badge" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
-            </div>
-            <div>
-              <span class="contact-detail-label">Email</span>
-              <a class="contact-detail-value" href="mailto:info@jbsrealestate.com">info@jbsrealestate.com</a>
-            </div>
-          </div>
-
-          <div class="contact-detail-item">
-            <div class="contact-icon-badge" aria-hidden="true">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-            </div>
-            <div>
-              <span class="contact-detail-label">Office Hours</span>
-              <span class="contact-detail-value">Saturday – Thursday, 9:30 AM – 6:30 PM</span>
-            </div>
-          </div>
-        </div>
-
-        <div class="contact-map-wrap" id="contactMapWrap">
-          <div id="officeMap" aria-label="JBS Real Estate Office Location Map"></div>
-          <a class="contact-map-link" href="https://www.google.com/maps/search/?api=1&query=Gulshan-2,+Dhaka,+Bangladesh" target="_blank" rel="noopener noreferrer">
-            Open in Google Maps ↗
-          </a>
-        </div>
-
-        <div>
-          <span class="contact-detail-label" style="margin-bottom:8px;">Follow Us</span>
-          <div class="contact-socials">
+  <!-- ================= 6. LUXURY FULL-BLEED BACKGROUND CONTACT US ================= -->
+  <section class="contact-section" id="contact">
+    <div class="contact-inner-wrap">
+      <div class="contact-luxury-grid">
+        <!-- Column 1: Brand Identity + Socials -->
+        <div class="contact-brand-col">
+          <img class="contact-brand-logo" src="https://jbsholdingsbd.com/wp-content/uploads/2018/12/footer-logo.png" alt="JBS Holdings Ltd." loading="lazy">
+          <p class="contact-brand-desc">
+            JBS Holding Ltd. is one of the pioneers in the area of the real estate sector which is significantly contributing to national infrastructure development.
+          </p>
+          <div class="contact-socials" aria-label="Social Media Links">
             <a class="contact-social-link" href="https://facebook.com" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg>
             </a>
             <a class="contact-social-link" href="https://instagram.com" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
-            </a>
-            <a class="contact-social-link" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
             </a>
             <a class="contact-social-link" href="https://youtube.com" target="_blank" rel="noopener noreferrer" aria-label="YouTube">
-              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 17a24.12 24.12 0 0 1 0-10 2 2 0 0 1 1.4-1.4 49.56 49.56 0 0 1 16.2 0A2 2 0 0 1 21.5 7a24.12 24.12 0 0 1 0 10 2 2 0 0 1-1.4 1.4 49.55 49.55 0 0 1-16.2 0A2 2 0 0 1 2.5 17"/><path d="m10 15 5-3-5-3z"/></svg>
+            </a>
+            <a class="contact-social-link" href="https://linkedin.com" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"/><rect width="4" height="12" x="2" y="9"/><circle cx="4" cy="4" r="2"/></svg>
             </a>
           </div>
         </div>
-      </div>
 
-      <div class="contact-card contact-form-card">
-        <div>
-          <h3>Send Us a Message</h3>
-          <p class="form-sub">Fill out the form below and our property advisor will contact you shortly.</p>
+        <!-- Column 2: Get In Touch -->
+        <div class="contact-info-col">
+          <h3 class="contact-col-title">GET IN TOUCH</h3>
+          <div class="contact-detail-list">
+            <div class="contact-detail-item">
+              <div class="contact-icon-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13S3 17 3 10a9 9 0 0 1 18 0Z"/><circle cx="12" cy="10" r="3"/></svg>
+              </div>
+              <div>
+                <span class="contact-detail-value">Plot-C2, Level-7, Road-01, Block-G, Bashundhara R/A, Dhaka - 1229, Bangladesh</span>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="contact-icon-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+              </div>
+              <div>
+                <a class="contact-detail-value" href="tel:+8801313717474">+88 01313 71 74 74</a>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="contact-icon-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.12.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.58 2.81.7A2 2 0 0 1 22 16.92Z"/></svg>
+              </div>
+              <div>
+                <span class="contact-detail-label">Sales Hotline:</span>
+                <a class="contact-detail-value" href="tel:+8801755660680" style="color:#f08a24;font-weight:700;">01755 660 680</a>
+              </div>
+            </div>
+
+            <div class="contact-detail-item">
+              <div class="contact-icon-badge" aria-hidden="true">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></svg>
+              </div>
+              <div>
+                <a class="contact-detail-value" href="mailto:jbsholdingsbd@gmail.com">jbsholdingsbd@gmail.com</a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Translucent Enquire Form -->
+        <div class="contact-form-card">
+          <h3 class="contact-col-title" style="margin-bottom:16px;">ENQUIRE</h3>
 
           <form class="contact-form" id="contactForm">
             <div class="form-row-2">
               <div class="form-field">
-                <label for="contactName">Full Name</label>
-                <input type="text" id="contactName" name="name" placeholder="Enter your full name" required />
+                <input type="text" id="contactName" name="name" placeholder="Your name *" aria-label="Your name" required />
               </div>
               <div class="form-field">
-                <label for="contactPhone">Phone Number</label>
-                <input type="tel" id="contactPhone" name="phone" placeholder="+880 1XXX-XXXXXX" required />
+                <input type="tel" id="contactPhone" name="phone" placeholder="Phone number *" aria-label="Phone number" required />
               </div>
             </div>
 
             <div class="form-row-2">
               <div class="form-field">
-                <label for="contactEmail">Email Address</label>
-                <input type="email" id="contactEmail" name="email" placeholder="you@example.com" required />
+                <input type="email" id="contactEmail" name="email" placeholder="Email address" aria-label="Email address" />
               </div>
               <div class="form-field">
-                <label for="contactProject">Interested Project</label>
-                <select id="contactProject" name="project">
-                  <option value="General Inquiry">General Inquiry</option>
+                <select id="contactProject" name="project" aria-label="Your Subject">
+                  <option value="General Enquiry">General Enquiry</option>
                   <option value="JBS Oasis (Bashundhara R/A)">JBS Oasis (Bashundhara R/A)</option>
                   <option value="JBS La Speranza (Bashundhara R/A)">JBS La Speranza (Bashundhara R/A)</option>
                   <option value="JBS Dokhina Haowa (Uttara)">JBS Dokhina Haowa (Uttara)</option>
@@ -2365,15 +3121,36 @@
             </div>
 
             <div class="form-field">
-              <label for="contactMessage">Message</label>
-              <textarea id="contactMessage" name="message" placeholder="Write your inquiry or preferred site visit time..." required></textarea>
+              <textarea id="contactMessage" name="message" placeholder="How can we help you ?" aria-label="How can we help you ?" required></textarea>
             </div>
 
-            <button type="submit" class="contact-submit-btn">Send Message →</button>
+            <button type="submit" class="contact-submit-btn">SUBMIT</button>
             <div class="contact-form-status" id="contactFormStatus">
-              Thank you! Your message has been received. Our team will get back to you soon.
+              Thank you! Your enquiry has been received. Our team will get back to you soon.
             </div>
           </form>
+        </div>
+      </div>
+
+      <div class="contact-map-wrap" id="contactMapWrap">
+        <iframe
+          id="officeMapFrame"
+          src="map2.html?embed=1"
+          title="JBS Holdings 3D Architectural Location Map"
+          loading="lazy"
+        ></iframe>
+        <div class="map-controls-bar">
+          <div class="map-loc-buttons" role="group" aria-label="Jump to Location on 3D Map">
+            <button type="button" class="map-loc-btn active" data-map-action="overview">All Dhaka</button>
+            <button type="button" class="map-loc-btn" data-map-action="project" data-project-id="1">Gulshan-2</button>
+            <button type="button" class="map-loc-btn" data-map-action="project" data-project-id="2">Dhanmondi</button>
+            <button type="button" class="map-loc-btn" data-map-action="project" data-project-id="3">Uttara</button>
+            <button type="button" class="map-loc-btn" data-map-action="project" data-project-id="4">Mirpur</button>
+            <button type="button" class="map-loc-btn" data-map-action="hq">Bashundhara HQ</button>
+          </div>
+          <a class="contact-map-link" href="map2.html" target="_blank" rel="noopener noreferrer">
+            Open Full 3D Map ↗
+          </a>
         </div>
       </div>
     </div>
@@ -2435,27 +3212,387 @@
     window.addEventListener('resize', updateDesktopNavContrast);
     if (window.innerWidth > 920) slideTopNav.setAttribute('aria-hidden', 'false');
 
-    // ================= UNIFIED CORNER-CURL 3D BOOK ENGINE =================
+    // ================= DYNAMIC FILTERABLE 3D BOOK (CATEGORY + LOCATION + CORNER-CURL ENGINE) =================
+    const JBS_PROJECTS = [
+      {
+        id: 'oasis',
+        name: 'JBS Oasis',
+        status: 'Ongoing',
+        location: 'Bashundhara R/A',
+        fullLocation: 'Bashundhara R/A, Dhaka',
+        tag: 'Flagship Residence',
+        specs: [
+          ['Floor Area', '2,075 Sq. Ft.', 'Bashundhara R/A'],
+          ['Bedrooms', '04 Beds', 'Spacious Layout'],
+          ['Bathrooms', '04 Baths', 'Modern Fittings'],
+          ['Status', 'Ongoing', 'Booking Open']
+        ],
+        images: [
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/03/JBS-OASIS_01-1.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2025/10/Oasis1_R2.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2025/10/Oasis2_R2.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2025/10/Oasis3_R2.jpg'
+        ]
+      },
+      {
+        id: 'speranza',
+        name: 'JBS La Speranza',
+        status: 'Ongoing',
+        location: 'Bashundhara R/A',
+        fullLocation: 'Bashundhara R/A, Dhaka',
+        tag: 'Luxury Living',
+        specs: [
+          ['Floor Area', '2,495 Sq. Ft.', 'Bashundhara R/A'],
+          ['Bedrooms', '04 Beds', 'Family Suite'],
+          ['Bathrooms', '05 Baths', 'Ensuite & Powder'],
+          ['Status', 'Ongoing', 'Signature Series']
+        ],
+        images: [
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/06/La-Speranza_03.RGB_color.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/06/La-Speranza_1.RGB_color.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/06/La-Speranza_3.RGB_color.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/06/La-Speranza_04.jpg'
+        ]
+      },
+      {
+        id: 'dokhina',
+        name: 'JBS Dokhina Haowa',
+        status: 'Completed',
+        location: 'Uttara',
+        fullLocation: 'Uttara, Dhaka',
+        tag: 'Handed Over',
+        specs: [
+          ['Floor Area', '2,250 Sq. Ft.', 'Uttara Residence'],
+          ['Bedrooms', '04 Beds', 'South Breeze'],
+          ['Bathrooms', '04 Baths', 'Modern Finishes'],
+          ['Status', 'Completed', 'Ready Living']
+        ],
+        images: [
+          'https://jbsholdingsbd.com/wp-content/uploads/2023/02/JBS-DOKHINA-HAOWA.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2023/02/JBS-DOKHINA-HAOWA-1.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2023/02/JBS-DOKHINA-HAOWA-7-1.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2023/02/JBS-DOKHINA-HAOWA-9-1.jpg'
+        ]
+      },
+      {
+        id: 'london',
+        name: 'JBS London Heights',
+        status: 'Upcoming',
+        location: 'Aftab Nagar',
+        fullLocation: 'Aftab Nagar, Dhaka',
+        tag: 'Upcoming Launch',
+        specs: [
+          ['Location', 'Aftab Nagar', 'Prime Block'],
+          ['Design', 'Modern Luxury', 'Signature Facade'],
+          ['Category', 'Residential', 'Family Living'],
+          ['Status', 'Upcoming', 'Pre-Booking']
+        ],
+        images: [
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/12/JBS-LONDON-HEIGHTS-2.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/12/JBS-LONDON-HEIGHTS-3.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/12/JBS-LONDON-HEIGHT-8-1.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/12/JBS-LONDON-HEIGHT-9.jpg'
+        ]
+      },
+      {
+        id: 'tower',
+        name: 'JBS Tower',
+        status: 'Ongoing',
+        location: 'Gulshan',
+        fullLocation: 'Gulshan, Dhaka',
+        tag: 'Commercial Hub',
+        specs: [
+          ['Category', 'Commercial', 'Flagship Office'],
+          ['Facade', 'Glass Tower', 'Modern Design'],
+          ['Elevators', 'High-Speed', 'Smart Lobby'],
+          ['Status', 'Ongoing', 'Prime Avenue']
+        ],
+        images: [
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/07/PP_Scene-14_1-copy-2-1.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/07/Scene-30_1-copy-1.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/07/Scene-22_2-copy-1.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/07/Scene-16_3-copy-1.jpg'
+        ]
+      },
+      {
+        id: 'carnation',
+        name: 'JBS Carnation',
+        status: 'Completed',
+        location: 'Bashundhara R/A',
+        fullLocation: 'Bashundhara R/A, Dhaka',
+        tag: 'Completed Tower',
+        specs: [
+          ['Floor Area', '2,150 Sq. Ft.', 'Corner Plot'],
+          ['Bedrooms', '03 Beds', '+ Family Space'],
+          ['Bathrooms', '04 Baths', 'Ceramic Finish'],
+          ['Status', 'Completed', 'Handed Over']
+        ],
+        images: [
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/10/JBS-Carnation-1.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/10/JBS-Carnation-5.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/10/JBS-Carnation-6.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/10/JBS-Carnation-2-1.jpg'
+        ]
+      },
+      {
+        id: 'ozora',
+        name: 'JBS Ozora',
+        status: 'Upcoming',
+        location: 'Mirpur',
+        fullLocation: 'Mirpur, Dhaka',
+        tag: 'New Release',
+        specs: [
+          ['Floor Area', '1,980 Sq. Ft.', 'Smart Layout'],
+          ['Bedrooms', '03 Beds', 'Cross Ventilation'],
+          ['Bathrooms', '03 Baths', 'Contemporary'],
+          ['Status', 'Upcoming', 'Register Interest']
+        ],
+        images: [
+          'https://jbsholdingsbd.com/wp-content/uploads/2025/12/4.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2025/12/5.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2025/12/6.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2025/12/1.jpg'
+        ]
+      },
+      {
+        id: 'pristine',
+        name: 'JBS Pristine',
+        status: 'Completed',
+        location: 'Dhanmondi',
+        fullLocation: 'Dhanmondi, Dhaka',
+        tag: 'Boutique Living',
+        specs: [
+          ['Floor Area', '2,420 Sq. Ft.', 'Prime Location'],
+          ['Bedrooms', '04 Beds', 'Natural Daylight'],
+          ['Bathrooms', '04 Baths', 'Luxury Fittings'],
+          ['Status', 'Completed', 'Ready Move-In']
+        ],
+        images: [
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/12/J-1_17-Photo.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/06/La-Speranza_10.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/06/La-Speranza_11.jpg',
+          'https://jbsholdingsbd.com/wp-content/uploads/2024/07/Scene-5_5-copy-1.jpg'
+        ]
+      }
+    ];
+
     const realBookEl = document.getElementById('realBook');
     const bookLeftBoardEl = realBookEl.querySelector('.book-left-board');
+    const bookStackEl = document.getElementById('bookRightStack');
+    const bookEndpageEl = document.getElementById('bookStaticEndpage');
+    const bookEmptyEl = document.getElementById('bookEmptyState');
+    const dotsContainer = document.getElementById('pageDots');
+    const filterCountBadge = document.getElementById('filterCountBadge');
+    const locationFilterSelect = document.getElementById('locationFilterSelect');
+    const categoryButtons = Array.from(document.querySelectorAll('#categoryFilterGroup .filter-pill'));
     const bookShadowCanvas = document.getElementById('bookCurlShadowCanvas');
     const bookShadowCtx = bookShadowCanvas.getContext('2d');
-    const leafNodes = Array.from(document.querySelectorAll('.book-leaf')).map((el) => ({
-      el,
-      front: el.querySelector('.leaf-front, .cover-front-face'),
-      back: el.querySelector('.leaf-back')
-    }));
-    const dots = Array.from(document.querySelectorAll('.page-dot'));
     const nextBtn = document.getElementById('nextPageBtn');
     const prevBtn = document.getElementById('prevPageBtn');
-    const MAX_BOOK_PAGES = leafNodes.length;
-    const BOOK_STOP_PROGRESSES = [0.46, 0.56, 0.653, 0.746, 0.839, 0.955];
+
+    let selectedCategory = 'All';
+    let selectedLocation = 'All';
+    let filteredProjects = [...JBS_PROJECTS];
+    let leafNodes = [];
+    let dots = [];
+    let MAX_BOOK_PAGES = JBS_PROJECTS.length;
+    let BOOK_STOP_PROGRESSES = [];
     const bookState = { pos: 0 };
     let activePageIndex = 0;
     let bookTargetIndex = 0;
     let bookMasterTrigger = null;
     let isButtonAnimating = false;
     let buttonTween = null;
+
+    function pad2(n) { return String(n).padStart(2, '0'); }
+
+    function buildSpecCardsHtml(project) {
+      return project.specs.map(([label, val, sub]) => `
+        <div class="spec-mini-card">
+          <span class="spec-card-label">${label}</span>
+          <div class="spec-card-val">${val}</div>
+          <span class="spec-card-sub">${sub}</span>
+        </div>
+      `).join('');
+    }
+
+    function buildQuadImagesHtml(project) {
+      return project.images.slice(0, 4).map((src, idx) => `
+        <div class="quad-img-box"><img src="${src}" alt="${project.name} View ${idx + 1}" loading="lazy"></div>
+      `).join('');
+    }
+
+    function recomputeStopProgresses() {
+      const count = MAX_BOOK_PAGES;
+      BOOK_STOP_PROGRESSES = [];
+      for (let i = 0; i <= count; i++) {
+        BOOK_STOP_PROGRESSES.push(0.46 + (0.48 * i) / Math.max(1, count));
+      }
+    }
+
+    function renderFilteredBook(openFirstMatch = false) {
+      cancelButtonSync();
+      filteredProjects = JBS_PROJECTS.filter((p) => {
+        const catOk = selectedCategory === 'All' || p.status === selectedCategory;
+        const locOk = selectedLocation === 'All' || p.location === selectedLocation;
+        return catOk && locOk;
+      });
+
+      const count = filteredProjects.length;
+      filterCountBadge.textContent = count === 1 ? '1 Project' : `${count} Projects`;
+
+      if (count === 0) {
+        bookEmptyEl.classList.add('visible');
+        bookStackEl.innerHTML = '';
+        bookEndpageEl.innerHTML = '';
+        dotsContainer.innerHTML = '';
+        leafNodes = [];
+        dots = [];
+        MAX_BOOK_PAGES = 0;
+        recomputeStopProgresses();
+        prevBtn.disabled = true;
+        nextBtn.disabled = true;
+        bookShadowCanvas.style.visibility = 'hidden';
+        realBookEl.style.transform = 'translateX(0%)';
+        return;
+      }
+
+      bookEmptyEl.classList.remove('visible');
+      nextBtn.disabled = false;
+
+      const totalStr = pad2(count);
+      const coverTitle = selectedCategory === 'All' ? 'JBS All Projects' : `${selectedCategory} Projects`;
+      const coverSub = selectedLocation === 'All'
+        ? `Curated ${count} Signature Developments Across Dhaka`
+        : `${count} Properties in ${selectedLocation}, Dhaka`;
+
+      // Build static end-page (last project's right-hand spec sheet)
+      const lastP = filteredProjects[count - 1];
+      bookEndpageEl.innerHTML = `
+        <div class="right-page-head">
+          <span class="leaf-tag">Project ${totalStr} • ${lastP.tag}</span>
+          <h3 class="leaf-heading">${lastP.name}</h3>
+          <div class="leaf-location">${lastP.fullLocation}</div>
+        </div>
+        <div class="spec-cards-backdrop">${buildSpecCardsHtml(lastP)}</div>
+        <div class="leaf-footer">
+          <span class="leaf-status-badge">${lastP.status}</span>
+          <span>${totalStr} / ${totalStr} ↺</span>
+        </div>
+      `;
+
+      // Build leaves 0 .. count-1
+      // Leaf 0 front = Cover; Leaf 0 back = Project 0 quad images
+      // Leaf i (1..count-1) front = Project i-1 specs; Leaf i back = Project i quad images
+      let leavesHtml = `
+        <div class="book-leaf cover-leaf" data-leaf="0">
+          <div class="leaf-face cover-front-face" onclick="goToBookPage(1)">
+            <div class="cover-gold-frame">
+              <span class="cover-eyebrow">JBS Real Estate • BD</span>
+              <div class="cover-crest">JBS</div>
+              <div>
+                <div class="cover-main-title">${coverTitle}</div>
+                <div class="cover-divider"></div>
+                <p class="cover-desc">${coverSub}</p>
+              </div>
+              <span class="cover-open-cta">Open Book →</span>
+            </div>
+          </div>
+          <div class="leaf-face leaf-back" onclick="goToBookPage(0)">
+            <div class="left-page-head">
+              <span class="leaf-tag">Project 01 • ${filteredProjects[0].name}</span>
+              <span class="leaf-location">${filteredProjects[0].location}</span>
+            </div>
+            <div class="project-quad-grid">${buildQuadImagesHtml(filteredProjects[0])}</div>
+            <div class="leaf-footer">
+              <span>← Close</span>
+              <span>04 Views</span>
+            </div>
+          </div>
+        </div>
+      `;
+
+      for (let i = 1; i < count; i++) {
+        const prevP = filteredProjects[i - 1];
+        const nextP = filteredProjects[i];
+        leavesHtml += `
+          <div class="book-leaf" data-leaf="${i}">
+            <div class="leaf-face leaf-front" onclick="goToBookPage(${i + 1})">
+              <div class="right-page-head">
+                <span class="leaf-tag">Project ${pad2(i)} • ${prevP.tag}</span>
+                <h3 class="leaf-heading">${prevP.name}</h3>
+                <div class="leaf-location">${prevP.fullLocation}</div>
+              </div>
+              <div class="spec-cards-backdrop">${buildSpecCardsHtml(prevP)}</div>
+              <div class="leaf-footer">
+                <span class="leaf-status-badge">${prevP.status}</span>
+                <span>${pad2(i)} / ${totalStr} →</span>
+              </div>
+            </div>
+            <div class="leaf-face leaf-back" onclick="goToBookPage(${i})">
+              <div class="left-page-head">
+                <span class="leaf-tag">Project ${pad2(i + 1)} • ${nextP.name}</span>
+                <span class="leaf-location">${nextP.location}</span>
+              </div>
+              <div class="project-quad-grid">${buildQuadImagesHtml(nextP)}</div>
+              <div class="leaf-footer">
+                <span>← Prev</span>
+                <span>04 Views</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+
+      bookStackEl.innerHTML = leavesHtml;
+      leafNodes = Array.from(bookStackEl.querySelectorAll('.book-leaf')).map((el) => ({
+        el,
+        front: el.querySelector('.leaf-front, .cover-front-face'),
+        back: el.querySelector('.leaf-back')
+      }));
+
+      // Build dynamic pagination dots
+      MAX_BOOK_PAGES = leafNodes.length;
+      recomputeStopProgresses();
+      let dotsHtml = `<button class="page-dot active" data-go="0" title="Closed Cover" aria-label="Closed Cover"></button>`;
+      for (let i = 1; i <= MAX_BOOK_PAGES; i++) {
+        dotsHtml += `<button class="page-dot" data-go="${i}" title="${filteredProjects[i - 1].name}" aria-label="${filteredProjects[i - 1].name}"></button>`;
+      }
+      dotsContainer.innerHTML = dotsHtml;
+      dots = Array.from(dotsContainer.querySelectorAll('.page-dot'));
+      dots.forEach((dot) => {
+        dot.addEventListener('click', () => goToBookPage(parseInt(dot.getAttribute('data-go'), 10)));
+      });
+
+      bookState.pos = 0;
+      activePageIndex = -1;
+      renderBookCurl(0);
+      if (openFirstMatch && count > 0) {
+        setTimeout(() => goToBookPage(1), 60);
+      }
+    }
+
+    // Wire up Category Pills & Location Select
+    categoryButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        selectedCategory = btn.getAttribute('data-category');
+        categoryButtons.forEach((b) => b.classList.toggle('active', b === btn));
+        renderFilteredBook(true);
+      });
+    });
+
+    locationFilterSelect.addEventListener('change', () => {
+      selectedLocation = locationFilterSelect.value;
+      renderFilteredBook(true);
+    });
+
+    document.getElementById('resetFiltersBtn').addEventListener('click', () => {
+      selectedCategory = 'All';
+      selectedLocation = 'All';
+      categoryButtons.forEach((b) => b.classList.toggle('active', b.getAttribute('data-category') === 'All'));
+      locationFilterSelect.value = 'All';
+      renderFilteredBook(true);
+    });
 
     function getBookBleed() {
       return window.innerWidth <= 640 ? 30 : 60;
@@ -2821,18 +3958,17 @@
     window.addEventListener('touchmove', cancelButtonSync, { passive: true });
 
     nextBtn.addEventListener('click', () => {
+      if (MAX_BOOK_PAGES === 0) return;
       const base = isButtonAnimating ? bookTargetIndex : activePageIndex;
       goToBookPage(base < MAX_BOOK_PAGES ? base + 1 : 0);
     });
     prevBtn.addEventListener('click', () => {
+      if (MAX_BOOK_PAGES === 0) return;
       const base = isButtonAnimating ? bookTargetIndex : activePageIndex;
       if (base > 0) goToBookPage(base - 1);
     });
-    dots.forEach((dot) => {
-      dot.addEventListener('click', () => goToBookPage(parseInt(dot.getAttribute('data-go'), 10)));
-    });
     window.addEventListener('resize', () => renderBookCurl(bookState.pos));
-    renderBookCurl(0);
+    renderFilteredBook(false);
 
     // ================= GSAP SCROLLTRIGGER (SAME ANIMATIONS ON DESKTOP & MOBILE) =================
     if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
@@ -3034,21 +4170,23 @@
       gsap.set('#buildingsSlideZoom', { x: 0, y: 0, xPercent: 0, yPercent: 115, scale: 1 });
       renderHeroPageCurl(0);
 
-      const scrollBookProxy = { pos: 0 };
+      const scrollBookProxy = { t: 0 };
       const masterTl = gsap.timeline({
         onUpdate: function () {
           const p = this.progress();
           if (p < 0.16) curlState.t = 0;
           renderHeroPageCurl(curlState.t);
-          if (!isButtonAnimating) {
-            bookState.pos = p < 0.48 ? 0 : scrollBookProxy.pos;
+          if (!isButtonAnimating && MAX_BOOK_PAGES > 0) {
+            // Smooth stepped page turns across scroll progress 0.48 -> 0.94
+            const raw = p < 0.48 ? 0 : scrollBookProxy.t * MAX_BOOK_PAGES;
+            bookState.pos = Math.max(0, Math.min(MAX_BOOK_PAGES, raw));
             renderBookCurl(bookState.pos);
           }
         },
         scrollTrigger: {
           trigger: '#heroRise',
           start: 'top top',
-          end: () => window.innerWidth <= 768 ? '+=6800' : '+=9600',
+          end: () => window.innerWidth <= 768 ? '+=7200' : '+=10200',
           scrub: 0.55,
           pin: '#heroDubaiStagePin',
           invalidateOnRefresh: true,
@@ -3072,12 +4210,8 @@
         .to('#dubaiStageBox', { scale: 0.02, borderRadius: '999px', opacity: 0, duration: 0.06, ease: 'power3.inOut' }, 0.345)
         .to(['#inCardTL', '#inCardTR', '#inCardBL', '#inCardBR'], { opacity: 0, scale: 0.5, duration: 0.03 }, 0.385)
         .to('#dotPortalReveal', { opacity: 1, clipPath: 'circle(140% at 50% 50%)', duration: 0.065, ease: 'power2.inOut' }, 0.39)
-        .fromTo(scrollBookProxy, { pos: 0 }, { pos: 1, duration: 0.068, ease: 'power1.inOut', immediateRender: false }, 0.480)
-        .fromTo(scrollBookProxy, { pos: 1 }, { pos: 2, duration: 0.068, ease: 'power1.inOut', immediateRender: false }, 0.573)
-        .fromTo(scrollBookProxy, { pos: 2 }, { pos: 3, duration: 0.068, ease: 'power1.inOut', immediateRender: false }, 0.666)
-        .fromTo(scrollBookProxy, { pos: 3 }, { pos: 4, duration: 0.068, ease: 'power1.inOut', immediateRender: false }, 0.759)
-        .fromTo(scrollBookProxy, { pos: 4 }, { pos: 5, duration: 0.068, ease: 'power1.inOut', immediateRender: false }, 0.852)
-        .to({}, { duration: 0.08 }, 0.92);
+        .fromTo(scrollBookProxy, { t: 0 }, { t: 1, duration: 0.45, ease: 'none', immediateRender: false }, 0.48)
+        .to({}, { duration: 0.07 }, 0.93);
 
       window.addEventListener('resize', () => renderHeroPageCurl(curlState.t));
 
@@ -3159,6 +4293,139 @@
 
       aboutGalleryTl.to({}, { duration: 0.04 }, 0.98);
 
+      // ================= WHY JBS: SLOW PINNED SHUTTER CURTAIN SPLIT + GRACEFUL CARD RISE =================
+      gsap.set('#whyJbs .why-jbs-head', { y: 24, opacity: 0 });
+      gsap.set('#whyCardsGrid .why-card', { y: 54, opacity: 0, scale: 0.96 });
+
+      const isDesktopWhy = window.innerWidth > 920;
+      const whyTl = gsap.timeline({
+        scrollTrigger: isDesktopWhy ? {
+          trigger: '#whyJbs',
+          start: 'top top',
+          end: '+=2400',
+          scrub: 0.9,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true
+        } : {
+          trigger: '#whyJbs',
+          start: 'top 85%',
+          end: 'top 10%',
+          scrub: 0.85
+        }
+      });
+
+      whyTl
+        .to('#whyShutterLeft', { xPercent: -102, duration: 0.36, ease: 'power3.inOut' }, 0)
+        .to('#whyShutterRight', { xPercent: 102, duration: 0.36, ease: 'power3.inOut' }, 0)
+        .to('#whyJbs .why-jbs-head', { y: 0, opacity: 1, duration: 0.16, ease: 'power2.out' }, 0.18)
+        .to('#whyCardsGrid .why-card', {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          stagger: 0.06,
+          duration: 0.24,
+          ease: 'power2.out'
+        }, 0.28)
+        .to({}, { duration: 0.24 });
+
+      // Cursor-tracking spotlight glow on Why JBS cards
+      document.querySelectorAll('#whyCardsGrid .why-card').forEach((card) => {
+        card.addEventListener('pointermove', (e) => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty('--mx', `${((e.clientX - rect.left) / rect.width) * 100}%`);
+          card.style.setProperty('--my', `${((e.clientY - rect.top) / rect.height) * 100}%`);
+        });
+      });
+
+      // ================= LIGHT INTERIOR VIDEO SHOWCASE (SCALE-UP) -> SISTER CONCERN (RIGHT SHEET WIPE) =================
+      gsap.set('#interiorStageLayer', { scale: 0.9, borderRadius: '28px' });
+      gsap.set('#sisterConcern', { clipPath: 'inset(0% 0% 0% 100%)' });
+
+      const interiorSisterTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: '#interiorStudio',
+          start: 'top top',
+          end: () => window.innerWidth <= 768 ? '+=2600' : '+=3400',
+          scrub: 0.75,
+          pin: '#interiorSisterPin',
+          invalidateOnRefresh: true,
+          anticipatePin: 1
+        }
+      });
+      interiorSisterTl
+        // Stage zooms smoothly into full-bleed light video interior showcase
+        .to('#interiorStageLayer', {
+          scale: 1,
+          borderRadius: '0px',
+          duration: 0.24,
+          ease: 'power2.out'
+        }, 0.02)
+        // Brief hold while viewing live video + glass card (0.26 -> 0.50)
+        // Sheet-wipe reveal for Our Sister Concern — Creative Auto from right edge
+        .to('#sisterConcern', {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          duration: 0.34,
+          ease: 'power2.inOut'
+        }, 0.50)
+        .to('#interiorStageLayer', {
+          xPercent: -10,
+          opacity: 1,
+          duration: 0.34,
+          ease: 'power2.inOut'
+        }, 0.50)
+        .fromTo('#sisterConcern .sister-hero-header', { y: -22, opacity: 0 }, {
+          y: 0,
+          opacity: 1,
+          duration: 0.24,
+          ease: 'power2.out'
+        }, 0.60)
+        .fromTo('#sisterConcern .ca-card-left', { x: -46, opacity: 0 }, {
+          x: 0,
+          opacity: 1,
+          duration: 0.26,
+          ease: 'power3.out'
+        }, 0.64)
+        .fromTo('#sisterConcern .ca-card-right', { x: 46, opacity: 0 }, {
+          x: 0,
+          opacity: 1,
+          duration: 0.26,
+          ease: 'power3.out'
+        }, 0.66)
+        .fromTo('#sisterConcern .ca-card-bottom', { y: 34, opacity: 0 }, {
+          y: 0,
+          opacity: 1,
+          duration: 0.26,
+          ease: 'power3.out'
+        }, 0.68)
+        .to({}, { duration: 0.12 }, 0.88);
+
+      // ================= BLOG & CONTACT SMOOTH ENTRANCE REVEALS =================
+      gsap.from('#blog .blog-card', {
+        y: 42,
+        opacity: 0,
+        stagger: 0.09,
+        duration: 0.75,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '#blog', start: 'top 78%', once: true }
+      });
+
+      gsap.from('#contact .contact-brand-col, #contact .contact-info-col', {
+        y: 36,
+        opacity: 0,
+        stagger: 0.12,
+        duration: 0.85,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '#contact', start: 'top 80%', once: true }
+      });
+      gsap.from('#contact .contact-form-card', {
+        x: 40,
+        opacity: 0,
+        duration: 0.85,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '#contact', start: 'top 80%', once: true }
+      });
+
       // Accurate Slide-Down Menu Navigation inside Pinned ScrollTimelines
       const navProgressTargets = {
         '#heroRise': 0,
@@ -3181,6 +4448,20 @@
             e.preventDefault();
             const targetY = href === '#about' ? st.start : st.end;
             window.scrollTo({ top: targetY, behavior: 'smooth' });
+          } else if (href === '#whyJbs' && isDesktopWhy) {
+            const st = whyTl.scrollTrigger;
+            if (!st) return;
+            e.preventDefault();
+            const targetY = st.start + (st.end - st.start) * 0.78;
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
+          } else if (href === '#interiorStudio' || href === '#sisterConcern') {
+            const st = interiorSisterTl.scrollTrigger;
+            if (!st) return;
+            e.preventDefault();
+            const targetY = href === '#interiorStudio'
+              ? st.start + (st.end - st.start) * 0.28
+              : st.end - 40;
+            window.scrollTo({ top: targetY, behavior: 'smooth' });
           }
         });
       });
@@ -3192,6 +4473,58 @@
         });
       }
     }
+
+    // ================= LIGHT INTERIOR VIDEO REEL SWITCHER =================
+    (function initInteriorVideoSwitcher() {
+      const videoEl = document.getElementById('interiorBgVideo');
+      const reelBtns = Array.from(document.querySelectorAll('.interior-reel-switcher .reel-btn'));
+      if (!videoEl || !reelBtns.length) return;
+
+      const sourceEl = videoEl.querySelector('source');
+      reelBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextSrc = btn.getAttribute('data-video');
+          if (!nextSrc || btn.classList.contains('active')) return;
+          reelBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          if (sourceEl) {
+            sourceEl.setAttribute('src', nextSrc);
+          } else {
+            videoEl.setAttribute('src', nextSrc);
+          }
+          videoEl.load();
+          const playPromise = videoEl.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        });
+      });
+    })();
+
+    // ================= CREATIVE AUTO: LUXURY CAR VIDEO REEL SWITCHER =================
+    (function initCreativeAutoVideoSwitcher() {
+      const videoEl = document.getElementById('sisterBgVideo');
+      const reelBtns = Array.from(document.querySelectorAll('.ca-reel-switcher .ca-reel-btn'));
+      if (!videoEl || !reelBtns.length) return;
+
+      const sourceEl = videoEl.querySelector('source');
+      reelBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const nextSrc = btn.getAttribute('data-video');
+          if (!nextSrc || btn.classList.contains('active')) return;
+          reelBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          if (sourceEl) {
+            sourceEl.setAttribute('src', nextSrc);
+          } else {
+            videoEl.setAttribute('src', nextSrc);
+          }
+          videoEl.load();
+          const playPromise = videoEl.play();
+          if (playPromise && typeof playPromise.catch === 'function') {
+            playPromise.catch(() => {});
+          }
+        });
+      });
+    })();
 
     // Contact Form Submission Handler
     const contactFormEl = document.getElementById('contactForm');
@@ -3205,34 +4538,48 @@
       });
     }
 
-    // Interactive Full-Width Map via Leaflet.js (100% immune to mobile iframe 50% clipping bug)
-    const officeMapEl = document.getElementById('officeMap');
-    if (officeMapEl && typeof L !== 'undefined') {
-      const officeCoords = [23.7925, 90.4078]; // Gulshan-2, Dhaka
-      const officeMap = L.map(officeMapEl, {
-        center: officeCoords,
-        zoom: 15,
-        scrollWheelZoom: false
+    // Interactive 3D Map Integration Bridge (connects compact location buttons to map2.html iframe)
+    (function initMap2Bridge() {
+      const mapFrame = document.getElementById('officeMapFrame');
+      const mapBtns = Array.from(document.querySelectorAll('.map-loc-btn'));
+      if (!mapFrame || !mapBtns.length) return;
+
+      const sendToMap = (payload) => {
+        if (!mapFrame.contentWindow) return;
+        mapFrame.contentWindow.postMessage(payload, '*');
+      };
+
+      mapBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          mapBtns.forEach((b) => b.classList.toggle('active', b === btn));
+          const action = btn.getAttribute('data-map-action');
+          if (action === 'overview') {
+            sendToMap({ type: 'overview' });
+          } else if (action === 'project') {
+            sendToMap({ type: 'focusProject', id: Number(btn.getAttribute('data-project-id')) });
+          } else if (action === 'hq') {
+            sendToMap({
+              type: 'flyTo',
+              coords: [90.4275, 23.8135],
+              zoom: 15.8,
+              pitch: 62,
+              bearing: -22
+            });
+          }
+        });
       });
 
-      L.tileLayer('https://mt1.google.com/vt/lyrs=m&x={x}&y={y}&z={z}', {
-        attribution: '&copy; Google Maps',
-        maxZoom: 20
-      }).addTo(officeMap);
-
-      const marker = L.marker(officeCoords).addTo(officeMap);
-      marker.bindPopup('<strong>JBS Real Estate Bangladesh</strong><br>House 12, Road 55, Gulshan-2<br>Dhaka 1212');
-
-      const refreshMap = () => {
-        setTimeout(() => officeMap.invalidateSize(), 120);
-      };
-      window.addEventListener('load', refreshMap);
-      window.addEventListener('resize', refreshMap);
-      window.addEventListener('orientationchange', refreshMap);
-      if (typeof ResizeObserver !== 'undefined') {
-        new ResizeObserver(refreshMap).observe(officeMapEl);
-      }
-    }
+      // Keep button state synced when user clicks 3D markers directly inside map2.html
+      window.addEventListener('message', (event) => {
+        const msg = event.data;
+        if (!msg || msg.type !== 'map2Selection') return;
+        mapBtns.forEach((b) => {
+          const isOverview = b.getAttribute('data-map-action') === 'overview';
+          const pid = Number(b.getAttribute('data-project-id'));
+          b.classList.toggle('active', msg.id == null ? isOverview : pid === Number(msg.id));
+        });
+      });
+    })();
   </script>
 </body>
 </html>
