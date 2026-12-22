@@ -1,0 +1,1884 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>JBS MIDORI — Bashundhara R/A | JBS Holdings Ltd.</title>
+  <link rel="icon" type="image/png" href="https://jbsholdingsbd.com/wp-content/uploads/2022/11/cropped-jbsss-192x192.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    :root {
+      --bg: #edf0f4;
+      --bg-elevated: #e4e8ee;
+      --bg-card: #ffffff;
+      --bg-hover: #ffffff;
+      --line: rgba(17, 19, 24, 0.08);
+      --line-strong: rgba(17, 19, 24, 0.16);
+      --shadow-card: 0 14px 32px rgba(17, 24, 39, 0.08), 0 3px 8px rgba(17, 24, 39, 0.045);
+      --shadow-card-hover: 0 24px 48px rgba(17, 24, 39, 0.14), 0 6px 14px rgba(17, 24, 39, 0.07);
+      --text: #111318;
+      --text-soft: #4e5563;
+      --muted: #707887;
+      --accent: #9a7b4f;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+      --safe-left: env(safe-area-inset-left, 0px);
+      --safe-right: env(safe-area-inset-right, 0px);
+      --navy: #04132b;
+      --navy-mid: #0b2447;
+      --rose: #d17c98;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+      background: var(--bg);
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      overflow-x: clip;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* ================= THIN SCROLL PROGRESS ================= */
+    .scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 2px;
+      width: 0%;
+      z-index: 1500;
+      background: var(--accent);
+    }
+
+    /* ================= NAVBAR (SAME AS JBS2.HTML HOME PAGE) ================= */
+    .nav-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(4, 19, 43, 0.34);
+      backdrop-filter: blur(4px);
+      -webkit-backdrop-filter: blur(4px);
+      z-index: 1120;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.32s ease;
+    }
+    .nav-backdrop.is-open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+
+    .slide-top-nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1150;
+      padding: calc(14px + var(--safe-top)) max(16px, 4vw) 18px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+      box-shadow: 0 20px 50px rgba(4, 19, 43, 0.16);
+      border-radius: 0 0 24px 24px;
+      transform: translateY(-115%);
+      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
+    }
+    .slide-top-nav.is-open {
+      transform: translateY(0%);
+    }
+
+    .slide-nav-inner {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .slide-nav-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      color: var(--navy);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-logo-icon {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 6px rgba(4, 19, 43, 0.14));
+    }
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .brand-title-main {
+      font-weight: 800;
+      font-size: 1.12rem;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+    }
+    .brand-title-sub {
+      font-weight: 700;
+      font-size: 0.56rem;
+      letter-spacing: 0.16em;
+      color: #475569;
+      margin-top: 2px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+    .nav-links a {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #334155;
+      padding: 8px 13px;
+      border-radius: 999px;
+      transition: color 0.2s ease, background 0.2s ease;
+      white-space: nowrap;
+    }
+    .nav-links a:hover,
+    .nav-links a:active {
+      color: var(--navy);
+      background: #f1f5f9;
+    }
+    .nav-cta {
+      background: var(--navy);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 999px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      box-shadow: 0 8px 20px rgba(4, 19, 43, 0.16);
+      transition: transform 0.2s ease, background 0.2s ease;
+    }
+    .nav-cta:hover {
+      transform: translateY(-1px);
+      background: var(--navy-mid);
+    }
+
+    /* Bottom-Left 3-Line Menu Toggle Button */
+    .menu-toggle-fab {
+      position: fixed;
+      left: calc(18px + var(--safe-left));
+      bottom: calc(20px + var(--safe-bottom));
+      z-index: 1200;
+      width: 52px;
+      height: 52px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: rgba(4, 19, 43, 0.92);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: 0 14px 34px rgba(4, 19, 43, 0.32);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .menu-toggle-fab:hover { transform: scale(1.06); background: var(--navy-mid); }
+    .menu-toggle-fab:active { transform: scale(0.95); }
+    .menu-toggle-fab.is-open {
+      background: var(--rose);
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 14px 34px rgba(209, 124, 152, 0.42);
+    }
+    .hamburger-lines {
+      width: 22px;
+      height: 15px;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .hamburger-lines span {
+      display: block;
+      width: 100%;
+      height: 2.2px;
+      background: #ffffff;
+      border-radius: 999px;
+      transform-origin: center center;
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+    }
+    .menu-toggle-fab.is-open .hamburger-lines span:nth-child(1) { transform: translateY(6.4px) rotate(45deg); }
+    .menu-toggle-fab.is-open .hamburger-lines span:nth-child(2) { opacity: 0; transform: scaleX(0); }
+    .menu-toggle-fab.is-open .hamburger-lines span:nth-child(3) { transform: translateY(-6.4px) rotate(-45deg); }
+
+    /* Desktop (>= 921px): Centered Transparent Pill Navbar */
+    @media (min-width: 921px) {
+      .menu-toggle-fab,
+      .nav-backdrop {
+        display: none !important;
+      }
+      .slide-top-nav {
+        top: 16px;
+        left: 50%;
+        right: auto;
+        width: min(94%, 1160px);
+        padding: 10px 22px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.22);
+        backdrop-filter: blur(18px);
+        -webkit-backdrop-filter: blur(18px);
+        border: 1px solid rgba(255, 255, 255, 0.36);
+        box-shadow: 0 12px 32px rgba(4, 19, 43, 0.14);
+        transform: translateX(-50%) !important;
+        transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+      }
+      .slide-top-nav .slide-nav-inner { flex-wrap: nowrap; gap: 16px; }
+      .slide-top-nav .nav-links { gap: 4px; flex-wrap: nowrap; }
+      .slide-top-nav .nav-links a { color: var(--navy); font-size: 0.82rem; padding: 7px 12px; }
+      .slide-top-nav .nav-links a:hover { background: rgba(255, 255, 255, 0.42); color: var(--navy); }
+      .slide-top-nav .nav-cta { padding: 9px 18px; font-size: 0.8rem; }
+      .slide-top-nav.on-dark {
+        background: rgba(255, 255, 255, 0.14);
+        border-color: rgba(255, 255, 255, 0.26);
+        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+      }
+      .slide-top-nav.on-dark .brand,
+      .slide-top-nav.on-dark .brand-title-main,
+      .slide-top-nav.on-dark .brand-title-sub,
+      .slide-top-nav.on-dark .nav-links a {
+        color: #ffffff;
+        text-shadow: 0 1px 4px rgba(0, 0, 0, 0.32);
+      }
+      .slide-top-nav.on-dark .nav-links a:hover {
+        background: rgba(255, 255, 255, 0.18);
+        color: #ffffff;
+      }
+    }
+
+    /* ================= LAYOUT HELPERS ================= */
+    .section {
+      padding: clamp(72px, 8.5vw, 120px) clamp(20px, 5vw, 64px);
+      border-top: 1px solid var(--line);
+    }
+    .container {
+      width: min(1240px, 100%);
+      margin: 0 auto;
+    }
+    .section-eyebrow {
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .section-title {
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 500;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      max-width: 580px;
+      font-size: 0.9375rem;
+      line-height: 1.65;
+      color: var(--text-soft);
+      font-weight: 400;
+    }
+
+    /* ================= 1. HERO SECTION ================= */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      min-height: 100dvh;
+      width: 100%;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: calc(120px + var(--safe-top)) clamp(20px, 5vw, 64px) calc(48px + var(--safe-bottom));
+      background: #08090b;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 40%;
+      z-index: 1;
+      filter: brightness(0.72) contrast(1.04) saturate(0.88);
+      will-change: transform;
+    }
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      z-index: 2;
+      background:
+        linear-gradient(to top, rgba(11, 12, 14, 0.98) 0%, rgba(11, 12, 14, 0.62) 42%, rgba(11, 12, 14, 0.34) 100%),
+        linear-gradient(to right, rgba(11, 12, 14, 0.72) 0%, rgba(11, 12, 14, 0.12) 60%, transparent 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 4;
+      width: min(1240px, 100%);
+      margin: 0 auto;
+    }
+    .hero-meta {
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+    .hero-title {
+      font-size: clamp(2.6rem, 6.2vw, 5.2rem);
+      font-weight: 500;
+      letter-spacing: -0.035em;
+      line-height: 1.02;
+      color: var(--text);
+      margin-bottom: 16px;
+    }
+    .hero-desc {
+      max-width: 580px;
+      font-size: clamp(0.95rem, 1.25vw, 1.0625rem);
+      line-height: 1.65;
+      color: rgba(243, 242, 238, 0.8);
+      font-weight: 300;
+      margin-bottom: 28px;
+    }
+    .hero-cta-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 44px;
+    }
+    .btn-solid {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 6px;
+      background: var(--text);
+      color: var(--bg);
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: background 0.2s ease, transform 0.2s ease;
+    }
+    .btn-solid:hover { background: var(--accent); transform: translateY(-1px); }
+    .btn-outline {
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 11px 22px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      font-size: 0.84rem;
+      font-weight: 500;
+      transition: background 0.2s ease, border-color 0.2s ease;
+    }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.1); }
+
+    /* Minimal Hairline Metrics Row */
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      border-top: 1px solid var(--line-strong);
+      padding-top: 22px;
+      gap: 20px;
+    }
+    .metric-item small {
+      display: block;
+      font-size: 0.7rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .metric-item strong {
+      font-size: clamp(1rem, 1.45vw, 1.25rem);
+      font-weight: 500;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+
+    /* Hero text stays luminous white over the architectural photo */
+    .hero .hero-meta { color: #e2cfa9; }
+    .hero .hero-title { color: #ffffff; }
+    .hero .hero-desc { color: rgba(255, 255, 255, 0.86); }
+    .hero .btn-solid { background: #ffffff; color: #111318; }
+    .hero .btn-solid:hover { background: #e2cfa9; color: #111318; }
+    .hero .btn-outline { background: rgba(255, 255, 255, 0.12); border-color: rgba(255, 255, 255, 0.34); color: #ffffff; }
+    .hero .btn-outline:hover { background: rgba(255, 255, 255, 0.22); }
+    .hero .hero-metrics { border-top-color: rgba(255, 255, 255, 0.26); }
+    .hero .metric-item small { color: rgba(255, 255, 255, 0.66); }
+    .hero .metric-item strong { color: #ffffff; }
+
+    /* ================= 2. PROJECT AT A GLANCE (FLOATING ELEVATED WHITE CARDS) ================= */
+    .viewport-fixed-video {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      height: 100dvh;
+      object-fit: cover;
+      object-position: center;
+      z-index: 0;
+      pointer-events: none;
+      opacity: 0;
+      filter: blur(4px);
+      transform: scale(1.04);
+      transition: opacity 0.22s linear;
+    }
+    .viewport-fixed-video.is-active {
+      opacity: 1;
+    }
+    .hero,
+    .gallery-section,
+    .nearby-section,
+    .enquire-section,
+    footer {
+      position: relative;
+      z-index: 2;
+    }
+    .sec-has-video {
+      position: relative;
+      z-index: 1;
+      overflow: hidden;
+      background: transparent !important;
+      padding-top: clamp(104px, 11vh, 128px);
+    }
+    .sec-has-video > .container {
+      position: relative;
+      z-index: 3;
+      background: transparent;
+    }
+    .sec-has-video .section-eyebrow {
+      color: #f4dfb4;
+      font-weight: 600;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.6);
+    }
+    .sec-has-video .section-title {
+      color: #ffffff;
+      text-shadow: 0 2px 18px rgba(0, 0, 0, 0.6);
+    }
+    .sec-has-video .section-sub {
+      color: rgba(255, 255, 255, 0.92);
+      font-weight: 450;
+      text-shadow: 0 1px 14px rgba(0, 0, 0, 0.62);
+    }
+    .sec-has-video .spec-card,
+    .sec-has-video .amenity-card {
+      background: rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.34);
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+    }
+    .sec-has-video .amenity-card {
+      background: rgba(10, 14, 22, 0.46);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.32);
+    }
+    .sec-has-video .spec-card:hover {
+      background: rgba(255, 255, 255, 0.24);
+      border-color: rgba(255, 255, 255, 0.56);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.26);
+    }
+    .sec-has-video .amenity-card:hover {
+      background: rgba(10, 14, 22, 0.60);
+      border-color: rgba(255, 255, 255, 0.38);
+      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.40);
+    }
+    .sec-has-video .spec-card.accent-card {
+      background: rgba(17, 19, 24, 0.34);
+      border-color: rgba(255, 255, 255, 0.36);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.28);
+    }
+    .sec-has-video .spec-label {
+      color: rgba(255, 255, 255, 0.82);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+    }
+    .sec-has-video .spec-value,
+    .sec-has-video .amenity-card h3 {
+      color: #ffffff;
+      text-shadow: 0 1px 10px rgba(0, 0, 0, 0.5);
+    }
+    .sec-has-video .amenity-card p {
+      color: rgba(255, 255, 255, 0.88);
+      text-shadow: 0 1px 8px rgba(0, 0, 0, 0.45);
+    }
+    .sec-has-video .amenity-icon {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.36);
+      color: #f4dfb4;
+    }
+    .specs-section {
+      background: var(--bg);
+      overflow: hidden;
+      position: relative;
+    }
+    .specs-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 18px;
+    }
+    .spec-card {
+      padding: 26px 24px;
+      background: #ffffff;
+      border-radius: 12px;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      /* Use CSS `translate` (separate from GSAP `transform`) so hover lift never conflicts with scroll animations! */
+      transition: translate 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      will-change: transform, opacity;
+    }
+    .spec-card:hover {
+      translate: 0 -6px;
+      box-shadow: var(--shadow-card-hover);
+      border-color: rgba(154, 123, 79, 0.38);
+    }
+    .spec-card.span-2 { grid-column: span 2; }
+    .spec-card.accent-card {
+      background: #14171d;
+      border-color: #14171d;
+      box-shadow: 0 18px 38px rgba(17, 24, 39, 0.22);
+    }
+    .spec-card.accent-card .spec-value { color: #ffffff; }
+    .spec-label {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .spec-value {
+      font-size: 1.06rem;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+      line-height: 1.4;
+      color: var(--text);
+    }
+    .spec-card.accent-card .spec-label { color: #e2cfa9; }
+
+    /* ================= 3. 3D ROTATING GALLERY + INDEX ================= */
+    .gallery-section {
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+    .gallery-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+    }
+    .carousel-nav {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .car-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: transparent;
+      color: var(--text);
+      font-size: 1.05rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .car-btn:hover { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .carousel-stage {
+      position: relative;
+      width: 100%;
+      height: clamp(300px, 44vw, 470px);
+      perspective: 1400px;
+      margin-bottom: 24px;
+      user-select: none;
+    }
+    .carousel-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+    }
+    .c-slide {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      width: min(680px, 84vw);
+      height: clamp(250px, 38vw, 430px);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      box-shadow: 0 24px 60px rgba(17, 19, 24, 0.16);
+      cursor: pointer;
+      transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.55s ease, filter 0.55s ease;
+      will-change: transform, opacity;
+    }
+    .c-slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .c-caption {
+      position: absolute;
+      left: 16px;
+      bottom: 14px;
+      padding: 5px 12px;
+      border-radius: 4px;
+      background: rgba(255, 255, 255, 0.9);
+      backdrop-filter: blur(8px);
+      border: 1px solid var(--line);
+      color: var(--text);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .thumb-row {
+      display: grid;
+      grid-template-columns: repeat(8, 1fr);
+      gap: 8px;
+      margin-bottom: 36px;
+    }
+    .thumb-item {
+      padding: 0;
+      border: 1.5px solid transparent;
+      border-radius: 6px;
+      overflow: hidden;
+      height: 62px;
+      cursor: pointer;
+      background: #e9e9e5;
+      opacity: 0.55;
+      transition: opacity 0.25s ease, border-color 0.25s ease;
+    }
+    .thumb-item img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-item:hover { opacity: 0.9; }
+    .thumb-item.active { opacity: 1; border-color: var(--text); }
+
+    .index-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+    }
+    .index-tile {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      cursor: pointer;
+      background: #ffffff;
+      transition: translate 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease;
+      will-change: transform, opacity;
+    }
+    .index-tile:hover { translate: 0 -5px; box-shadow: var(--shadow-card-hover); }
+    .index-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1), filter 0.35s ease;
+      filter: brightness(0.92);
+    }
+    .index-tile:hover img { transform: scale(1.06); filter: brightness(1); }
+
+    /* ================= 4. FEATURES & AMENITIES ================= */
+    .amenities-section {
+      background: var(--bg);
+      overflow: hidden;
+      position: relative;
+    }
+    .amenities-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+    .amenity-card {
+      padding: 26px 24px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      transition: translate 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      will-change: transform, opacity;
+    }
+    .amenity-card:hover {
+      background: var(--bg-hover);
+      border-color: rgba(154, 123, 79, 0.38);
+      box-shadow: var(--shadow-card-hover);
+      translate: 0 -6px;
+    }
+    .amenity-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: #f5f2ec;
+      border: 1px solid rgba(154, 123, 79, 0.22);
+      color: var(--accent);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .amenity-card h3 {
+      font-size: 0.95rem;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 5px;
+    }
+    .amenity-card p {
+      font-size: 0.83rem;
+      line-height: 1.55;
+      color: var(--muted);
+    }
+
+    /* ================= 5. CLOSE AT HAND ================= */
+    .nearby-section { background: var(--bg-elevated); }
+    .nearby-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 14px;
+    }
+    .nearby-card {
+      padding: 22px 20px;
+      border-radius: 12px;
+      background: var(--bg-card);
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transition: translate 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s ease, border-color 0.28s ease;
+      will-change: transform, opacity;
+    }
+    .nearby-card:hover {
+      border-color: rgba(154, 123, 79, 0.38);
+      box-shadow: var(--shadow-card-hover);
+      translate: 0 -6px;
+    }
+    .nearby-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: var(--accent);
+    }
+    .nearby-card-top span {
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .nearby-card h3 {
+      font-size: 0.92rem;
+      font-weight: 500;
+      line-height: 1.4;
+      color: var(--text);
+    }
+
+    /* ================= 6. ENQUIRE SECTION ================= */
+    .enquire-section {
+      position: relative;
+      overflow: hidden;
+      clip-path: inset(0);
+      background: var(--bg);
+    }
+    .enquire-section::before { display: none; }
+    .enquire-grid {
+      position: relative;
+      z-index: 2;
+      width: min(1240px, 100%);
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: clamp(32px, 5vw, 72px);
+      align-items: start;
+    }
+    .contact-list {
+      margin-top: 28px;
+      display: grid;
+      gap: 16px;
+      border-top: 1px solid var(--line);
+      padding-top: 24px;
+    }
+    .contact-row {
+      text-decoration: none;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      color: var(--text);
+    }
+    .contact-row small {
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+    }
+    .contact-row span {
+      font-size: 0.95rem;
+      color: var(--text);
+      transition: color 0.2s ease;
+    }
+    a.contact-row:hover span { color: var(--accent); }
+
+    .enquire-form-wrap {
+      padding: clamp(24px, 3vw, 36px);
+      border-radius: 14px;
+      background: #ffffff;
+      border: 1px solid var(--line);
+      box-shadow: var(--shadow-card-hover);
+    }
+    .enquire-form {
+      display: grid;
+      gap: 16px;
+    }
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .field label {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .field input,
+    .field textarea {
+      width: 100%;
+      padding: 12px 13px;
+      border-radius: 6px;
+      border: 1px solid var(--line-strong);
+      background: #ffffff;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease;
+    }
+    .field input:focus,
+    .field textarea:focus {
+      border-color: var(--text);
+    }
+    .field textarea { min-height: 112px; resize: vertical; }
+    .submit-btn {
+      border: none;
+      width: 100%;
+      padding: 13px 20px;
+      border-radius: 6px;
+      background: var(--text);
+      color: var(--bg);
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .submit-btn:hover { background: var(--accent); }
+    .form-status {
+      display: none;
+      padding: 10px 12px;
+      border-radius: 6px;
+      background: #f0f7f2;
+      border: 1px solid #b6dec2;
+      color: #166534;
+      font-size: 0.82rem;
+    }
+
+    footer {
+      border-top: 1px solid var(--line);
+      background: var(--bg-elevated);
+      padding: 28px clamp(20px, 5vw, 64px) calc(28px + var(--safe-bottom));
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+
+    /* ================= FULLSCREEN LIGHTBOX ================= */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 2000;
+      background: rgba(8, 9, 11, 0.96);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+    .lightbox.is-open { display: flex; }
+    .lightbox img {
+      max-width: min(1140px, 92vw);
+      max-height: 84vh;
+      border-radius: 8px;
+      border: 1px solid var(--line-strong);
+    }
+    .lb-btn {
+      position: absolute;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 1.15rem;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+    }
+    .lb-btn:hover { background: var(--text); color: var(--bg); }
+    .lb-close { top: 20px; right: 20px; }
+    .lb-prev { left: 20px; top: 50%; transform: translateY(-50%); }
+    .lb-next { right: 20px; top: 50%; transform: translateY(-50%); }
+
+    /* ================= MINIMAL FLOATING CHAT TRAY ================= */
+    .chat-anchor {
+      position: fixed;
+      right: calc(20px + var(--safe-right));
+      bottom: calc(20px + var(--safe-bottom));
+      z-index: 1250;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      pointer-events: none;
+    }
+    .chat-tray {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(14px) scale(0.95);
+      transform-origin: bottom right;
+      pointer-events: none;
+      transition: opacity 0.22s ease, transform 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .chat-anchor.is-open .chat-tray { opacity: 1; transform: translateY(0) scale(1); pointer-events: auto; }
+    .chat-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 15px;
+      border-radius: 999px;
+      background: #ffffff;
+      border: 1px solid var(--line-strong);
+      color: var(--text);
+      font-size: 0.8rem;
+      font-weight: 500;
+      text-decoration: none;
+      box-shadow: 0 10px 26px rgba(17, 19, 24, 0.12);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .chat-item:hover { background: var(--bg-elevated); border-color: var(--text); }
+    .chat-fab {
+      pointer-events: auto;
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      border: 1px solid var(--line-strong);
+      background: var(--text);
+      color: #ffffff;
+      box-shadow: 0 10px 26px rgba(17, 19, 24, 0.22);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .chat-fab:hover, .chat-anchor.is-open .chat-fab { background: var(--accent); color: #ffffff; border-color: var(--accent); }
+    .chat-fab .c-close { display: none; }
+    .chat-anchor.is-open .chat-fab .c-open { display: none; }
+    .chat-anchor.is-open .chat-fab .c-close { display: block; }
+
+    /* ================= RESPONSIVE ================= */
+    @media (max-width: 980px) {
+      .hero-metrics, .specs-grid, .nearby-grid, .index-grid { grid-template-columns: repeat(2, 1fr); }
+      .amenities-grid { grid-template-columns: repeat(2, 1fr); }
+      .thumb-row { grid-template-columns: repeat(4, 1fr); }
+      .enquire-grid { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 640px) {
+      .nav-link-back { display: none; }
+      .hero-metrics, .specs-grid, .amenities-grid, .nearby-grid, .form-row { grid-template-columns: 1fr; }
+      .spec-card.span-2 { grid-column: span 1; }
+      .c-slide { width: 88vw; height: 240px; }
+      .carousel-stage { height: 270px; }
+      .thumb-item { height: 50px; }
+      .index-grid { grid-template-columns: repeat(2, 1fr); gap: 8px; }
+      .hero { padding-bottom: 42px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="scroll-bar" id="scrollBar"></div>
+
+  <!-- True Viewport-Fixed High-Resolution Background Images (2560x1440 2K QHD, outside GSAP pin-spacers) -->
+  <img class="viewport-fixed-video" id="fixedVidSpecs" src="specs-bg-hd.jpg" alt="" aria-hidden="true" decoding="async" />
+  <img class="viewport-fixed-video" id="fixedVidAmenities" src="amenities-bg-hd.jpg" alt="" aria-hidden="true" decoding="async" />
+
+  <!-- Backdrop behind slide-down navbar -->
+  <div class="nav-backdrop" id="navBackdrop"></div>
+
+  <!-- Slide-Down Top Navbar (Same as jbs2.html home page) -->
+  <nav class="slide-top-nav" id="slideTopNav" aria-label="Main Navigation" aria-hidden="true">
+    <div class="slide-nav-inner">
+      <div class="slide-nav-header">
+        <a href="jbs2.html" class="brand" data-nav-link>
+          <img
+            src="https://jbsholdingsbd.com/wp-content/uploads/2022/11/cropped-jbsss-192x192.png"
+            alt="JBS Holdings Ltd."
+            class="brand-logo-icon"
+          >
+          <span class="brand-text-wrap">
+            <span class="brand-title-main">JBS</span>
+            <span class="brand-title-sub">HOLDINGS LTD.</span>
+          </span>
+        </a>
+      </div>
+      <ul class="nav-links">
+        <li><a href="jbs2.html" data-nav-link>Home</a></li>
+        <li><a href="#overview" data-nav-link>Overview</a></li>
+        <li><a href="#specs" data-nav-link>Specifications</a></li>
+        <li><a href="#gallery" data-nav-link>Gallery</a></li>
+        <li><a href="#amenities" data-nav-link>Amenities</a></li>
+        <li><a href="#nearby" data-nav-link>Location</a></li>
+      </ul>
+      <button class="nav-cta" id="navBookTourBtn" type="button">Book Tour</button>
+    </div>
+  </nav>
+
+  <!-- Fixed Bottom-Left 3-Line Menu Toggle Button -->
+  <button
+    type="button"
+    class="menu-toggle-fab"
+    id="menuToggleFab"
+    aria-label="Toggle navigation menu"
+    aria-expanded="false"
+    aria-controls="slideTopNav"
+  >
+    <span class="hamburger-lines" aria-hidden="true">
+      <span></span>
+      <span></span>
+      <span></span>
+    </span>
+  </button>
+
+  <!-- ================= 1. HERO ================= -->
+  <section class="hero" id="overview">
+    <img class="hero-bg" id="heroBg" src="https://jbsholdingsbd.com/wp-content/uploads/2024/04/04-3.png" alt="JBS MIDORI in Bashundhara R/A">
+    <div class="hero-scrim" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="hero-meta hero-reveal">Bashundhara R/A &middot; Block-L &middot; Residential</div>
+      <h1 class="hero-title hero-reveal">JBS MIDORI</h1>
+      <p class="hero-desc hero-reveal">
+        A refined single-unit-per-floor residence in Bashundhara R/A, combining classic proportions, natural North-facing ventilation, and Japanese construction discipline.
+      </p>
+
+      <div class="hero-cta-row hero-reveal">
+        <a href="#enquire" class="btn-solid">Schedule a Site Visit</a>
+        <a href="#gallery" class="btn-outline">View Gallery</a>
+      </div>
+
+      <div class="hero-metrics hero-reveal">
+        <div class="metric-item">
+          <small>Apartment Size</small>
+          <strong>1,825 Sq. Ft.</strong>
+        </div>
+        <div class="metric-item">
+          <small>Building Height</small>
+          <strong>G + 9 (10 Floors)</strong>
+        </div>
+        <div class="metric-item">
+          <small>Configuration</small>
+          <strong>3 Beds, 4 Baths</strong>
+        </div>
+        <div class="metric-item">
+          <small>Handover</small>
+          <strong>March, 2026</strong>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 2. SPECIFICATIONS ================= -->
+  <section class="section specs-section sec-has-video" id="specs">
+    <div class="container">
+      <span class="section-eyebrow">Project At A Glance</span>
+      <h2 class="section-title">Specifications</h2>
+      <p class="section-sub">Key structural, spatial, and delivery details for JBS MIDORI at Plot-187, Road-01, Block-L, Bashundhara R/A.</p>
+
+      <div class="specs-grid" id="specsGrid">
+        <article class="spec-card">
+          <span class="spec-label">Project Name</span>
+          <span class="spec-value">JBS MIDORI</span>
+        </article>
+        <article class="spec-card span-2">
+          <span class="spec-label">Address</span>
+          <span class="spec-value">Plot-187, Road-01, Block-L, Bashundhara R/A, Dhaka</span>
+        </article>
+        <article class="spec-card">
+          <span class="spec-label">Land Area</span>
+          <span class="spec-value">5 Katha</span>
+        </article>
+        <article class="spec-card">
+          <span class="spec-label">Facing</span>
+          <span class="spec-value">North</span>
+        </article>
+        <article class="spec-card">
+          <span class="spec-label">Building Height</span>
+          <span class="spec-value">G + 9 (10 Storied Building)</span>
+        </article>
+        <article class="spec-card">
+          <span class="spec-label">Building Type</span>
+          <span class="spec-value">Residential</span>
+        </article>
+        <article class="spec-card">
+          <span class="spec-label">Unit per Floor</span>
+          <span class="spec-value">Single Unit / Each Floor</span>
+        </article>
+        <article class="spec-card">
+          <span class="spec-label">Total Apartments</span>
+          <span class="spec-value">9 Units</span>
+        </article>
+        <article class="spec-card">
+          <span class="spec-label">Parking</span>
+          <span class="spec-value">9 Dedicated Slots</span>
+        </article>
+        <article class="spec-card">
+          <span class="spec-label">Apartment Size</span>
+          <span class="spec-value">1,825 Sq. Ft. (approx.)</span>
+        </article>
+        <article class="spec-card">
+          <span class="spec-label">Handover</span>
+          <span class="spec-value">March, 2026</span>
+        </article>
+        <article class="spec-card span-2 accent-card">
+          <span class="spec-label">Interior Arrangement</span>
+          <span class="spec-value">3 Beds, 4 Baths, Living, Dining, Kitchen &amp; 3 Verandas</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 3. GALLERY ================= -->
+  <section class="section gallery-section" id="gallery">
+    <div class="container">
+      <div class="gallery-head">
+        <div>
+          <span class="section-eyebrow">Gallery</span>
+          <h2 class="section-title">Visual Perspectives</h2>
+          <p class="section-sub">Exterior elevations, terraces, and architectural views. Select any frame to inspect in fullscreen.</p>
+        </div>
+        <div class="carousel-nav">
+          <button type="button" class="car-btn" id="carPrev" aria-label="Previous">&#8592;</button>
+          <button type="button" class="car-btn" id="carNext" aria-label="Next">&#8594;</button>
+        </div>
+      </div>
+
+      <div class="carousel-stage" id="carouselStage">
+        <div class="carousel-track" id="carouselTrack"></div>
+      </div>
+
+      <div class="thumb-row" id="thumbRow"></div>
+      <div class="index-grid" id="indexGrid"></div>
+    </div>
+  </section>
+
+  <!-- ================= 4. AMENITIES ================= -->
+  <section class="section amenities-section sec-has-video" id="amenities">
+    <div class="container">
+      <span class="section-eyebrow">Feature &amp; Amenities</span>
+      <h2 class="section-title">Building Facilities</h2>
+      <p class="section-sub">Essential shared spaces and reliable international-grade systems integrated into everyday residence life.</p>
+
+      <div class="amenities-grid" id="amenitiesGrid">
+        <article class="amenity-card">
+          <div class="amenity-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
+          <div><h3>Community Space</h3><p>Dedicated resident lounge for gatherings and quiet leisure.</p></div>
+        </article>
+        <article class="amenity-card">
+          <div class="amenity-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"/></svg></div>
+          <div><h3>BBQ Zone</h3><p>Private rooftop grilling corner for family evenings.</p></div>
+        </article>
+        <article class="amenity-card">
+          <div class="amenity-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 22V12"/><path d="M12 12C7 12 4 9 4 4c5 0 8 3 8 8Z"/><path d="M12 12c5 0 8-3 8-8-5 0-8 3-8 8Z"/></svg></div>
+          <div><h3>Greenery</h3><p>Integrated planters and landscaped terraces across levels.</p></div>
+        </article>
+        <article class="amenity-card">
+          <div class="amenity-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2"/></svg></div>
+          <div><h3>Open Terrace</h3><p>Breezy open-air terrace bringing natural daylight inside.</p></div>
+        </article>
+        <article class="amenity-card">
+          <div class="amenity-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg></div>
+          <div><h3>Kids Play Zone</h3><p>Safe, enclosed play area designed for young families.</p></div>
+        </article>
+        <article class="amenity-card">
+          <div class="amenity-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="m10 9 2-2 2 2m-4 6 2 2 2-2"/></svg></div>
+          <div><h3>Korean Lift</h3><p>Smooth, quiet imported Korean passenger elevator.</p></div>
+        </article>
+        <article class="amenity-card">
+          <div class="amenity-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg></div>
+          <div><h3>UK Origin Generator</h3><p>Dependable full-backup power generator from the UK.</p></div>
+        </article>
+        <article class="amenity-card">
+          <div class="amenity-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9.59 4.59A2 2 0 1 1 11 8H2m10.59 11.41A2 2 0 1 0 14 16H2m15.73-8.27A2.5 2.5 0 1 1 19.5 12H2"/></svg></div>
+          <div><h3>Cross Ventilation</h3><p>North-facing planning maximizing continuous fresh airflow.</p></div>
+        </article>
+        <article class="amenity-card">
+          <div class="amenity-icon"><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg></div>
+          <div><h3>Central Water Purifier</h3><p>Building-wide filtration for clean water across every unit.</p></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 5. CLOSE AT HAND ================= -->
+  <section class="section nearby-section" id="nearby">
+    <div class="container">
+      <span class="section-eyebrow">Close At Hand</span>
+      <h2 class="section-title">Neighborhood &amp; Access</h2>
+      <p class="section-sub">Well-positioned in Bashundhara R/A Block-L near healthcare, education, banking, and major Dhaka transit links.</p>
+
+      <div class="nearby-grid" id="nearbyGrid">
+        <article class="nearby-card">
+          <div class="nearby-card-top">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            <span>Healthcare</span>
+          </div>
+          <h3>Hospital &amp; Health Center</h3>
+        </article>
+        <article class="nearby-card">
+          <div class="nearby-card-top">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+            <span>Education</span>
+          </div>
+          <h3>Reputed School, College &amp; Universities</h3>
+        </article>
+        <article class="nearby-card">
+          <div class="nearby-card-top">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><line x1="3" y1="22" x2="21" y2="22"/><line x1="6" y1="18" x2="6" y2="11"/><line x1="12" y1="18" x2="12" y2="11"/><line x1="18" y1="18" x2="18" y2="11"/><polygon points="12 2 20 7 4 7"/></svg>
+            <span>Finance</span>
+          </div>
+          <h3>Reputed Bank &amp; Insurance</h3>
+        </article>
+        <article class="nearby-card">
+          <div class="nearby-card-top">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>
+            <span>Aviation</span>
+          </div>
+          <h3>Hazrat Shahjalal International Airport</h3>
+        </article>
+        <article class="nearby-card">
+          <div class="nearby-card-top">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="16" rx="2"/><path d="M4 11h16M12 3v8m-4 8-2 3m10-3 2 3"/></svg>
+            <span>Transit</span>
+          </div>
+          <h3>Metro Railway Station</h3>
+        </article>
+        <article class="nearby-card">
+          <div class="nearby-card-top">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+            <span>Community</span>
+          </div>
+          <h3>Mosque</h3>
+        </article>
+        <article class="nearby-card">
+          <div class="nearby-card-top">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 6v6m7-6v6M2 12h19.6M18 18h3s.5-1.7.8-2.8c.1-.4.2-.8.2-1.2 0-.4-.1-.8-.2-1.2l-1.4-5C20.1 6.8 19.1 6 18 6H4a2 2 0 0 0-2 2v10h3"/><circle cx="7" cy="18" r="2"/><circle cx="16" cy="18" r="2"/></svg>
+            <span>Commute</span>
+          </div>
+          <h3>Bus Stand</h3>
+        </article>
+        <article class="nearby-card">
+          <div class="nearby-card-top">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4ZM3 6h18"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+            <span>Retail</span>
+          </div>
+          <h3>Shopping Complex</h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 6. ENQUIRE ================= -->
+  <section class="section enquire-section" id="enquire">
+    <div class="enquire-grid">
+      <div>
+        <span class="section-eyebrow">Private Viewing</span>
+        <h2 class="section-title">Enquire About JBS MIDORI</h2>
+        <p class="section-sub">Request floor plans, availability, or arrange a private visit to Plot-187, Road-01, Block-L, Bashundhara R/A.</p>
+
+        <div class="contact-list">
+          <a class="contact-row" href="tel:+8801313717474">
+            <small>Phone</small>
+            <span>+88 01313 71 74 74</span>
+          </a>
+          <a class="contact-row" href="tel:+8801755660680">
+            <small>Sales Hotline</small>
+            <span>01755 660 680</span>
+          </a>
+          <a class="contact-row" href="mailto:jbsholdingsbd@gmail.com">
+            <small>Email</small>
+            <span>jbsholdingsbd@gmail.com</span>
+          </a>
+          <div class="contact-row">
+            <small>Project Address</small>
+            <span>Plot-187, Road-01, Block-L, Bashundhara R/A, Dhaka</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="enquire-form-wrap">
+        <form class="enquire-form" id="midoriForm">
+          <div class="form-row">
+            <div class="field">
+              <label for="fName">Full Name</label>
+              <input id="fName" type="text" placeholder="Your name" required />
+            </div>
+            <div class="field">
+              <label for="fPhone">Phone</label>
+              <input id="fPhone" type="tel" placeholder="+880 1XXX-XXXXXX" required />
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="fEmail">Email</label>
+              <input id="fEmail" type="email" placeholder="you@example.com" />
+            </div>
+            <div class="field">
+              <label for="fProject">Project</label>
+              <input id="fProject" type="text" value="JBS MIDORI" readonly />
+            </div>
+          </div>
+          <div class="field">
+            <label for="fMsg">Message</label>
+            <textarea id="fMsg" placeholder="Preferred floor, pricing enquiry, or site visit date..." required></textarea>
+          </div>
+          <button type="submit" class="submit-btn">Submit Enquiry</button>
+          <div class="form-status" id="midoriStatus">Thank you. Our property advisor will contact you shortly.</div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <span>&copy; 2026 JBS Holdings Ltd. &mdash; All rights reserved.</span>
+    <span>JBS MIDORI &middot; Bashundhara R/A, Dhaka</span>
+  </footer>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-label="Image Lightbox">
+    <button type="button" class="lb-btn lb-close" id="lbClose" aria-label="Close">&times;</button>
+    <button type="button" class="lb-btn lb-prev" id="lbPrev" aria-label="Previous">&#8592;</button>
+    <img id="lbImg" src="" alt="JBS MIDORI View">
+    <button type="button" class="lb-btn lb-next" id="lbNext" aria-label="Next">&#8594;</button>
+  </div>
+
+  <!-- Minimal Floating Chat Tray -->
+  <div class="chat-anchor" id="chatAnchor">
+    <div class="chat-tray">
+      <a class="chat-item" href="https://wa.me/8801313717474" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a class="chat-item" href="https://t.me/jbsholdingsbd" target="_blank" rel="noopener noreferrer">Telegram</a>
+    </div>
+    <button type="button" class="chat-fab" id="chatFab" aria-label="Quick Contact">
+      <svg class="c-open" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <svg class="c-close" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 6 6 18M6 6l12 12"/></svg>
+    </button>
+  </div>
+
+  <script>
+    const MIDORI_IMAGES = [
+      { url: 'https://jbsholdingsbd.com/wp-content/uploads/2024/04/04-3.png', label: 'Front Elevation' },
+      { url: 'https://jbsholdingsbd.com/wp-content/uploads/2024/04/02.png', label: 'Perspective View' },
+      { url: 'https://jbsholdingsbd.com/wp-content/uploads/2024/04/03.png', label: 'Side Facade' },
+      { url: 'https://jbsholdingsbd.com/wp-content/uploads/2024/04/04.png', label: 'North View' },
+      { url: 'https://jbsholdingsbd.com/wp-content/uploads/2024/04/05.png', label: 'Terrace Detail' },
+      { url: 'https://jbsholdingsbd.com/wp-content/uploads/2024/04/06.png', label: 'Evening View' },
+      { url: 'https://jbsholdingsbd.com/wp-content/uploads/2024/04/07.png', label: 'Rooftop Space' },
+      { url: 'https://jbsholdingsbd.com/wp-content/uploads/2024/04/08.png', label: 'Aerial View' }
+    ];
+
+    const track = document.getElementById('carouselTrack');
+    const thumbRow = document.getElementById('thumbRow');
+    const indexGrid = document.getElementById('indexGrid');
+    let activeIdx = 0;
+    let autoTimer = null;
+
+    MIDORI_IMAGES.forEach((item, idx) => {
+      const slide = document.createElement('div');
+      slide.className = 'c-slide';
+      slide.innerHTML = `<img src="${item.url}" alt="${item.label}" loading="lazy"><span class="c-caption">0${idx + 1} / ${item.label}</span>`;
+      slide.addEventListener('click', () => {
+        if (idx === activeIdx) openLightbox(idx);
+        else { activeIdx = idx; updateCarousel(); resetAuto(); }
+      });
+      track.appendChild(slide);
+
+      const thumb = document.createElement('button');
+      thumb.type = 'button';
+      thumb.className = 'thumb-item' + (idx === 0 ? ' active' : '');
+      thumb.innerHTML = `<img src="${item.url}" alt="${item.label}" loading="lazy">`;
+      thumb.addEventListener('click', () => { activeIdx = idx; updateCarousel(); resetAuto(); });
+      thumbRow.appendChild(thumb);
+
+      const tile = document.createElement('div');
+      tile.className = 'index-tile';
+      tile.innerHTML = `<img src="${item.url}" alt="${item.label}" loading="lazy">`;
+      tile.addEventListener('click', () => openLightbox(idx));
+      indexGrid.appendChild(tile);
+    });
+
+    const slides = Array.from(track.querySelectorAll('.c-slide'));
+    const thumbs = Array.from(thumbRow.querySelectorAll('.thumb-item'));
+
+    function updateCarousel() {
+      const n = slides.length;
+      const narrow = window.innerWidth <= 640;
+      slides.forEach((slide, i) => {
+        let d = i - activeIdx;
+        if (d > n / 2) d -= n;
+        if (d < -n / 2) d += n;
+        const abs = Math.abs(d);
+        const tx = d * (narrow ? 54 : 300);
+        const tz = -abs * 180;
+        const rotY = Math.max(-42, Math.min(42, -d * 24));
+        const sc = abs === 0 ? 1 : (abs === 1 ? 0.8 : 0.64);
+        slide.style.transform = `translate(-50%, -50%) translate3d(${tx}px, 0, ${tz}px) rotateY(${rotY}deg) scale(${sc})`;
+        slide.style.opacity = abs <= 2 ? (abs === 0 ? '1' : abs === 1 ? '0.68' : '0.28') : '0';
+        slide.style.zIndex = String(20 - abs);
+        slide.style.filter = abs === 0 ? 'none' : 'brightness(0.62)';
+        slide.style.pointerEvents = abs <= 2 ? 'auto' : 'none';
+      });
+      thumbs.forEach((t, i) => t.classList.toggle('active', i === activeIdx));
+    }
+
+    function stepCarousel(dir) {
+      activeIdx = (activeIdx + dir + slides.length) % slides.length;
+      updateCarousel();
+    }
+    function resetAuto() {
+      clearInterval(autoTimer);
+      autoTimer = setInterval(() => stepCarousel(1), 4000);
+    }
+
+    document.getElementById('carPrev').addEventListener('click', () => { stepCarousel(-1); resetAuto(); });
+    document.getElementById('carNext').addEventListener('click', () => { stepCarousel(1); resetAuto(); });
+    const stage = document.getElementById('carouselStage');
+    stage.addEventListener('mouseenter', () => clearInterval(autoTimer));
+    stage.addEventListener('mouseleave', resetAuto);
+    window.addEventListener('resize', updateCarousel);
+    updateCarousel();
+    resetAuto();
+
+    // Lightbox
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lbImg');
+    let lbIdx = 0;
+    function openLightbox(idx) {
+      lbIdx = idx;
+      lbImg.src = MIDORI_IMAGES[lbIdx].url;
+      lightbox.classList.add('is-open');
+    }
+    function stepLightbox(dir) {
+      lbIdx = (lbIdx + dir + MIDORI_IMAGES.length) % MIDORI_IMAGES.length;
+      lbImg.src = MIDORI_IMAGES[lbIdx].url;
+    }
+    document.getElementById('lbClose').addEventListener('click', () => lightbox.classList.remove('is-open'));
+    document.getElementById('lbPrev').addEventListener('click', () => stepLightbox(-1));
+    document.getElementById('lbNext').addEventListener('click', () => stepLightbox(1));
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) lightbox.classList.remove('is-open'); });
+    window.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('is-open')) return;
+      if (e.key === 'Escape') lightbox.classList.remove('is-open');
+      if (e.key === 'ArrowRight') stepLightbox(1);
+      if (e.key === 'ArrowLeft') stepLightbox(-1);
+    });
+
+    // ================= BOTTOM-LEFT 3-LINE MENU -> SLIDE-DOWN TOP NAVBAR (SAME AS JBS2.HTML) =================
+    const menuToggleFab = document.getElementById('menuToggleFab');
+    const slideTopNav = document.getElementById('slideTopNav');
+    const navBackdrop = document.getElementById('navBackdrop');
+    const navBookTourBtn = document.getElementById('navBookTourBtn');
+
+    function setNavMenuOpen(open) {
+      if (window.innerWidth > 920) return;
+      menuToggleFab.classList.toggle('is-open', open);
+      slideTopNav.classList.toggle('is-open', open);
+      navBackdrop.classList.toggle('is-open', open);
+      menuToggleFab.setAttribute('aria-expanded', String(open));
+      slideTopNav.setAttribute('aria-hidden', String(!open));
+    }
+
+    menuToggleFab.addEventListener('click', () => {
+      const isOpen = slideTopNav.classList.contains('is-open');
+      setNavMenuOpen(!isOpen);
+    });
+    navBackdrop.addEventListener('click', () => setNavMenuOpen(false));
+    document.querySelectorAll('[data-nav-link]').forEach((link) => {
+      link.addEventListener('click', () => setNavMenuOpen(false));
+    });
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && slideTopNav.classList.contains('is-open')) {
+        setNavMenuOpen(false);
+      }
+    });
+    navBookTourBtn.addEventListener('click', () => {
+      setNavMenuOpen(false);
+      document.getElementById('enquire').scrollIntoView({ behavior: 'smooth' });
+    });
+
+    // True Viewport-Fixed Background Video Switcher (immune to GSAP pin-spacer transforms)
+    const fixedVidSpecs = document.getElementById('fixedVidSpecs');
+    const fixedVidAmenities = document.getElementById('fixedVidAmenities');
+    const specsEl = document.getElementById('specs');
+    const amenitiesEl = document.getElementById('amenities');
+    const heroEl = document.getElementById('overview');
+
+    function isSectionOnScreen(el) {
+      if (!el) return false;
+      const box = el.closest('.pin-spacer') || el;
+      const r = box.getBoundingClientRect();
+      return r.bottom > 0 && r.top < window.innerHeight;
+    }
+
+    function updateDesktopNavContrast() {
+      if (window.innerWidth <= 920) {
+        slideTopNav.classList.remove('on-dark');
+        return;
+      }
+      const inHero = heroEl ? heroEl.getBoundingClientRect().bottom > 80 : false;
+      const specsActive = fixedVidSpecs && fixedVidSpecs.classList.contains('is-active');
+      const amenitiesActive = fixedVidAmenities && fixedVidAmenities.classList.contains('is-active');
+      slideTopNav.classList.toggle('on-dark', inHero || specsActive || amenitiesActive);
+    }
+
+    function syncFixedVideos() {
+      const specsVisible = isSectionOnScreen(specsEl);
+      const amenitiesVisible = isSectionOnScreen(amenitiesEl);
+      if (fixedVidSpecs) fixedVidSpecs.classList.toggle('is-active', specsVisible);
+      if (fixedVidAmenities) fixedVidAmenities.classList.toggle('is-active', !specsVisible && amenitiesVisible);
+      updateDesktopNavContrast();
+    }
+
+    window.addEventListener('scroll', syncFixedVideos, { passive: true });
+    window.addEventListener('resize', syncFixedVideos, { passive: true });
+    if (window.innerWidth > 920) slideTopNav.setAttribute('aria-hidden', 'false');
+    syncFixedVideos();
+
+    // Scroll Progress
+    const scrollBar = document.getElementById('scrollBar');
+    window.addEventListener('scroll', () => {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      scrollBar.style.width = (max > 0 ? (window.scrollY / max) * 100 : 0) + '%';
+    }, { passive: true });
+
+    // ================= DISTINCT CINEMATIC SECTION-TO-SECTION ANIMATIONS =================
+    if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
+      gsap.registerPlugin(ScrollTrigger);
+
+      // 1. Hero Entrance + Scroll Parallax Fade-Out
+      gsap.from('.hero-reveal', {
+        y: 36,
+        opacity: 0,
+        duration: 0.9,
+        stagger: 0.09,
+        ease: 'power3.out'
+      });
+
+      gsap.to('#heroBg', {
+        scale: 1.16,
+        yPercent: 10,
+        filter: 'brightness(0.45) contrast(1.06)',
+        ease: 'none',
+        scrollTrigger: { trigger: '#overview', start: 'top top', end: 'bottom top', scrub: 0.5 }
+      });
+
+      // Reusable Pinned Scroll Animation: Scattered Colorful Globes flying in from all sides -> morphing into crisp Floating White Cards!
+      function buildGlobeToCardMorph(sectionSel, cardSel, pinDesktop, pinMobile) {
+        const cards = gsap.utils.toArray(cardSel);
+        if (!cards.length) return;
+
+        // Distinct vibrant globe palette (morphs cleanly into crisp white card on arrival!)
+        const globeColors = [
+          { bg: '#6366f1', glow: 'rgba(99, 102, 241, 0.52)' },   // Indigo
+          { bg: '#f59e0b', glow: 'rgba(245, 158, 11, 0.52)' },   // Amber
+          { bg: '#10b981', glow: 'rgba(16, 185, 129, 0.52)' },   // Emerald
+          { bg: '#f43f5e', glow: 'rgba(244, 63, 94, 0.52)' },    // Rose
+          { bg: '#0ea5e9', glow: 'rgba(14, 165, 233, 0.52)' },   // Sky
+          { bg: '#8b5cf6', glow: 'rgba(139, 92, 246, 0.52)' },   // Violet
+          { bg: '#14b8a6', glow: 'rgba(20, 184, 166, 0.52)' },   // Teal
+          { bg: '#ec4899', glow: 'rgba(236, 72, 153, 0.52)' },   // Pink
+          { bg: '#3b82f6', glow: 'rgba(59, 130, 246, 0.52)' },   // Blue
+          { bg: '#eab308', glow: 'rgba(234, 179, 8, 0.52)' },    // Gold
+          { bg: '#ef4444', glow: 'rgba(239, 68, 68, 0.52)' },    // Coral
+          { bg: '#22c55e', glow: 'rgba(34, 197, 94, 0.52)' }     // Mint
+        ];
+
+        // Radial scatter vectors from every direction around the screen
+        const dirs = [
+          [-260, -180, -32], [0, -240, 18], [260, -190, 34], [-300, -40, -26],
+          [310, -30, 28], [-250, 200, 24], [0, 240, -20], [270, 190, -30],
+          [-220, -160, 22], [230, 170, -24], [-180, 220, 30], [190, -210, -28]
+        ];
+
+        const isMobile = window.innerWidth <= 768;
+        const distScale = isMobile ? 0.55 : 1;
+
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: sectionSel,
+            start: 'top top',
+            end: () => window.innerWidth <= 768 ? `+=${pinMobile}` : `+=${pinDesktop}`,
+            scrub: 0.55,
+            pin: true,
+            anticipatePin: 1,
+            invalidateOnRefresh: true
+          }
+        });
+
+        cards.forEach((card, idx) => {
+          const col = globeColors[idx % globeColors.length];
+          const [dx, dy, rot] = dirs[idx % dirs.length];
+          const isDarkAccent = card.classList.contains('accent-card');
+          const isAmenity = sectionSel === '#amenities';
+          const targetBg = isAmenity
+            ? 'rgba(10, 14, 22, 0.46)'
+            : (isDarkAccent ? 'rgba(17, 19, 24, 0.34)' : 'rgba(255, 255, 255, 0.14)');
+          const targetShadow = isAmenity
+            ? '0 14px 36px rgba(0, 0, 0, 0.32)'
+            : (isDarkAccent ? '0 14px 36px rgba(0, 0, 0, 0.28)' : '0 12px 32px rgba(0, 0, 0, 0.18)');
+          const children = Array.from(card.children);
+
+          // Set initial colorful floating globe state scattered around screen edges
+          gsap.set(card, {
+            x: dx * distScale,
+            y: dy * distScale,
+            rotation: rot,
+            scale: 0.34,
+            borderRadius: '999px',
+            backgroundColor: col.bg,
+            boxShadow: `0 18px 46px ${col.glow}, inset 0 2px 10px rgba(255,255,255,0.45)`,
+            opacity: 0.22,
+            force3D: true
+          });
+          gsap.set(children, { opacity: 0 });
+
+          // Stagger each globe flying in one by one and morphing cleanly into a white floating card
+          const startAt = idx * (0.58 / Math.max(1, cards.length));
+          tl.to(card, {
+            x: 0,
+            y: 0,
+            rotation: 0,
+            scale: 1,
+            borderRadius: '12px',
+            backgroundColor: targetBg,
+            boxShadow: targetShadow,
+            opacity: 1,
+            duration: 0.34,
+            ease: 'power3.out',
+            force3D: true
+          }, startAt);
+
+          tl.to(children, {
+            opacity: 1,
+            duration: 0.16,
+            ease: 'power2.out'
+          }, startAt + 0.18);
+        });
+
+        // Short graceful hold so user appreciates the completed aligned card grid before scrolling on
+        tl.to({}, { duration: 0.22 });
+      }
+
+      // 2. Specifications Section: Scattered Colorful Globes -> Morph into 12 Floating White Cards
+      buildGlobeToCardMorph('#specs', '#specsGrid .spec-card', 1350, 900);
+
+      // 3. Gallery Section: Portfolio Page-Wipe Reveal from Right Edge + Raindrop Tiles
+      gsap.fromTo('#gallery',
+        { clipPath: 'inset(0% 0% 0% 100%)' },
+        {
+          clipPath: 'inset(0% 0% 0% 0%)',
+          ease: 'power2.inOut',
+          scrollTrigger: { trigger: '#gallery', start: 'top 95%', end: 'top 40%', scrub: 0.55 }
+        }
+      );
+
+      gsap.fromTo('#carouselStage',
+        { y: 54, opacity: 0, scale: 0.92 },
+        {
+          y: 0,
+          opacity: 1,
+          scale: 1,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: '#carouselStage', start: 'top 92%', end: 'top 48%', scrub: 0.5 }
+        }
+      );
+
+      // Raindrop staggered fall on the 8 gallery tiles
+      const galleryTiles = gsap.utils.toArray('#indexGrid .index-tile');
+      galleryTiles.forEach((tile, idx) => {
+        const tilt = (idx % 2 === 0 ? -1 : 1) * (2.5 + (idx % 3));
+        gsap.fromTo(tile,
+          { y: -90 - (idx % 4) * 28, rotation: tilt, opacity: 0, scale: 0.9 },
+          {
+            y: 0,
+            rotation: 0,
+            opacity: 1,
+            scale: 1,
+            ease: 'power2.out',
+            scrollTrigger: { trigger: '#indexGrid', start: 'top 92%', end: 'top 42%', scrub: 0.5 }
+          }
+        );
+      });
+
+      // 4. Amenities (Building Facilities) Section: Scattered Colorful Globes -> Morph into 3x3 Floating White Cards
+      buildGlobeToCardMorph('#amenities', '#amenitiesGrid .amenity-card', 1150, 820);
+
+      // 5. Close At Hand Section: Twin Left/Right Split Convergence
+      const nearbyCards = gsap.utils.toArray('#nearbyGrid .nearby-card');
+      nearbyCards.forEach((card, idx) => {
+        const fromLeft = (idx % 4) < 2;
+        gsap.fromTo(card,
+          { x: fromLeft ? -72 : 72, y: 16, opacity: 0, scale: 0.95 },
+          {
+            x: 0,
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            ease: 'power3.out',
+            scrollTrigger: { trigger: '#nearbyGrid', start: 'top 92%', end: 'top 44%', scrub: 0.5 }
+          }
+        );
+      });
+
+      // 6. Enquire Section: Opposite Curtain Glide
+      gsap.fromTo('.enquire-grid > div:first-child',
+        { x: -56, opacity: 0 },
+        {
+          x: 0,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: '#enquire', start: 'top 90%', end: 'top 48%', scrub: 0.45 }
+        }
+      );
+      gsap.fromTo('.enquire-form-wrap',
+        { x: 56, y: 30, opacity: 0 },
+        {
+          x: 0,
+          y: 0,
+          opacity: 1,
+          ease: 'power2.out',
+          scrollTrigger: { trigger: '#enquire', start: 'top 90%', end: 'top 48%', scrub: 0.45 }
+        }
+      );
+
+      // Animate every section's eyebrow, title & subtitle smoothly on entry
+      document.querySelectorAll('.section').forEach((sec) => {
+        const heads = sec.querySelectorAll('.section-eyebrow, .section-title, .section-sub');
+        if (heads.length) {
+          gsap.fromTo(heads,
+            { y: 26, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              stagger: 0.08,
+              duration: 0.65,
+              ease: 'power3.out',
+              scrollTrigger: { trigger: sec, start: 'top 86%', once: true }
+            }
+          );
+        }
+      });
+    }
+
+    // Form submit
+    document.getElementById('midoriForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const s = document.getElementById('midoriStatus');
+      s.style.display = 'block';
+      e.target.reset();
+      setTimeout(() => { s.style.display = 'none'; }, 5000);
+    });
+
+    // Chat tray
+    const chatAnchor = document.getElementById('chatAnchor');
+    document.getElementById('chatFab').addEventListener('click', (e) => {
+      e.stopPropagation();
+      chatAnchor.classList.toggle('is-open');
+    });
+    document.addEventListener('click', (e) => {
+      if (!chatAnchor.contains(e.target)) chatAnchor.classList.remove('is-open');
+    });
+  </script>
+</body>
+</html>
