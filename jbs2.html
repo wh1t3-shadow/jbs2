@@ -3,7 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>JBS REAL ESTATE BANGLADESH — Skyline Rise & 3D Projects Book</title>
+  <title>JBS Holdings Ltd. — Signature Real Estate Developments</title>
+  <link rel="icon" type="image/png" href="https://jbsholdingsbd.com/wp-content/uploads/2022/11/cropped-jbsss-192x192.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,13 +119,40 @@
       gap: 14px;
     }
     .brand {
-      font-family: 'Syne', sans-serif;
-      font-weight: 800;
-      font-size: clamp(0.98rem, 2vw, 1.15rem);
-      letter-spacing: 0.14em;
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
       color: var(--navy);
       text-decoration: none;
       white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .brand-logo-icon {
+      height: 36px;
+      width: auto;
+      object-fit: contain;
+      display: block;
+      filter: drop-shadow(0 2px 6px rgba(4, 19, 43, 0.14));
+    }
+    .brand-text-wrap {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+    }
+    .brand-title-main {
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 1.18rem;
+      letter-spacing: 0.08em;
+      color: var(--navy);
+    }
+    .brand-title-sub {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-weight: 700;
+      font-size: 0.56rem;
+      letter-spacing: 0.16em;
+      color: #475569;
+      margin-top: 2px;
     }
     .nav-links {
       display: flex;
@@ -1100,26 +1128,27 @@
     .spec-cards-backdrop {
       flex: 1;
       min-height: 0;
-      background: linear-gradient(145deg, #f3efe7 0%, #eae4d7 100%);
-      border: 1px solid #e1d9c9;
+      background: linear-gradient(145deg, #dfd6c5 0%, #d2c7b1 100%);
+      border: 1px solid #c0b297;
       border-radius: 12px;
       padding: clamp(5px, 1.1vh, 11px);
       display: grid;
       grid-template-columns: 1fr 1fr;
       grid-template-rows: 1fr 1fr;
       gap: clamp(5px, 1vh, 10px);
-      box-shadow: inset 0 1px 3px rgba(15, 23, 42, 0.05);
+      box-shadow: inset 0 1px 4px rgba(15, 23, 42, 0.09);
     }
     .spec-mini-card {
       background: #ffffff;
       border-radius: 9px;
-      border: 1px solid rgba(15, 23, 42, 0.07);
+      border: 1px solid #c5b79c;
       padding: clamp(5px, 1vh, 11px) clamp(7px, 1vw, 12px);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       min-width: 0;
-      box-shadow: 0 3px 0 #ddd3c1, 0 6px 14px rgba(15, 23, 42, 0.06);
+      overflow: hidden;
+      box-shadow: 0 3px 0 #b8a98e, 0 6px 14px rgba(15, 23, 42, 0.1);
     }
     .spec-card-label {
       font-size: clamp(0.5rem, 1vh, 0.66rem);
@@ -1917,6 +1946,346 @@
     .ca-reel-btn:hover { background: rgba(255, 255, 255, 0.14); color: #ffffff; }
     .ca-reel-btn.active { background: #f08a24; color: #090d14; }
 
+    /* ================= 4E. LEADERSHIP MESSAGES (CHAIRMAN & MANAGING DIRECTOR) ================= */
+    .leadership-section {
+      background:
+        radial-gradient(circle at 12% 16%, rgba(245, 185, 113, 0.12) 0%, transparent 40%),
+        radial-gradient(circle at 88% 84%, rgba(4, 19, 43, 0.05) 0%, transparent 42%),
+        linear-gradient(180deg, #f9f6f0 0%, #ffffff 100%);
+      padding: clamp(72px, 9vw, 110px) 6%;
+    }
+    .leadership-inner {
+      width: min(1180px, 100%);
+      margin: 0 auto;
+    }
+    .leadership-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto clamp(34px, 4.5vw, 52px);
+    }
+    .leadership-head .sec-desc { margin: 0 auto; }
+    .leadership-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: clamp(24px, 3vw, 40px);
+      align-items: stretch;
+    }
+    .leader-card {
+      background: #ffffff;
+      border-radius: 26px;
+      overflow: hidden;
+      border: 1px solid rgba(4, 19, 43, 0.09);
+      box-shadow: 0 22px 54px rgba(4, 19, 43, 0.08);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease, border-color 0.35s ease;
+    }
+    .leader-card:hover {
+      transform: translateY(-6px);
+      border-color: rgba(240, 138, 36, 0.42);
+      box-shadow: 0 30px 66px rgba(4, 19, 43, 0.13);
+    }
+    .leader-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: clamp(320px, 38vw, 440px);
+      overflow: hidden;
+      background: #0d1d38;
+    }
+    .leader-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      display: block;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .leader-card:hover .leader-photo-wrap img { transform: scale(1.04); }
+    .leader-photo-wrap::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(4, 19, 43, 0.72) 0%, rgba(4, 19, 43, 0.1) 42%, transparent 72%);
+      pointer-events: none;
+    }
+    .leader-role-pill {
+      position: absolute;
+      left: 20px;
+      bottom: 18px;
+      z-index: 3;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(4, 19, 43, 0.72);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(245, 185, 113, 0.52);
+      color: #f5b971;
+      font-family: 'Syne', sans-serif;
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+    }
+    .leader-body {
+      flex: 1;
+      padding: clamp(22px, 2.8vw, 34px);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .leader-quote-mark {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 3.2rem;
+      line-height: 0.6;
+      color: #f08a24;
+      opacity: 0.75;
+      margin-bottom: 6px;
+      display: block;
+    }
+    .leader-msg-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.2;
+    }
+    .leader-message {
+      font-size: 0.94rem;
+      line-height: 1.72;
+      color: #475569;
+    }
+    .leader-sign {
+      padding-top: 16px;
+      border-top: 1px solid #ece6da;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .leader-name {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--navy);
+    }
+    .leader-designation {
+      font-size: 0.76rem;
+      font-weight: 600;
+      color: #9a7840;
+      margin-top: 2px;
+      letter-spacing: 0.04em;
+    }
+    .leader-accent-bar {
+      width: 34px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #f08a24, var(--navy));
+      flex-shrink: 0;
+    }
+
+    /* ================= BOTTOM-RIGHT FLOATING CHAT FAB + UPWARD TRAY + AI CHAT PANEL ================= */
+    .chat-widget-anchor {
+      position: fixed;
+      right: calc(18px + var(--safe-right));
+      bottom: calc(20px + var(--safe-bottom));
+      z-index: 1220;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 12px;
+      pointer-events: none;
+    }
+    .chat-tray {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 10px;
+      opacity: 0;
+      transform: translateY(20px) scale(0.9);
+      transform-origin: bottom right;
+      pointer-events: none;
+      transition: opacity 0.28s ease, transform 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .chat-widget-anchor.is-open .chat-tray {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .chat-tray-item {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 8px 8px 16px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(4, 19, 43, 0.12);
+      box-shadow: 0 14px 32px rgba(4, 19, 43, 0.18);
+      color: var(--navy);
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .chat-tray-item:hover {
+      transform: translateX(-4px) scale(1.02);
+      box-shadow: 0 18px 38px rgba(4, 19, 43, 0.24);
+    }
+    .chat-item-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      color: #ffffff;
+      flex-shrink: 0;
+    }
+    .chat-item-icon.wa { background: linear-gradient(135deg, #25d366, #128c7e); }
+    .chat-item-icon.tg { background: linear-gradient(135deg, #38bdf8, #0284c7); }
+    .chat-item-icon.ai { background: linear-gradient(135deg, #f08a24, #04132b); }
+
+    .chat-toggle-fab {
+      pointer-events: auto;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: linear-gradient(135deg, #04132b 0%, #0f2c5c 100%);
+      color: #ffffff;
+      box-shadow: 0 14px 34px rgba(4, 19, 43, 0.34);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      position: relative;
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), background 0.25s ease, box-shadow 0.25s ease;
+    }
+    .chat-toggle-fab:hover { transform: scale(1.07); }
+    .chat-toggle-fab:active { transform: scale(0.95); }
+    .chat-widget-anchor.is-open .chat-toggle-fab {
+      background: linear-gradient(135deg, #f08a24, #d97706);
+      box-shadow: 0 14px 34px rgba(240, 138, 36, 0.42);
+    }
+    .chat-toggle-fab .chat-icon-close { display: none; }
+    .chat-widget-anchor.is-open .chat-toggle-fab .chat-icon-open { display: none; }
+    .chat-widget-anchor.is-open .chat-toggle-fab .chat-icon-close { display: block; }
+
+    /* Compact Interactive AI Chat Panel */
+    .ai-chat-panel {
+      width: min(330px, calc(100vw - 32px));
+      height: 390px;
+      border-radius: 22px;
+      background: #ffffff;
+      border: 1px solid rgba(4, 19, 43, 0.12);
+      box-shadow: 0 26px 68px rgba(4, 19, 43, 0.28);
+      display: none;
+      flex-direction: column;
+      overflow: hidden;
+      pointer-events: auto;
+      transform-origin: bottom right;
+      animation: aiPanelPop 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .ai-chat-panel.is-visible { display: flex; }
+    @keyframes aiPanelPop {
+      from { opacity: 0; transform: translateY(16px) scale(0.94); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .ai-chat-header {
+      background: linear-gradient(135deg, #04132b, #102a56);
+      color: #ffffff;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .ai-chat-header strong { display: block; font-size: 0.9rem; }
+    .ai-chat-header span { font-size: 0.7rem; color: #f5b971; }
+    .ai-chat-close {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: transparent;
+      color: #ffffff;
+      font-size: 1rem;
+      cursor: pointer;
+    }
+    .ai-chat-messages {
+      flex: 1;
+      padding: 14px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      background: #f8f6f2;
+    }
+    .ai-msg {
+      max-width: 86%;
+      padding: 9px 12px;
+      border-radius: 14px;
+      font-size: 0.8rem;
+      line-height: 1.45;
+    }
+    .ai-msg.bot {
+      align-self: flex-start;
+      background: #ffffff;
+      color: #0f172a;
+      border: 1px solid #e6dfd2;
+      border-bottom-left-radius: 4px;
+    }
+    .ai-msg.user {
+      align-self: flex-end;
+      background: var(--navy);
+      color: #ffffff;
+      border-bottom-right-radius: 4px;
+    }
+    .ai-chat-form {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 12px;
+      border-top: 1px solid #ece6da;
+      background: #ffffff;
+    }
+    .ai-chat-form input {
+      flex: 1;
+      min-width: 0;
+      border: 1px solid #ded7c8;
+      border-radius: 999px;
+      padding: 8px 13px;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      font-size: 0.8rem;
+      outline: none;
+    }
+    .ai-chat-form input:focus { border-color: #f08a24; }
+    .ai-chat-form button {
+      border: none;
+      background: #f08a24;
+      color: #04132b;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    @media (max-width: 920px) {
+      .leadership-grid { grid-template-columns: 1fr; }
+      .leader-photo-wrap { height: clamp(290px, 68vw, 390px); }
+    }
+    @media (max-width: 640px) {
+      .chat-widget-anchor {
+        right: calc(14px + var(--safe-right));
+        bottom: calc(16px + var(--safe-bottom));
+      }
+      .chat-toggle-fab { width: 48px; height: 48px; }
+    }
+
     /* ================= 5. BLOG & NEWS ================= */
     .blog-grid {
       display: grid;
@@ -2651,17 +3020,60 @@
       .shrink-incoming-card.c-bottom-l { left: 4%; bottom: 18%; }
       .shrink-incoming-card.c-bottom-r { right: 4%; bottom: 18%; }
 
-      /* Mobile 3D Book: Crisp, readable, zero overlap */
+      /* Mobile 3D Book: Crisp app-style filters, zero overflow, strong contrast, balanced height */
       .dot-portal-reveal {
-        padding: calc(14px + var(--safe-top)) 8px calc(78px + var(--safe-bottom));
+        padding: calc(12px + var(--safe-top)) 8px calc(76px + var(--safe-bottom));
       }
       .book-showcase-section {
-        --book-page-w: clamp(152px, 45vw, 215px);
-        --book-h: clamp(248px, 46dvh, 365px);
-        gap: 8px;
+        --book-page-w: clamp(160px, 46vw, 220px);
+        --book-h: clamp(310px, 53dvh, 430px);
+        gap: 10px;
+        justify-content: center;
       }
-      .filter-pill { padding: 5px 10px; font-size: 0.68rem; }
-      .filter-location-select { font-size: 0.68rem; padding: 5px 24px 5px 10px; }
+      .book-filter-bar {
+        width: min(390px, 95vw);
+        border-radius: 18px;
+        padding: 8px;
+        gap: 8px;
+        flex-direction: column;
+        align-items: stretch;
+        background: #ffffff;
+        border: 1px solid rgba(4, 19, 43, 0.1);
+        box-shadow: 0 10px 28px rgba(4, 19, 43, 0.08);
+      }
+      .filter-pill-group {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 3px;
+        background: #f1ede4;
+        padding: 3px;
+        border-radius: 12px;
+        border: 1px solid #e2dac9;
+      }
+      .filter-pill {
+        padding: 7px 4px;
+        font-size: 0.67rem;
+        border-radius: 9px;
+        text-align: center;
+      }
+      .filter-pill.active {
+        box-shadow: 0 2px 8px rgba(4, 19, 43, 0.22);
+      }
+      .filter-divider { display: none; }
+      .filter-location-select {
+        width: 100%;
+        font-size: 0.72rem;
+        padding: 8px 30px 8px 12px;
+        border-radius: 11px;
+        background-color: #f8f6f1;
+        border-color: #ded6c4;
+      }
+      .filter-count-badge {
+        text-align: center;
+        font-size: 0.66rem;
+        padding: 4px 10px;
+        border-radius: 9px;
+      }
       .why-cards-grid { grid-template-columns: 1fr; }
       .sister-stage-layout { padding: calc(26px + var(--safe-top)) 14px calc(92px + var(--safe-bottom)); gap: 10px; }
       .creative-display-title { letter-spacing: 0.14em; }
@@ -2671,47 +3083,57 @@
         width: calc(100% + 60px);
         height: calc(100% + 60px);
       }
-      /* Switch spec cards to single-column horizontal pill rows on mobile for effortless legibility */
+      /* Stacked spec cards on mobile so values like "2,420 Sq. Ft." NEVER overflow right edge */
       .spec-cards-backdrop {
         grid-template-columns: 1fr;
         grid-template-rows: repeat(4, 1fr);
-        gap: 5px;
-        padding: 5px;
+        gap: 6px;
+        padding: 6px;
       }
       .spec-mini-card {
-        flex-direction: row;
-        align-items: center;
-        justify-content: space-between;
-        gap: 6px;
-        padding: 6px 8px;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 2px;
+        padding: 5px 8px;
         border-radius: 8px;
-        box-shadow: 0 2px 0 #ddd3c1, 0 3px 8px rgba(15, 23, 42, 0.05);
+        min-width: 0;
+        overflow: hidden;
+        box-shadow: 0 2px 0 #b8a98e, 0 4px 10px rgba(4, 19, 43, 0.08);
       }
       .spec-card-sub {
         display: none;
       }
       .spec-card-label {
-        font-size: 0.56rem;
-        white-space: nowrap;
+        font-size: 0.5rem;
+        letter-spacing: 0.05em;
+        color: #64748b;
+        line-height: 1.1;
       }
       .spec-card-val {
-        font-size: 0.72rem;
-        text-align: right;
-        white-space: nowrap;
+        font-size: 0.78rem;
+        text-align: left;
+        white-space: normal;
+        word-break: break-word;
+        line-height: 1.12;
+        color: var(--navy);
       }
       .left-page-head .leaf-location {
         display: none;
       }
       .leaf-footer {
-        font-size: 0.52rem;
+        font-size: 0.54rem;
       }
       .book-controls {
         gap: 8px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 2px;
       }
       .book-btn {
-        padding: 9px 14px;
+        padding: 9px 15px;
         font-size: 0.76rem;
-        min-height: 40px;
+        min-height: 38px;
       }
 
       /* About & Gallery padding clears bottom-left FAB */
@@ -2789,7 +3211,17 @@
   <nav class="slide-top-nav" id="slideTopNav" aria-label="Main Navigation" aria-hidden="true">
     <div class="slide-nav-inner">
       <div class="slide-nav-header">
-        <a href="#heroRise" class="brand" data-nav-link>JBS REAL ESTATE</a>
+        <a href="#heroRise" class="brand" data-nav-link>
+          <img
+            src="https://jbsholdingsbd.com/wp-content/uploads/2022/11/cropped-jbsss-192x192.png"
+            alt="JBS Holdings Ltd."
+            class="brand-logo-icon"
+          >
+          <span class="brand-text-wrap">
+            <span class="brand-title-main">JBS</span>
+            <span class="brand-title-sub">HOLDINGS LTD.</span>
+          </span>
+        </a>
       </div>
       <ul class="nav-links">
         <li><a href="#heroRise" data-nav-link>Hero</a></li>
@@ -2819,6 +3251,65 @@
       <span></span>
     </span>
   </button>
+
+  <!-- Fixed Bottom-Right Chat Button + Upward Tray (WhatsApp, Telegram, AI Chat) -->
+  <div class="chat-widget-anchor" id="chatWidgetAnchor">
+    <!-- Interactive AI Chat Panel (opens when clicking AI Chat inside tray) -->
+    <div class="ai-chat-panel" id="aiChatPanel" role="dialog" aria-label="JBS AI Assistant">
+      <div class="ai-chat-header">
+        <div style="display:flex;align-items:center;gap:10px;">
+          <img src="https://jbsholdingsbd.com/wp-content/uploads/2022/11/cropped-jbsss-192x192.png" alt="JBS" style="width:28px;height:28px;object-fit:contain;flex-shrink:0;">
+          <div>
+            <strong>JBS AI Assistant</strong>
+            <span>Online • Instant Property Help</span>
+          </div>
+        </div>
+        <button type="button" class="ai-chat-close" id="aiChatClose" aria-label="Close AI Chat">&times;</button>
+      </div>
+      <div class="ai-chat-messages" id="aiChatMessages">
+        <div class="ai-msg bot">Hello! Welcome to JBS Holdings Ltd. Ask me about our projects (Bashundhara R/A, Uttara, Dhanmondi, Mirpur), office location, or sales hotline.</div>
+      </div>
+      <form class="ai-chat-form" id="aiChatForm">
+        <input type="text" id="aiChatInput" placeholder="Ask about projects or pricing..." autocomplete="off" />
+        <button type="submit">Send</button>
+      </form>
+    </div>
+
+    <!-- Upward Pop-up Tray -->
+    <div class="chat-tray" id="chatTray" aria-label="Quick Chat Options">
+      <a class="chat-tray-item" href="https://wa.me/8801313717474" target="_blank" rel="noopener noreferrer">
+        <span>WhatsApp</span>
+        <span class="chat-item-icon wa" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+        </span>
+      </a>
+      <a class="chat-tray-item" href="https://t.me/jbsholdingsbd" target="_blank" rel="noopener noreferrer">
+        <span>Telegram</span>
+        <span class="chat-item-icon tg" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+        </span>
+      </a>
+      <button type="button" class="chat-tray-item" id="openAiChatBtn">
+        <span>AI Chat</span>
+        <span class="chat-item-icon ai" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 8V4H8"/><rect width="16" height="12" x="4" y="8" rx="2"/><path d="M2 14h2"/><path d="M20 14h2"/><path d="M15 13v2"/><path d="M9 13v2"/></svg>
+        </span>
+      </button>
+    </div>
+
+    <!-- Bottom-Right Floating Chat Toggle Button -->
+    <button
+      type="button"
+      class="chat-toggle-fab"
+      id="chatToggleFab"
+      aria-label="Open chat options"
+      aria-expanded="false"
+      aria-controls="chatTray"
+    >
+      <svg class="chat-icon-open" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+      <svg class="chat-icon-close" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+    </button>
+  </div>
 
   <!-- ================= 1 & 2. UNIFIED STAGE: HERO RISE -> BOTTOM-RIGHT BOOK PAGE CURL -> SHOWCASE -> 3D JBS BOOK ================= -->
   <div class="hero-rise-outer" id="heroRise">
@@ -3214,6 +3705,75 @@
 
     </div>
   </div>
+
+  <!-- ================= 4E. LEADERSHIP MESSAGES: CHAIRMAN & MANAGING DIRECTOR ================= -->
+  <section class="leadership-section" id="leadership">
+    <div class="leadership-inner">
+      <div class="leadership-head">
+        <span class="eyebrow">Leadership Vision</span>
+        <h2 class="sec-title">Messages From Our Leaders</h2>
+        <p class="sec-desc">Guided by Japanese standards of integrity, structural precision, and an unwavering dedication to Bangladesh’s urban future.</p>
+      </div>
+
+      <div class="leadership-grid">
+        <!-- Chairman's Message -->
+        <article class="leader-card">
+          <div class="leader-photo-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=900&q=85"
+              alt="Susumu Sakai — Chairman, JBS Holdings Ltd."
+              loading="lazy"
+            >
+            <span class="leader-role-pill">Chairman</span>
+          </div>
+          <div class="leader-body">
+            <div>
+              <span class="leader-quote-mark" aria-hidden="true">&ldquo;</span>
+              <h3 class="leader-msg-title">Message From the Chairman</h3>
+              <p class="leader-message">
+                At JBS Holdings Ltd., our mission has always been to unite Japanese values of discipline, safety, and craftsmanship with the vibrant growth of Bangladesh. Every residence we build is a promise of lasting quality, transparency, and trust—designed to safeguard generations to come while elevating modern city living.
+              </p>
+            </div>
+            <div class="leader-sign">
+              <div>
+                <div class="leader-name">Susumu Sakai</div>
+                <div class="leader-designation">Chairman, JBS Holdings Ltd.</div>
+              </div>
+              <span class="leader-accent-bar" aria-hidden="true"></span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Managing Director's Message -->
+        <article class="leader-card">
+          <div class="leader-photo-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1556157382-97eda2d62296?auto=format&fit=crop&w=900&q=85"
+              alt="Abdul Huque — Managing Director, JBS Holdings Ltd."
+              loading="lazy"
+            >
+            <span class="leader-role-pill">Managing Director</span>
+          </div>
+          <div class="leader-body">
+            <div>
+              <span class="leader-quote-mark" aria-hidden="true">&ldquo;</span>
+              <h3 class="leader-msg-title">Message From the Managing Director</h3>
+              <p class="leader-message">
+                We work with all our resources, engineering expertise, and passion to turn our clients’ dreams into enduring landmarks. Through strict RAJUK &amp; BNBC compliance, branded materials, and on-time handover commitments across Bashundhara R/A, Uttara, Dhanmondi, and Mirpur, we strive to deliver unmatched value and peace of mind.
+              </p>
+            </div>
+            <div class="leader-sign">
+              <div>
+                <div class="leader-name">Abdul Huque</div>
+                <div class="leader-designation">Managing Director, JBS Holdings Ltd.</div>
+              </div>
+              <span class="leader-accent-bar" aria-hidden="true"></span>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
   <!-- ================= 5. BLOG & NEWS ================= -->
   <section class="sec-pad" id="blog">
@@ -3754,12 +4314,12 @@
       bookEndpageEl.innerHTML = `
         <div class="right-page-head">
           <span class="leaf-tag">Project ${totalStr} • ${lastP.tag}</span>
-          <h3 class="leaf-heading">${lastP.name}</h3>
+          <h3 class="leaf-heading" onclick="event.stopPropagation();window.location.href='project-details.html';" style="cursor:pointer;">${lastP.name}</h3>
           <div class="leaf-location">${lastP.fullLocation}</div>
         </div>
-        <div class="spec-cards-backdrop">${buildSpecCardsHtml(lastP)}</div>
+        <div class="spec-cards-backdrop" onclick="event.stopPropagation();window.location.href='project-details.html';" style="cursor:pointer;" title="View Project Details">${buildSpecCardsHtml(lastP)}</div>
         <div class="leaf-footer">
-          <span class="leaf-status-badge">${lastP.status}</span>
+          <a class="leaf-status-badge" href="project-details.html" onclick="event.stopPropagation();" style="text-decoration:none;">View Details ↗</a>
           <span>${totalStr} / ${totalStr} ↺</span>
         </div>
       `;
@@ -3786,10 +4346,10 @@
               <span class="leaf-tag">Project 01 • ${filteredProjects[0].name}</span>
               <span class="leaf-location">${filteredProjects[0].location}</span>
             </div>
-            <div class="project-quad-grid">${buildQuadImagesHtml(filteredProjects[0])}</div>
+            <div class="project-quad-grid" onclick="event.stopPropagation();window.location.href='project-details.html';" style="cursor:pointer;" title="View Project Details">${buildQuadImagesHtml(filteredProjects[0])}</div>
             <div class="leaf-footer">
               <span>← Close</span>
-              <span>04 Views</span>
+              <span>04 Views • Details ↗</span>
             </div>
           </div>
         </div>
@@ -3803,12 +4363,12 @@
             <div class="leaf-face leaf-front" onclick="goToBookPage(${i + 1})">
               <div class="right-page-head">
                 <span class="leaf-tag">Project ${pad2(i)} • ${prevP.tag}</span>
-                <h3 class="leaf-heading">${prevP.name}</h3>
+                <h3 class="leaf-heading" onclick="event.stopPropagation();window.location.href='project-details.html';" style="cursor:pointer;">${prevP.name}</h3>
                 <div class="leaf-location">${prevP.fullLocation}</div>
               </div>
-              <div class="spec-cards-backdrop">${buildSpecCardsHtml(prevP)}</div>
+              <div class="spec-cards-backdrop" onclick="event.stopPropagation();window.location.href='project-details.html';" style="cursor:pointer;" title="View Project Details">${buildSpecCardsHtml(prevP)}</div>
               <div class="leaf-footer">
-                <span class="leaf-status-badge">${prevP.status}</span>
+                <a class="leaf-status-badge" href="project-details.html" onclick="event.stopPropagation();" style="text-decoration:none;">View Details ↗</a>
                 <span>${pad2(i)} / ${totalStr} →</span>
               </div>
             </div>
@@ -3817,10 +4377,10 @@
                 <span class="leaf-tag">Project ${pad2(i + 1)} • ${nextP.name}</span>
                 <span class="leaf-location">${nextP.location}</span>
               </div>
-              <div class="project-quad-grid">${buildQuadImagesHtml(nextP)}</div>
+              <div class="project-quad-grid" onclick="event.stopPropagation();window.location.href='project-details.html';" style="cursor:pointer;" title="View Project Details">${buildQuadImagesHtml(nextP)}</div>
               <div class="leaf-footer">
                 <span>← Prev</span>
-                <span>04 Views</span>
+                <span>04 Views • Details ↗</span>
               </div>
             </div>
           </div>
@@ -4502,7 +5062,10 @@
       gsap.set('#gallery', { x: 0, y: 0, yPercent: 105, scale: 0.76, borderRadius: '32px' });
 
       const galleryImages = Array.from(document.querySelectorAll('#galleryGrid img'));
-      const rainOrder = [6, 4, 7, 5, 2, 0, 3, 1];
+      // On mobile use top-down row order so top row NEVER lags behind or leaves an empty hole!
+      const rainOrder = window.innerWidth <= 920
+        ? [0, 1, 2, 3, 4, 5, 6, 7]
+        : [6, 4, 7, 5, 2, 0, 3, 1];
       const rainOffsets = [
         { x: -10, rot: -3.2 },
         { x: 8, rot: 2.8 },
@@ -4517,7 +5080,7 @@
       galleryImages.forEach((img, idx) => {
         const cfg = rainOffsets[idx % rainOffsets.length];
         gsap.set(img, {
-          y: () => -Math.round(Math.min(window.innerHeight * 0.65, 620)),
+          y: () => -Math.round(Math.min(window.innerHeight * 0.55, 520)),
           x: cfg.x,
           rotation: cfg.rot,
           scale: 0.95,
@@ -4530,8 +5093,8 @@
         scrollTrigger: {
           trigger: '#about',
           start: 'top top',
-          end: () => window.innerWidth <= 768 ? '+=2800' : '+=3800',
-          scrub: 0.65,
+          end: () => window.innerWidth <= 768 ? '+=2600' : '+=3800',
+          scrub: 0.55,
           pin: '#aboutGalleryPin',
           invalidateOnRefresh: true,
           anticipatePin: 1
@@ -4539,24 +5102,24 @@
       });
 
       aboutGalleryTl
-        .to('#aboutPartLeft', { xPercent: -135, opacity: 0, duration: 0.18, ease: 'power2.inOut', force3D: true }, 0.03)
-        .to('#aboutPartRight', { xPercent: 135, opacity: 0, duration: 0.18, ease: 'power2.inOut', force3D: true }, 0.03)
-        .to('#gallery', { yPercent: 6, scale: 0.84, borderRadius: '28px', duration: 0.18, ease: 'power2.out', force3D: true }, 0.06)
-        .to('#gallery', { yPercent: 0, scale: 1, borderRadius: '0px', boxShadow: '0 0 0 rgba(0, 0, 0, 0)', duration: 0.14, ease: 'power2.inOut', force3D: true }, 0.24);
+        .to('#aboutPartLeft', { xPercent: -135, opacity: 0, duration: 0.16, ease: 'power2.inOut', force3D: true }, 0.02)
+        .to('#aboutPartRight', { xPercent: 135, opacity: 0, duration: 0.16, ease: 'power2.inOut', force3D: true }, 0.02)
+        .to('#gallery', { yPercent: 6, scale: 0.84, borderRadius: '28px', duration: 0.15, ease: 'power2.out', force3D: true }, 0.05)
+        .to('#gallery', { yPercent: 0, scale: 1, borderRadius: '0px', boxShadow: '0 0 0 rgba(0, 0, 0, 0)', duration: 0.12, ease: 'power2.inOut', force3D: true }, 0.20);
 
+      // All 8 images finish landing cleanly by ~0.73 BEFORE mobile grid scroll starts at 0.78!
       rainOrder.forEach((imgIdx, step) => {
         const img = galleryImages[imgIdx];
         if (!img) return;
-        const rowGap = step >= 4 ? 0.035 : 0;
-        const startAt = 0.36 + step * 0.052 + rowGap;
-        const fallDur = 0.12;
+        const startAt = 0.29 + step * 0.042;
+        const fallDur = 0.095;
         const hitAt = startAt + fallDur;
 
         aboutGalleryTl
-          .to(img, { opacity: 1, duration: 0.045, ease: 'power1.out' }, startAt)
+          .to(img, { opacity: 1, duration: 0.04, ease: 'power1.out' }, startAt)
           .to(img, { y: 0, x: 0, rotation: 0, scaleX: 1, scaleY: 1, duration: fallDur, ease: 'power2.in', force3D: true }, startAt)
-          .to(img, { y: 7, scaleX: 1.04, scaleY: 0.93, duration: 0.025, ease: 'power1.out', force3D: true }, hitAt)
-          .to(img, { y: 0, scaleX: 1, scaleY: 1, duration: 0.05, ease: 'power2.out', force3D: true }, hitAt + 0.025);
+          .to(img, { y: 6, scaleX: 1.03, scaleY: 0.94, duration: 0.022, ease: 'power1.out', force3D: true }, hitAt)
+          .to(img, { y: 0, scaleX: 1, scaleY: 1, duration: 0.042, ease: 'power2.out', force3D: true }, hitAt + 0.022);
       });
 
       const galleryGridEl = document.getElementById('galleryGrid');
@@ -4568,17 +5131,17 @@
             if (window.innerWidth > 920) return 0;
             return -Math.max(0, galleryGridEl.scrollHeight - galleryViewportEl.clientHeight);
           },
-          duration: 0.16,
+          duration: 0.18,
           ease: 'power1.inOut',
           force3D: true
-        }, 0.82);
+        }, 0.78);
       }
 
-      aboutGalleryTl.to({}, { duration: 0.04 }, 0.98);
+      aboutGalleryTl.to({}, { duration: 0.04 }, 0.96);
 
-      // ================= WHY JBS: SLOW PINNED SHUTTER CURTAIN SPLIT + GRACEFUL CARD RISE =================
-      gsap.set('#whyJbs .why-jbs-head', { y: 24, opacity: 0 });
-      gsap.set('#whyCardsGrid .why-card', { y: 54, opacity: 0, scale: 0.96 });
+      // ================= WHY JBS: SLOW PINNED SHUTTER ON DESKTOP, SNAPPY SCROLL-SCRUBBED SPLIT ON MOBILE =================
+      gsap.set('#whyJbs .why-jbs-head', { y: 20, opacity: 0 });
+      gsap.set('#whyCardsGrid .why-card', { y: 40, opacity: 0, scale: 0.97 });
 
       const isDesktopWhy = window.innerWidth > 920;
       const whyTl = gsap.timeline({
@@ -4592,25 +5155,44 @@
           invalidateOnRefresh: true
         } : {
           trigger: '#whyJbs',
-          start: 'top 85%',
-          end: 'top 10%',
-          scrub: 0.85
+          start: 'top top',
+          end: '+=750',
+          scrub: 0.35,
+          pin: true,
+          anticipatePin: 1,
+          invalidateOnRefresh: true
         }
       });
 
-      whyTl
-        .to('#whyShutterLeft', { xPercent: -102, duration: 0.36, ease: 'power3.inOut' }, 0)
-        .to('#whyShutterRight', { xPercent: 102, duration: 0.36, ease: 'power3.inOut' }, 0)
-        .to('#whyJbs .why-jbs-head', { y: 0, opacity: 1, duration: 0.16, ease: 'power2.out' }, 0.18)
-        .to('#whyCardsGrid .why-card', {
-          y: 0,
-          opacity: 1,
-          scale: 1,
-          stagger: 0.06,
-          duration: 0.24,
-          ease: 'power2.out'
-        }, 0.28)
-        .to({}, { duration: 0.24 });
+      if (isDesktopWhy) {
+        whyTl
+          .to('#whyShutterLeft', { xPercent: -102, duration: 0.36, ease: 'power3.inOut' }, 0)
+          .to('#whyShutterRight', { xPercent: 102, duration: 0.36, ease: 'power3.inOut' }, 0)
+          .to('#whyJbs .why-jbs-head', { y: 0, opacity: 1, duration: 0.16, ease: 'power2.out' }, 0.18)
+          .to('#whyCardsGrid .why-card', {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            stagger: 0.06,
+            duration: 0.24,
+            ease: 'power2.out'
+          }, 0.28)
+          .to({}, { duration: 0.24 });
+      } else {
+        // Crisp native-feeling mobile entrance (zero scroll lag or double-scroll stickiness!)
+        whyTl
+          .to('#whyShutterLeft', { xPercent: -102, duration: 0.45, ease: 'power3.inOut' }, 0)
+          .to('#whyShutterRight', { xPercent: 102, duration: 0.45, ease: 'power3.inOut' }, 0)
+          .to('#whyJbs .why-jbs-head', { y: 0, opacity: 1, duration: 0.35, ease: 'power2.out' }, 0.12)
+          .to('#whyCardsGrid .why-card', {
+            y: 0,
+            opacity: 1,
+            scale: 1,
+            stagger: 0.06,
+            duration: 0.38,
+            ease: 'power2.out'
+          }, 0.18);
+      }
 
       // Cursor-tracking spotlight glow on Why JBS cards
       document.querySelectorAll('#whyCardsGrid .why-card').forEach((card) => {
@@ -4683,7 +5265,16 @@
         }, 0.68)
         .to({}, { duration: 0.12 }, 0.88);
 
-      // ================= BLOG & CONTACT SMOOTH ENTRANCE REVEALS =================
+      // ================= LEADERSHIP, BLOG & CONTACT SMOOTH ENTRANCE REVEALS =================
+      gsap.from('#leadership .leader-card', {
+        y: 48,
+        opacity: 0,
+        stagger: 0.14,
+        duration: 0.8,
+        ease: 'power3.out',
+        scrollTrigger: { trigger: '#leadership', start: 'top 78%', once: true }
+      });
+
       gsap.from('#blog .blog-card', {
         y: 42,
         opacity: 0,
@@ -5815,6 +6406,99 @@
       document.addEventListener('fullscreenchange', () => setTimeout(() => map.resize(), 120));
       window.addEventListener('resize', () => map.resize());
       map.jumpTo({ center: OVERVIEW.center, zoom: OVERVIEW.zoom - 0.35, pitch: 54, bearing: OVERVIEW.bearing });
+    })();
+
+    // ================= FLOATING BOTTOM-RIGHT CHAT TRAY + INTERACTIVE AI CHAT =================
+    (function initFloatingChatWidget() {
+      const anchor = document.getElementById('chatWidgetAnchor');
+      const toggleBtn = document.getElementById('chatToggleFab');
+      const aiOpenBtn = document.getElementById('openAiChatBtn');
+      const aiPanel = document.getElementById('aiChatPanel');
+      const aiCloseBtn = document.getElementById('aiChatClose');
+      const aiForm = document.getElementById('aiChatForm');
+      const aiInput = document.getElementById('aiChatInput');
+      const aiMessages = document.getElementById('aiChatMessages');
+      if (!anchor || !toggleBtn) return;
+
+      function setTrayOpen(open) {
+        anchor.classList.toggle('is-open', open);
+        toggleBtn.setAttribute('aria-expanded', String(open));
+        if (!open && aiPanel) aiPanel.classList.remove('is-visible');
+      }
+
+      toggleBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (aiPanel && aiPanel.classList.contains('is-visible')) {
+          aiPanel.classList.remove('is-visible');
+          setTrayOpen(false);
+          return;
+        }
+        setTrayOpen(!anchor.classList.contains('is-open'));
+      });
+
+      if (aiOpenBtn && aiPanel) {
+        aiOpenBtn.addEventListener('click', () => {
+          anchor.classList.remove('is-open');
+          aiPanel.classList.add('is-visible');
+          if (aiInput) setTimeout(() => aiInput.focus(), 120);
+        });
+      }
+
+      if (aiCloseBtn && aiPanel) {
+        aiCloseBtn.addEventListener('click', () => {
+          aiPanel.classList.remove('is-visible');
+        });
+      }
+
+      document.addEventListener('click', (e) => {
+        if (!anchor.contains(e.target)) setTrayOpen(false);
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') setTrayOpen(false);
+      });
+
+      // Lightweight client-side JBS AI assistant (zero API key required)
+      function getAIReply(q) {
+        const text = q.toLowerCase();
+        if (/price|cost|sqft|size|flat|apartment|bed|bath/.test(text)) {
+          return 'Our apartments range across Bashundhara R/A, Uttara, Aftab Nagar, Dhanmondi, Mirpur, and Gulshan (1,800–4,200 Sq. Ft.). For exact pricing, call our Sales Hotline: 01755 660 680 or use the Enquiry form.';
+        }
+        if (/location|address|office|where|map|bashundhara/.test(text)) {
+          return 'Our corporate office is at Plot-C2, Level-7, Road-01, Block-G, Bashundhara R/A, Dhaka - 1229. Scroll to the Contact section to explore our 3D Location Map!';
+        }
+        if (/phone|call|hotline|number|contact|whatsapp|email/.test(text)) {
+          return 'You can reach JBS Holdings Ltd. at +88 01313 71 74 74, Sales Hotline: 01755 660 680, or email jbsholdingsbd@gmail.com.';
+        }
+        if (/project|ongoing|upcoming|completed|uttara|dhanmondi|mirpur|gulshan/.test(text)) {
+          return 'Explore all our Completed, Ongoing, and Upcoming landmarks inside the 3D Projects Book near the top of this page—filter easily by status or neighborhood!';
+        }
+        if (/visit|tour|book|appointment|schedule/.test(text)) {
+          return 'To schedule a private site visit, scroll to the Enquire form in the Contact section or reach us directly on WhatsApp (+88 01313 71 74 74).';
+        }
+        return 'Thank you for reaching out to JBS Holdings Ltd.! For personalized guidance, call our Sales Hotline at 01755 660 680 or message us on WhatsApp.';
+      }
+
+      if (aiForm && aiInput && aiMessages) {
+        aiForm.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = aiInput.value.trim();
+          if (!val) return;
+          const userBubble = document.createElement('div');
+          userBubble.className = 'ai-msg user';
+          userBubble.textContent = val;
+          aiMessages.appendChild(userBubble);
+          aiInput.value = '';
+          aiMessages.scrollTop = aiMessages.scrollHeight;
+
+          setTimeout(() => {
+            const botBubble = document.createElement('div');
+            botBubble.className = 'ai-msg bot';
+            botBubble.textContent = getAIReply(val);
+            aiMessages.appendChild(botBubble);
+            aiMessages.scrollTop = aiMessages.scrollHeight;
+          }, 320);
+        });
+      }
     })();
   </script>
 </body>
